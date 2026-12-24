@@ -25,3 +25,7 @@ A library of skill files, prompts and references for building web apps with Clau
 
 - Free plans have limited context, so add only the files you need.
 - Free-tier offers from providers change often. Check current terms before relying on them.
+
+## License
+
+All rights reserved. See [LICENSE](LICENSE).
