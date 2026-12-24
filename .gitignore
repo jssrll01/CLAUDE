@@ -1,0 +1,12 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Temporary files
+*.bak
+*.log
+.DS_Store
+node_modules/
