@@ -1,0 +1,69 @@
+FREE CLOUD STORAGE (checked December 13, 2026)
+Main free options found. Limits change.
+
+
+FOR PERSONAL FILES
+------------------
+Quick pick: Google Drive for everyday use, MEGA for the most space.
+
+1. MEGA           https://mega.io
+   Free: 20 GB
+   Note: End-to-end encrypted, download limits apply
+
+2. Google Drive   https://drive.google.com
+   Free: 15 GB, shared with Gmail and Photos
+
+3. pCloud         https://www.pcloud.com
+   Free: up to 10 GB (starts smaller, unlock by completing setup tasks)
+
+4. Box            https://www.box.com
+   Free: 10 GB
+
+5. Icedrive       https://icedrive.net
+   Free: 10 GB
+
+6. Koofr          https://koofr.eu
+   Free: 10 GB
+   Note: Can connect Google Drive, OneDrive and Dropbox
+
+7. OneDrive       https://onedrive.live.com
+   Free: 5 GB
+
+8. Proton Drive   https://proton.me/drive
+   Free: up to 5 GB, privacy-focused
+
+9. Dropbox        https://www.dropbox.com
+   Free: 2 GB, 3 devices
+
+
+FOR APPS AND DEVELOPERS
+-----------------------
+Quick pick: Cloudflare R2.
+
+10. Cloudflare R2     https://developers.cloudflare.com/r2/
+    Free: 10 GB, 1M writes and 10M reads/month, free downloads
+    Note: Needs a payment method, charges if you go over
+
+11. Backblaze B2      https://www.backblaze.com/cloud-storage
+    Free: 10 GB, downloads free up to 3x what you store
+    Note: No card needed to sign up
+
+12. Tigris            https://www.tigrisdata.com
+    Free: 5 GB, free downloads
+
+13. Supabase Storage  https://supabase.com/storage
+    Free: 1 GB, 5 GB downloads, 50 MB per file
+    Note: Project pauses after a week of inactivity
+
+14. Cloudinary        https://cloudinary.com
+    Free: 25 credits/month (1 credit = 1 GB storage, 1 GB bandwidth,
+          or 1,000 image transformations)
+
+15. UploadThing       https://uploadthing.com
+    Free: 2 GB
+
+
+TIP
+---
+Free accounts left unused can be locked or deleted, so keep a second copy
+of important files.

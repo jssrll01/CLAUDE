@@ -1,0 +1,88 @@
+AI API SOURCES AND WHAT THEY PROVIDE (checked December 13, 2026)
+Main providers, not every one in existence. Model lineups change often.
+
+
+MODEL MAKERS (their own models)
+-------------------------------
+
+1. OpenAI            https://platform.openai.com
+   Provides: GPT models (text, code, images)
+
+2. Anthropic         https://platform.claude.com
+   Provides: Claude models (text, code, image input)
+
+3. Google            https://aistudio.google.com
+   Provides: Gemini models (text, image, audio, video input)
+
+4. DeepSeek          https://platform.deepseek.com
+   Provides: DeepSeek text, reasoning and coding models
+
+5. xAI               https://x.ai/api
+   Provides: Grok models
+
+6. Mistral           https://mistral.ai
+   Provides: Mistral text and code models
+
+7. Cohere            https://cohere.com
+   Provides: Text, embeddings and rerank for search
+
+
+ONE KEY, MANY MODELS
+--------------------
+
+8. OpenRouter        https://openrouter.ai
+   Provides: Hundreds of open and paid models, automatic fallback
+
+9. Vercel AI Gateway https://vercel.com/ai-gateway
+   Provides: Many providers through one API
+
+
+HOSTS FOR OPEN MODELS
+---------------------
+
+10. Groq             https://groq.com
+    Provides: Very fast open text models and speech-to-text
+
+11. Together AI      https://www.together.ai
+    Provides: Open text, image, video and audio models, fine-tuning
+
+12. Fireworks AI     https://fireworks.ai
+    Provides: Fast open models, custom model deployment
+
+13. DeepInfra        https://deepinfra.com
+    Provides: Low-cost open text, speech and image models
+
+14. Hugging Face     https://huggingface.co
+    Provides: Access to many open models
+
+15. NVIDIA NIM       https://build.nvidia.com
+    Provides: Large catalog of models for testing
+
+
+IMAGE, VIDEO AND VOICE
+----------------------
+
+16. fal              https://fal.ai
+    Provides: Image, video, audio and 3D models
+
+17. Replicate        https://replicate.com
+    Provides: Community models, including image and video
+
+18. ElevenLabs       https://elevenlabs.io
+    Provides: Text-to-speech and voice
+
+19. Deepgram         https://deepgram.com
+    Provides: Speech-to-text and text-to-speech
+
+20. AssemblyAI       https://www.assemblyai.com
+    Provides: Speech-to-text
+
+
+BIG CLOUD PLATFORMS
+-------------------
+
+21. Amazon Bedrock   https://aws.amazon.com/bedrock/
+22. Google Vertex AI https://cloud.google.com/vertex-ai
+23. Microsoft Foundry https://ai.azure.com
+    Provides (all three): Models from several companies, billed through your
+    cloud account

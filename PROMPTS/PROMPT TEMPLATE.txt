@@ -1,0 +1,41 @@
+//PROJECT BRIEF TEMPLATE
+
+I want to make a new project and name it as: 
+Name the project folder as: 
+This project is a: 
+Main purpose / problem it solves: 
+Target users: 
+
+//TECH STACK & DATA
+Frontend stack: 
+Backend / serverless: 
+This project uses "" to store data: 
+Authentication needed: 
+External APIs / integrations: 
+
+//PAGES & FEATURES
+Pages / views needed: 
+Core features (must have): 
+Optional / nice-to-have features: 
+
+//UI, DESIGN & MOTION
+For the UI theme I want it to be: 
+Visual style & mood: 
+Motion feel: 
+Mobile priority: 
+Icons / fonts preference: 
+Extra visual references / inspiration: 
+
+//SECURITY & CONSTRAINTS
+Sensitive data / roles to protect: 
+RLS / server-side validation rules: 
+What to avoid: 
+
+//DEPLOYMENT & GIT
+This system will be pushed on this repo: 
+Hosting / deploy target: 
+Branch name: 
+Environment variables needed: 
+
+//DELIVERY NOTES
+Extra notes: 

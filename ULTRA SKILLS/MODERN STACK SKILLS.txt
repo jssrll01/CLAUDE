@@ -1,0 +1,129 @@
+//TYPESCRIPT & RUNTIME VALIDATION
+ - Enable strict mode (`"strict": true`, `noUncheckedIndexedAccess`, `noImplicitOverride`, `exactOptionalPropertyTypes` where practical) across every `tsconfig.json`.
+ - Never silence type errors with `any`, `@ts-ignore`, or unsafe `as` casts when proper narrowing, generics, or `unknown` checks solve the root cause.
+ - Share domain types, API contracts, and DTOs from a single source of truth (`src/types/` or a shared `types.ts` module) so frontend and backend stay in sync.
+ - Validate all external boundaries at runtime using **Zod** (API request bodies, URL query params, form submissions, environment variables, `localStorage` reads, and third-party webhook/API payloads).
+ - Infer TypeScript types directly from Zod schemas (`z.infer<typeof Schema>`) so validation rules and static types never drift apart.
+ - Prefer discriminated unions for async UI states (`{ status: "idle" | "loading" | "success" | "error", ... }`) instead of loosely coupled boolean flags.
+ - Check types explicitly before every push (`npx tsc --noEmit`).
+
+//REACT ARCHITECTURE & STATE MANAGEMENT
+ - Organize projects with a clear, feature-first folder structure:
+   - `src/components/ui/` (reusable primitives: custom buttons, dropdowns, modals, skeletons, toasts)
+   - `src/features/<feature>/` (components, hooks, API calls, schemas, and types scoped to one domain)
+   - `src/pages/` or `src/routes/` (route-level screens and layouts)
+   - `src/lib/` (configured clients: Supabase, API fetcher, query client, date/format helpers)
+   - `src/hooks/`, `src/types/`, `src/styles/` (truly shared cross-feature code)
+ - Keep components focused and small: separate data/logic into custom hooks (`use<Feature>.ts`) and keep JSX components focused on rendering and interaction.
+ - Routing discipline:
+   - Use nested layout routes, lazy-loaded route chunks (`React.lazy` + `Suspense`), a clean 404 fallback, and route-level error boundaries.
+   - Protect authenticated routes with explicit guard wrappers that preserve the intended redirect path after login.
+   - Always configure SPA fallback rewrites (`_redirects`, `vercel.json`, or `render.yaml`) so direct URL refreshes never 404.
+ - Forms discipline:
+   - Use React Hook Form + Zod resolver (or controlled form state with Zod validation) with inline field errors, disabled submit during pending states, and `aria-invalid`/`aria-describedby` wiring.
+   - Never clear user input on a failed submit; preserve entered data and focus the first invalid field.
+ - State placement rules:
+   - **Local state (`useState` / `useReducer`)**: toggles, modal open/close, input drafts, single-component UI state.
+   - **URL state (`useSearchParams`)**: search queries, filters, active tabs, sort order, pagination (shareable and survives refresh).
+   - **Server state (TanStack Query)**: any data fetched from an API or database — never mirror API responses inside global client stores.
+   - **Global client state (Context / Zustand)**: lightweight cross-app UI state only (auth session wrapper, theme, active cart drawer, toast queue).
+
+//DATA FETCHING & SERVER STATE (TANSTACK QUERY)
+ - Manage all remote reads and writes with **TanStack Query** (`useQuery`, `useMutation`, `useQueryClient`) instead of ad-hoc `useEffect` + `fetch` chains.
+ - Centralize query keys in factory objects (e.g., `productKeys.all`, `productKeys.detail(id)`) to make invalidation predictable and typo-free.
+ - Configure sensible caching and retry defaults globally:
+   - Set explicit `staleTime` and `gcTime` per data volatility (static catalogs vs. live orders/balances).
+   - Retry transient network/5xx errors with backoff, but never retry 4xx client errors (400, 401, 403, 404).
+   - Pass `AbortSignal` to fetchers so cancelled requests on unmount do not waste bandwidth.
+ - Handle mutations cleanly:
+   - Use **optimistic updates** (`onMutate` snapshot + rollback in `onError` + `invalidateQueries` in `onSettled`) for snappy toggles, cart updates, and likes.
+   - Disable or guard mutation triggers while `isPending` to prevent duplicate orders or double-submits.
+ - Always render all four states for every query:
+   - **Loading**: layout-matched skeleton loader
+   - **Error**: human-readable message with a working Retry button
+   - **Empty**: helpful empty state with a primary action
+   - **Success**: smoothly revealed data with background refetch indicators where useful
+
+//BACKEND & API DESIGN (REST / HONO ON WORKERS)
+ - Design predictable, resource-oriented REST routes (plural nouns, HTTP verbs matching intent: `GET`, `POST`, `PATCH`, `DELETE`; versioned under `/api/v1/` when building public or evolving APIs).
+ - Use consistent HTTP status codes:
+   - `200 OK`, `201 Created`, `204 No Content`
+   - `400 Bad Request` (validation), `401 Unauthorized` (unauthenticated), `403 Forbidden` (unauthorized), `404 Not Found`, `409 Conflict` (duplicate/state clash), `429 Too Many Requests`, `500 Internal Server Error`
+ - Enforce a uniform JSON response envelope across all endpoints:
+   - Success: `{ ok: true, data: ..., meta?: { page, limit, total } }`
+   - Error: `{ ok: false, error: { code, message, details? } }`
+ - For serverless/edge backends using **Hono on Cloudflare Workers**:
+   - Organize routes into modular routers (`app.route("/api/v1/products", productsRouter)`).
+   - Apply shared middleware in order: request ID/logging -> CORS allowlist -> rate limiting -> auth/JWT verification -> Zod validator (`@hono/zod-validator`).
+   - Never rely on Node-only APIs (`fs`, native addons) inside Workers; use Web Standard APIs (`fetch`, `crypto.subtle`, `Request`, `Response`) and bindings (`env`).
+ - Always validate pagination limits, enforce max payload sizes, return safe error messages (never leak stack traces or SQL errors), and support idempotency keys on payment/order endpoints.
+
+//DATABASE DESIGN & SUPABASE WORKFLOW
+ - Model schemas intentionally before coding:
+   - Define clear primary keys (`uuid` default `gen_random_uuid()`), foreign keys with explicit `ON DELETE` behavior (`CASCADE`, `SET NULL`, or `RESTRICT`), `NOT NULL` constraints, `CHECK` constraints, and `UNIQUE` constraints.
+   - Standardize timestamps (`created_at`, `updated_at` in UTC via `timestamptz`) and use soft deletes (`deleted_at`) only where audit/recovery is required.
+   - Store monetary amounts in integer minor units (centavos/cents) or `numeric(12,2)` — never floating-point `float`/`real`.
+ - Indexing & query performance:
+   - Index foreign keys, frequently filtered/sorted columns, unique slugs/emails, and composite `(user_id, created_at desc)` access patterns.
+   - Avoid `SELECT *` in production queries; select only required columns and paginate large lists with cursor or range pagination.
+ - Migrations workflow:
+   - Keep schema changes in numbered, version-controlled SQL migration files (additive/non-destructive first: add nullable column -> backfill -> enforce constraint -> drop old column later).
+   - Test migrations cleanly and include a documented rollback/recovery SQL note before running destructive changes.
+ - **Supabase Auth, Storage & Realtime**:
+   - Enable **Row Level Security (RLS)** on every exposed table with least-privilege policies for `anon` and `authenticated` roles; never expose `service_role` keys to the browser.
+   - Use **Auth** helpers properly: listen to `onAuthStateChange`, verify JWTs server-side on privileged actions, and never trust user IDs sent in request bodies.
+   - Structure **Storage** buckets with explicit public/private visibility, MIME-type and file-size limits, sanitized object paths (`<user_id>/<uuid>.<ext>`), and signed URLs for private/paid downloads.
+   - Scope **Realtime** subscriptions narrowly to required tables/filters and always unsubscribe/remove channels on component unmount to prevent memory leaks.
+
+//TESTING STRATEGY (VITEST & PLAYWRIGHT)
+ - **Unit & Integration Tests (Vitest — runnable in Acode Alpine / Termux)**:
+   - Write fast Vitest tests for pure business logic: pricing/discount/cashback math, Zod schemas, date/currency formatters, state reducers, and API client error handling.
+   - Test edge cases explicitly (zero/negative values, empty arrays, malformed JSON, expired tokens, boundary limits).
+   - Colocate tests near source files (`*.test.ts`) and wire `npm test` (single-run `vitest run`) for quick pre-push verification.
+ - **End-to-End Tests (Playwright — run in GitHub Actions CI or desktop PC, NOT Acode Alpine)**:
+   - Keep E2E specs focused on critical user flows: sign up/login, browse & filter, checkout/payment initiation, form submission, digital download access, and admin CRUD.
+   - Use resilient role/label selectors (`getByRole`, `getByLabel`, `getByTestId`) rather than brittle CSS classes or deep XPaths.
+   - Never assume Chromium/Playwright binaries can run inside Acode's mobile Alpine environment; execute Playwright in CI workflows or on a desktop machine.
+
+//DEPLOYMENT, CI/CD & ROLLBACK
+ - **Cloudflare Workers (`wrangler`)**:
+   - Maintain a clean `wrangler.toml` / `wrangler.jsonc` with named environments (`dev`, `staging`, `production`), compatibility date, and explicit bindings (KV, R2, D1, secrets).
+   - Set secrets via `wrangler secret put` — never hardcode secrets in config files or git commits.
+ - **Render / Static & Full-Stack Hosting**:
+   - Define exact build commands, start commands, health-check paths (`/health`), Node version pins, and SPA fallback rewrite rules (`/* -> /index.html`).
+   - Use separate environment variable sets for preview/staging vs. production and validate required env vars at boot/build time.
+ - **GitHub Actions CI**:
+   - Automate a lightweight pre-merge pipeline on push/PR: install (`npm ci`) -> typecheck (`tsc --noEmit`) -> lint -> unit tests (`vitest run`) -> production build (`npm run build`).
+   - Add Playwright E2E jobs as a separate CI job when browser testing is configured.
+ - **Safe Rollback Strategy**:
+   - Tag or track stable deployments, keep database changes backward-compatible across at least one release, and document the fast rollback path (`git revert` + redeploy, or platform deployment rollback in Render/Cloudflare dashboard).
+
+//STYLING, TOOLING & REPRODUCIBLE BUILDS
+ - **Vite Configuration**:
+   - Configure clean path aliases (`@/` -> `src/`), explicit dev server proxy rules for local API testing, manual chunk splitting for heavy vendors (charts, 3D, editors), and `VITE_` prefix discipline for public-only env vars.
+ - **Styling Architecture (Tailwind CSS or CSS Modules)**:
+   - Keep design tokens centralized in CSS custom properties (`:root` variables for colors, radius, spacing, shadows, z-index layers) mapped into Tailwind config or CSS Modules.
+   - Avoid mixing conflicting styling systems in the same component; keep class ordering consistent and remove dead CSS.
+ - **Code Quality Tooling**:
+   - Configure **ESLint** (React hooks rules, TypeScript recommended rules, unused imports) and **Prettier** (consistent quotes, semicolons, print width, trailing commas) with non-conflicting configs.
+   - Add package scripts for every check: `dev`, `build`, `preview`, `typecheck`, `lint`, `format`, `test`.
+ - **Pinned & Reproducible Versions**:
+   - Always commit lockfiles (`package-lock.json` / `pnpm-lock.yaml`) and pin the Node runtime version (`.nvmrc` or `engines` field in `package.json`).
+   - Prefer exact or lockfile-verified versions over floating `latest` tags in production dependencies and CI actions.
+
+//PRODUCT FEATURES & THIRD-PARTY INTEGRATIONS
+ - **Push Notifications (Web Push / Service Worker)**:
+   - Ask for notification permission only after a clear user action (never on initial page load).
+   - Store push subscriptions securely per user/device, support clean unsubscribe/opt-out, and handle expired endpoints (`410 Gone`) gracefully.
+ - **Payments (Webhooks & Server-Side Verification)**:
+   - Never trust client-side payment success redirects alone; fulfill orders, unlock digital downloads, or credit balances **only** after verifying the payment provider's signed server-side webhook.
+   - Handle webhooks idempotently (store processed event IDs so retries never double-credit), log payment state transitions (`pending`, `paid`, `failed`, `refunded`), and handle currency precision strictly.
+ - **Transactional Email**:
+   - Send emails (order receipts, password resets, download links, verification codes) strictly from backend/serverless functions using a dedicated provider API.
+   - Include plain-text fallbacks, safe escaped HTML templates, retry/error logging, and clear sender/reply-to headers without leaking API keys.
+ - **File Uploads & Digital Delivery**:
+   - Validate file type (extension + MIME + magic bytes when critical), enforce strict size limits on both client and server, and rename files to UUIDs on upload.
+   - Use direct-to-storage presigned upload URLs for large files so serverless functions do not hit memory/timeout limits, and deliver paid files via short-lived signed URLs.
+ - **AI API Integration**:
+   - Proxy all AI provider calls through your backend/edge worker so API keys are never exposed in client bundles.
+   - Support streaming responses for chat/generation UX, set strict request timeouts, enforce per-user rate limits/quotas, sanitize rendered markdown output (prevent XSS), and return graceful fallback states on quota/429 or upstream errors.

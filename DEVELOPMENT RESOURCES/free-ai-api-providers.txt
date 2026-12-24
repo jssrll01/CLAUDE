@@ -1,0 +1,75 @@
+FREE AI API PROVIDERS (checked December 13, 2026)
+Main free options found, not every provider in existence. Limits change often
+and can differ by model. RPM = requests per minute, RPD = requests per day.
+Check each provider's data terms before sending private information.
+
+QUICK PICKS
+General use:      Google Gemini
+Speed:            Groq
+Many models:      OpenRouter
+
+
+ONGOING FREE TIERS
+------------------
+
+1. Google Gemini (AI Studio)
+   Link:   https://aistudio.google.com
+   Limit:  Varies by model, shown in your AI Studio account
+   Others: Free Gemini Flash models, text, image and audio input
+
+2. Groq
+   Link:   https://console.groq.com
+   Limit:  30 RPM, 1,000 RPD, 200,000 tokens/day (gpt-oss-120b)
+   Others: No card, very fast, open models
+
+3. OpenRouter
+   Link:   https://openrouter.ai
+   Limit:  20 RPM, 50 RPD (1,000 RPD after buying $10 of credits)
+   Others: One key for many models, use the ones ending in :free
+
+4. Cloudflare Workers AI
+   Link:   https://developers.cloudflare.com/workers-ai/
+   Limit:  10,000 Neurons/day (Cloudflare's usage unit)
+   Others: Text, image, speech and embedding models
+
+5. NVIDIA NIM
+   Link:   https://build.nvidia.com
+   Limit:  About 1,000 RPD (third-party figure)
+   Others: Large model list, phone verification, meant for testing
+
+6. Cohere (trial key)
+   Link:   https://dashboard.cohere.com
+   Limit:  1,000 calls/month, 20 chat RPM
+   Others: Embeddings and rerank, non-commercial use only
+
+7. SambaNova
+   Link:   https://cloud.sambanova.ai
+   Limit:  20 RPM, 20 RPD, 200,000 tokens/day per model
+   Others: Open models
+
+8. Hugging Face
+   Link:   https://huggingface.co
+   Limit:  Small monthly credit (about $0.10)
+   Others: Access to many open models
+
+9. Vercel AI Gateway
+   Link:   https://vercel.com/ai-gateway
+   Limit:  $5 free credit/month
+   Others: One API for many models
+
+10. Z.ai
+    Link:   https://z.ai
+    Limit:  Not published
+    Others: GLM Flash models listed at $0
+
+11. OVHcloud AI Endpoints
+    Link:   https://endpoints.ai.cloud.ovh.net
+    Limit:  2 RPM per IP without a key
+    Others: Open models
+
+
+NOT ONGOING FREE TIERS
+----------------------
+Cerebras:       $5 trial credit for 30 days, needs a payment method
+Mistral:        free mode no longer covers API calls
+GitHub Models:  closed to new users

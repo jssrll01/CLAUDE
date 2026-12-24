@@ -1,0 +1,2830 @@
+//SECURITY (SERVER)
+
+//SERVER SECURITY STANDARD
+ - Server Security Standard
+ - Server Security Architecture
+ - Server Security Principles
+ - Server Security Guidelines
+ - Server Security Best Practices
+ - Secure Server Design
+ - Secure Server Configuration
+ - Secure Server Implementation
+ - Server Threat Modeling
+ - Server Attack Surface Analysis
+ - Server Vulnerability Assessment
+ - Server Security Auditing
+ - Server Hardening
+ - Secure-by-Default Configuration
+ - Defense-in-Depth Architecture
+ - Least-Privilege Principle
+ - Zero-Trust Security Model
+ - Fail-Secure Design
+ - Secure Failure Handling
+ - Production Security Enforcement
+
+//Server Security Standard:
+ - Enforce hardened, production-grade security on every backend route, script, and API—never ship "temporary" insecure shortcuts.
+
+//Defense-in-Depth & Zero-Trust:
+ - Layer independent protections (network -> auth -> validation -> database RLS -> output encoding) and never trust client payloads or internal network origin alone.
+
+//Least-Privilege & Fail-Secure:
+ - Grant every process, user, and token the minimum permissions required; deny access by default whenever a check fails or errors occur.
+
+//Production Security Enforcement:
+ - Disable debug modes, stack traces, directory listings, and test endpoints in production builds automatically.
+
+//SERVER ACCESS CONTROL
+ - Server Access Control
+ - Server Authentication
+ - Server Authorization
+ - Server Identity Verification
+ - Server Account Restrictions
+ - Administrative Access Restrictions
+ - Privileged Account Protection
+ - Role-Based Access Control
+ - Permission-Based Access Control
+ - Resource-Level Authorization
+ - Function-Level Authorization
+ - Ownership Verification
+ - Privilege Escalation Prevention
+ - Unauthorized Access Prevention
+ - Anonymous Access Restrictions
+ - Default Account Restrictions
+ - Default Credential Removal
+ - Account Lockout Protection
+ - Session Access Control
+ - Service Account Restrictions
+ - Least-Privilege Permissions
+ - No Trust in Client-Supplied Roles
+ - No Frontend-Only Authorization
+
+//Server Access Control:
+ - Verify authentication (`who are you`) and authorization (`can you touch this exact record`) strictly on the server for every protected route.
+
+//Ownership Verification & RBAC:
+ - Check `record.owner_id === session.user_id` or verified server-side role claims before reading, updating, or deleting any resource.
+
+//No Client-Supplied Roles or Frontend-Only Auth:
+ - Never trust `role`, `isAdmin`, `price`, or `userId` sent in the request body; derive identity and privileges strictly from verified server sessions/JWTs.
+
+//Account Lockout & Default Credentials:
+ - Remove all default/demo admin credentials and throttle repeated failed login attempts to prevent brute-force privilege escalation.
+
+//SERVER AUTHENTICATION
+ - Secure Server Authentication
+ - Password Hashing
+ - Strong Password Hashing Algorithms
+ - Password Salt Management
+ - Password Verification Security
+ - Multi-Factor Authentication
+ - Authentication Token Validation
+ - JWT Signature Verification
+ - Token Expiration Validation
+ - Token Issuer Validation
+ - Token Audience Validation
+ - Token Revocation
+ - Session Authentication
+ - Session Expiration
+ - Session Rotation
+ - Session Fixation Prevention
+ - Brute-Force Protection
+ - Credential Stuffing Prevention
+ - Password Spraying Prevention
+ - Authentication Bypass Prevention
+ - Secure Password Reset
+ - Secure Account Recovery
+ - Login Attempt Monitoring
+ - No Plaintext Password Storage
+ - No Passwords in Server Logs
+
+//Password Hashing:
+ - Hash passwords exclusively with `argon2id`, `scrypt`, or `bcrypt` (cost >= 10) using unique per-user salts; never use `md5`, `sha1`, or plaintext.
+
+//JWT & Token Validation:
+ - Verify cryptographic signature, allowed algorithm (prevent `alg: none`), `exp`, `iss`, and `aud` on every incoming token.
+
+//Session Rotation & Revocation:
+ - Regenerate session IDs on login/privilege change, expire idle sessions, and invalidate all active tokens on password reset or logout.
+
+//Brute-Force & Enumeration Defense:
+ - Return generic login/reset errors ("Invalid email or password"), enforce rate limits, and never log submitted passwords.
+
+//SERVER REQUEST SECURITY
+ - Server Request Validation
+ - Request Schema Validation
+ - Request Body Validation
+ - Request Header Validation
+ - Query Parameter Validation
+ - Path Parameter Validation
+ - HTTP Method Validation
+ - Content-Type Validation
+ - Request Origin Validation
+ - Request Size Restrictions
+ - Payload Size Restrictions
+ - Request Timeout Enforcement
+ - Request Rate Limiting
+ - Request Throttling
+ - Request Queue Restrictions
+ - Request Flood Protection
+ - Malformed Request Rejection
+ - Unexpected Parameter Rejection
+ - Duplicate Request Prevention
+ - Idempotency Validation
+ - Request Replay Prevention
+ - HTTP Request Smuggling Prevention
+ - HTTP Header Injection Prevention
+ - Parameter Pollution Prevention
+ - Mass Assignment Prevention
+
+//Request Schema & Method Validation:
+ - Validate exact HTTP method, `Content-Type`, body schema, query params, and path params with strict allowlists (Zod/Pydantic/JSON Schema).
+
+//Mass Assignment Prevention:
+ - Explicitly pick allowed fields when saving to the database—never pass raw `req.body` directly into ORM `.create()` or `.update()`.
+
+//Rate Limiting & Payload Caps:
+ - Enforce strict body size limits, request timeouts, and per-IP/per-user rate limits on auth, search, upload, and checkout endpoints.
+
+//Idempotency & Replay Defense:
+ - Require idempotency keys on payment/order mutations to prevent duplicate charges from retries or double-clicks.
+
+//SERVER INPUT & OUTPUT SECURITY
+ - Server-Side Input Validation
+ - Server-Side Input Sanitization
+ - Server-Side Output Encoding
+ - Server-Side Response Validation
+ - Data Type Validation
+ - Data Length Validation
+ - Data Format Validation
+ - Data Range Validation
+ - Character Encoding Validation
+ - Unicode Normalization
+ - Null Byte Injection Prevention
+ - Control Character Injection Prevention
+ - HTML Injection Prevention
+ - JavaScript Injection Prevention
+ - Command Injection Prevention
+ - SQL Injection Prevention
+ - NoSQL Injection Prevention
+ - Template Injection Prevention
+ - Expression Injection Prevention
+ - Path Injection Prevention
+ - Header Injection Prevention
+ - Unsafe Deserialization Prevention
+ - Prototype Pollution Prevention
+ - Regular Expression Denial of Service Prevention
+ - No Blind Trust in Client Input
+
+//Server-Side Validation:
+ - Validate type, length, format, numeric bounds, and Unicode encoding on every input; reject null bytes and unexpected control characters.
+
+//Injection Prevention:
+ - Always use parameterized SQL queries (`$1`, `?`), never string concatenation; escape/encode HTML output and never evaluate untrusted templates or code.
+
+//Prototype Pollution & ReDoS:
+ - Block `__proto__`, `constructor`, and `prototype` keys in JSON merges, and avoid catastrophic backtracking regexes on user strings.
+
+//Unsafe Deserialization:
+ - Parse untrusted data strictly as plain JSON—never use Python `pickle`, `eval()`, `exec()`, or unsafe YAML loaders on client input.
+
+//SERVER-SIDE ATTACK PREVENTION
+ - Remote Code Execution Prevention
+ - Command Injection Prevention
+ - SQL Injection Prevention
+ - NoSQL Injection Prevention
+ - Server-Side Request Forgery Prevention
+ - Cross-Site Scripting Prevention
+ - Cross-Site Request Forgery Prevention
+ - XML External Entity Prevention
+ - Directory Traversal Prevention
+ - Path Traversal Prevention
+ - Local File Inclusion Prevention
+ - Remote File Inclusion Prevention
+ - Arbitrary File Read Prevention
+ - Arbitrary File Write Prevention
+ - Insecure Deserialization Prevention
+ - Prototype Pollution Prevention
+ - Open Redirect Prevention
+ - HTTP Request Smuggling Prevention
+ - HTTP Response Splitting Prevention
+ - Denial-of-Service Prevention
+ - Resource Exhaustion Prevention
+ - Race Condition Prevention
+ - Time-of-Check to Time-of-Use Prevention
+ - Privilege Escalation Prevention
+ - Information Disclosure Prevention
+
+//SSRF & Open Redirect Prevention:
+ - Allowlist permitted outbound domains/schemes (`https:`) and block private/loopback/metadata IPs (`127.0.0.1`, `10.0.0.0/8`, `169.254.169.254`).
+
+//CSRF & XSS Prevention:
+ - Enforce `SameSite=Lax/Strict` cookies, anti-CSRF tokens on cookie-auth mutations, and strict HTML escaping/CSP policies.
+
+//Race Condition & TOCTOU Prevention:
+ - Wrap balance, stock, and coupon mutations inside atomic database transactions with row-level locks or conditional updates (`WHERE stock >= qty`).
+
+//SERVER FILE SYSTEM SECURITY
+ - File System Access Restrictions
+ - Server Directory Access Restrictions
+ - File Permission Management
+ - Directory Permission Management
+ - File Ownership Validation
+ - File Path Validation
+ - File Name Sanitization
+ - Path Traversal Prevention
+ - Symbolic Link Attack Prevention
+ - Arbitrary File Access Prevention
+ - Sensitive File Protection
+ - Configuration File Protection
+ - Private Key File Protection
+ - Temporary File Security
+ - Temporary File Cleanup
+ - Secure File Creation
+ - Secure File Deletion
+ - File Upload Restrictions
+ - File Download Authorization
+ - File Type Validation
+ - File Signature Validation
+ - MIME Type Validation
+ - File Size Restrictions
+ - Malicious File Detection
+ - Archive Extraction Security
+ - Archive Bomb Prevention
+ - Executable File Restrictions
+ - No Public Access to Private Directories
+ - No Execution of Untrusted Uploaded Files
+
+//Path Traversal Prevention:
+ - Normalize paths with `path.resolve()` / `Path.resolve()` and assert the resolved path strictly starts with the intended base directory before reading or writing.
+
+//Upload Hardening:
+ - Enforce file size caps, allowlisted extensions + magic-byte signature verification, randomized server filenames, and store outside executable public roots.
+
+//Archive & Temp File Safety:
+ - Guard zip/tar extraction against zip-slip (`../` paths) and zip bombs (max uncompressed size), and delete temporary files reliably in `finally` blocks.
+
+//SERVER PROCESS SECURITY
+ - Process Isolation
+ - Process Permission Restrictions
+ - Process Ownership Restrictions
+ - Process Execution Restrictions
+ - Secure Process Initialization
+ - Secure Process Termination
+ - Child Process Restrictions
+ - Command Execution Restrictions
+ - Shell Execution Restrictions
+ - Subprocess Input Validation
+ - Subprocess Timeout Enforcement
+ - Process Resource Limits
+ - Memory Usage Restrictions
+ - CPU Usage Restrictions
+ - File Descriptor Restrictions
+ - Background Process Monitoring
+ - Zombie Process Prevention
+ - Orphan Process Management
+ - Privilege Dropping
+ - No Unnecessary Root Execution
+ - No Unrestricted Shell Commands
+ - No Execution of Untrusted Code
+
+//Subprocess & Shell Safety:
+ - Avoid spawning shells (`shell=True` / `exec()`) with user input; pass explicit argument arrays (`spawn`/`subprocess.run([...])`) with timeouts enforced.
+
+//Least-Privilege Processes:
+ - Run servers as unprivileged non-root users with tight memory, CPU, and execution time limits.
+
+//SERVER RUNTIME SECURITY
+ - Runtime Security Standard
+ - Runtime Environment Validation
+ - Runtime Permission Restrictions
+ - Runtime Dependency Validation
+ - Runtime Configuration Validation
+ - Runtime Isolation
+ - Runtime Resource Limits
+ - Runtime Error Handling
+ - Runtime Exception Handling
+ - Runtime Memory Protection
+ - Runtime Process Monitoring
+ - Runtime Integrity Verification
+ - Runtime Vulnerability Monitoring
+ - Runtime Patch Management
+ - Runtime Version Management
+ - Production Debug Mode Restrictions
+ - Production Stack Trace Restrictions
+ - Unhandled Exception Protection
+ - Unhandled Promise Rejection Handling
+ - Secure Application Shutdown
+ - Graceful Shutdown Handling
+
+//Runtime Validation & Shutdown:
+ - Validate required env variables on startup (fail fast if missing), catch unhandled rejections/exceptions cleanly, and handle `SIGTERM`/`SIGINT` with graceful drain.
+
+//SERVER NETWORK SECURITY
+ - Network Security Standard
+ - Network Access Control
+ - Network Segmentation
+ - Firewall Configuration
+ - Inbound Traffic Restrictions
+ - Outbound Traffic Restrictions
+ - Port Access Restrictions
+ - Service Exposure Restrictions
+ - Private Network Isolation
+ - Internal Service Protection
+ - Internal Network Access Control
+ - DNS Security
+ - DNS Rebinding Prevention
+ - IP Address Validation
+ - IP Allowlisting
+ - IP Denylisting
+ - Private IP Access Restrictions
+ - Localhost Access Restrictions
+ - Internal Metadata Endpoint Protection
+ - Secure Proxy Configuration
+ - Reverse Proxy Security
+ - Load Balancer Security
+ - Network Traffic Monitoring
+ - Suspicious Connection Detection
+ - Unnecessary Port Closure
+ - No Unrestricted Internal Network Access
+
+//Network Exposure:
+ - Expose only required public ports (`80`/`443` via reverse proxy); keep databases, caches, and internal admin services bound privately.
+
+//SERVER CONNECTION SECURITY
+ - HTTPS Enforcement
+ - TLS Encryption
+ - TLS Version Restrictions
+ - TLS Certificate Validation
+ - Certificate Expiration Monitoring
+ - Secure Cipher Configuration
+ - Secure Connection Handling
+ - Secure Socket Configuration
+ - Connection Timeout Enforcement
+ - Connection Pool Restrictions
+ - Keep-Alive Configuration
+ - Secure Proxy Headers
+ - Trusted Proxy Configuration
+ - Client IP Verification
+ - Secure WebSocket Connections
+ - WebSocket Authentication
+ - WebSocket Authorization
+ - WebSocket Origin Validation
+ - WebSocket Message Validation
+ - WebSocket Rate Limiting
+ - WebSocket Connection Limits
+ - Unauthenticated Connection Prevention
+
+//TLS & WebSocket Hardening:
+ - Enforce HTTPS/TLS 1.2+ everywhere, trust proxy headers (`X-Forwarded-For`) only from known reverse proxies, and authenticate/validate WebSocket upgrades, origins, and message rates.
+
+//SERVER HTTP SECURITY
+ - HTTP Security Header Configuration
+ - Strict-Transport-Security
+ - Content-Security-Policy
+ - X-Content-Type-Options
+ - X-Frame-Options
+ - Referrer-Policy
+ - Permissions-Policy
+ - Cache-Control Configuration
+ - Secure Cookie Configuration
+ - HttpOnly Cookie Attribute
+ - Secure Cookie Attribute
+ - SameSite Cookie Attribute
+ - Clickjacking Prevention
+ - MIME Sniffing Prevention
+ - HTTP Method Restrictions
+ - Secure Redirect Handling
+ - Server Banner Restrictions
+ - Server Fingerprint Exposure Prevention
+ - HTTP Error Information Restrictions
+ - Sensitive Response Caching Prevention
+
+//HTTP Security Headers:
+ - Set `Strict-Transport-Security`, `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy`.
+
+//Cookies & Cache-Control:
+ - Mark auth cookies `HttpOnly; Secure; SameSite=Lax/Strict`; set `Cache-Control: no-store` on private/authenticated API responses; strip `X-Powered-By` server banners.
+
+//SERVER SESSION SECURITY
+ - Secure Session Management
+ - Session Identifier Randomization
+ - Session Identifier Rotation
+ - Session Expiration
+ - Session Invalidation
+ - Session Revocation
+ - Session Fixation Prevention
+ - Session Hijacking Prevention
+ - Session Replay Prevention
+ - Concurrent Session Restrictions
+ - Device Session Management
+ - Secure Cookie-Based Sessions
+ - Session Ownership Validation
+ - Session Permission Validation
+ - Session Activity Monitoring
+ - Inactive Session Termination
+ - Secure Logout Handling
+ - Password Change Session Revocation
+ - Account Compromise Session Revocation
+ - No Sensitive Session Data in URLs
+
+//Session Security:
+ - Generate cryptographically random session IDs, store them strictly in `HttpOnly` cookies (never URL query strings), and revoke immediately on logout or password change.
+
+//SERVER API & ENDPOINT SECURITY
+ - Server API Authentication
+ - Server API Authorization
+ - Endpoint Access Restrictions
+ - Endpoint Ownership Validation
+ - Endpoint Permission Validation
+ - Endpoint Input Validation
+ - Endpoint Output Sanitization
+ - Endpoint Rate Limiting
+ - Endpoint Request Size Restrictions
+ - Endpoint Timeout Enforcement
+ - Endpoint Abuse Prevention
+ - Endpoint Enumeration Prevention
+ - Endpoint Information Disclosure Prevention
+ - API Version Restrictions
+ - API Key Validation
+ - Token Validation
+ - API Scope Validation
+ - API Error Sanitization
+ - API Response Filtering
+ - API Resource Quotas
+ - Unauthenticated Endpoint Restrictions
+ - Sensitive Endpoint Protection
+ - No Unnecessary Public Endpoints
+
+//API Response Filtering:
+ - Explicitly select/whitelist returned JSON fields—never leak `password_hash`, internal flags, or other users' emails/metadata in API responses.
+
+//SERVER-TO-SERVER COMMUNICATION
+ - Service-to-Service Authentication
+ - Service-to-Service Authorization
+ - Mutual TLS Where Appropriate
+ - Internal API Authentication
+ - Internal API Authorization
+ - Service Identity Verification
+ - Internal Token Validation
+ - Internal Network Restrictions
+ - Secure Service Discovery
+ - Secure Message Transmission
+ - Internal Request Validation
+ - Internal Response Validation
+ - Service Account Isolation
+ - Credential Rotation
+ - Internal Service Rate Limiting
+ - No Trust in Internal Network Location
+ - No Unauthenticated Internal Services
+
+//Service-to-Service Security:
+ - Authenticate internal webhooks and microservice calls using signed tokens/HMAC secrets with constant-time signature comparison.
+
+//SERVER DATABASE CONNECTION SECURITY
+ - Secure Database Connections
+ - Database Connection Authentication
+ - Database Connection Authorization
+ - Database Credential Protection
+ - Database Connection Encryption
+ - Database Connection Pool Restrictions
+ - Database Connection Timeout
+ - Database Query Timeout
+ - Database Permission Restrictions
+ - Database Account Isolation
+ - Database Transaction Security
+ - Database Error Sanitization
+ - Database Connection Monitoring
+ - Database Connection Leak Prevention
+ - Database Connection Exhaustion Prevention
+ - No Database Credentials in Source Code
+ - No Direct Database Access From Untrusted Clients
+
+//Database Connection Safety:
+ - Connect over encrypted TLS using least-privilege credentials loaded strictly from env vars; enforce pool limits, query timeouts, and sanitized error responses.
+
+//SERVER ENVIRONMENT & SECRET SECURITY
+ - Server Environment Variable Protection
+ - Server Secret Management
+ - Server API Key Protection
+ - Server Database Credential Protection
+ - Server Token Secret Protection
+ - Server Signing Key Protection
+ - Server Encryption Key Protection
+ - Environment Variable Validation
+ - Environment Variable Isolation
+ - Secret Access Restrictions
+ - Secret Rotation
+ - Secret Revocation
+ - Secret Expiration
+ - Secret Leakage Detection
+ - Secret Redaction
+ - Secret Permission Management
+ - Production Secret Isolation
+ - No Hardcoded Credentials
+ - No Secrets in Logs
+ - No Secrets in Error Responses
+ - No Secrets in Build Artifacts
+ - No Secrets in Public Files
+ - No Secrets in Git Repositories
+ - No Secrets in Client-Side Bundles
+
+//Secret Protection:
+ - Never hardcode API keys, JWT secrets, service-role keys, or DB passwords in code, git repos, logs, error responses, or client bundles; keep `.env` strictly in `.gitignore`.
+
+//SERVER CONFIGURATION SECURITY
+ - Secure Server Defaults
+ - Production Configuration Validation
+ - Development and Production Isolation
+ - Debug Mode Restrictions
+ - Directory Listing Restrictions
+ - Unnecessary Service Disabling
+ - Unnecessary Module Disabling
+ - Unnecessary Endpoint Disabling
+ - Unnecessary Permission Removal
+ - Default Credential Removal
+ - Configuration File Protection
+ - Configuration Integrity Validation
+ - Secure Error Page Configuration
+ - Secure Temporary Directory Configuration
+ - Secure File Permission Configuration
+ - Secure Process Permission Configuration
+ - Server Banner Restriction
+ - Server Status Endpoint Protection
+ - Administrative Panel Protection
+ - Management Interface Restrictions
+
+//Secure Defaults:
+ - Separate dev/staging/prod configs cleanly, disable unused modules/admin endpoints, restrict file permissions (`chmod 600` for secrets), and hide server version fingerprints.
+
+//SERVER DEPENDENCY SECURITY
+ - Dependency Security Standard
+ - Dependency Vulnerability Scanning
+ - Dependency Version Validation
+ - Dependency Update Management
+ - Dependency Patch Management
+ - Dependency Lockfile Enforcement
+ - Dependency Integrity Verification
+ - Package Signature Verification
+ - Software Supply Chain Security
+ - Malicious Package Detection
+ - Dependency Confusion Prevention
+ - Typosquatting Prevention
+ - Transitive Dependency Auditing
+ - Unused Dependency Removal
+ - Abandoned Package Detection
+ - Unmaintained Dependency Detection
+ - License Compliance Verification
+ - Runtime Dependency Restrictions
+ - Development Dependency Isolation
+ - Secure Package Installation
+ - No Unverified Dependencies
+ - No Unnecessary Runtime Packages
+
+//Supply Chain Safety:
+ - Commit lockfiles (`package-lock.json`), audit regularly (`npm audit` / `pip-audit`), remove unused packages, and avoid installing unverified typosquatted dependencies.
+
+//SERVER MEMORY & RESOURCE SECURITY
+ - Memory Usage Restrictions
+ - Memory Leak Prevention
+ - Memory Exhaustion Prevention
+ - CPU Usage Restrictions
+ - CPU Exhaustion Prevention
+ - Disk Usage Restrictions
+ - Disk Exhaustion Prevention
+ - File Descriptor Restrictions
+ - Connection Limit Enforcement
+ - Request Queue Limits
+ - Worker Thread Restrictions
+ - Process Count Restrictions
+ - Payload Size Restrictions
+ - Execution Time Restrictions
+ - Recursion Depth Restrictions
+ - Background Task Limits
+ - Resource Quota Enforcement
+ - Resource Consumption Monitoring
+ - Denial-of-Service Prevention
+ - Regular Expression Denial of Service Prevention
+ - Unbounded Loop Prevention
+ - Unbounded Query Prevention
+ - Unbounded File Processing Prevention
+
+//Resource Bounds:
+ - Always paginate database queries (`LIMIT`/`OFFSET` or cursor), cap upload/body sizes, limit recursion depth, and bound concurrent worker queues.
+
+//SERVER ERROR & EXCEPTION SECURITY
+ - Secure Error Handling
+ - Global Exception Handling
+ - Unhandled Exception Protection
+ - Unhandled Promise Rejection Handling
+ - Internal Error Sanitization
+ - Database Error Sanitization
+ - API Error Sanitization
+ - File System Error Sanitization
+ - Authentication Error Sanitization
+ - Authorization Error Sanitization
+ - Secure Fallback Responses
+ - Error Logging Restrictions
+ - Stack Trace Exposure Prevention
+ - Debug Information Exposure Prevention
+ - Internal Path Exposure Prevention
+ - Environment Detail Exposure Prevention
+ - Credential Exposure Prevention
+ - Secure Process Recovery
+ - Fail-Secure Error Handling
+ - No Sensitive Information in Error Responses
+
+//Error Sanitization:
+ - Return clean generic messages (`"Something went wrong"`, `"Unauthorized"`, `"Invalid input"`) + opaque request ID to clients while logging redacted details strictly server-side.
+
+//SERVER LOGGING & AUDITING
+ - Secure Server Logging
+ - Authentication Event Logging
+ - Authorization Event Logging
+ - Administrative Action Logging
+ - Privilege Change Logging
+ - Configuration Change Logging
+ - Server Access Logging
+ - API Request Logging
+ - Suspicious Activity Logging
+ - Failed Login Monitoring
+ - Unusual Traffic Monitoring
+ - Resource Usage Monitoring
+ - Process Activity Monitoring
+ - Security Event Monitoring
+ - Log Access Restrictions
+ - Log Integrity Protection
+ - Log Retention Management
+ - Log Rotation
+ - Log Storage Protection
+ - Audit Trail Management
+ - Sensitive Data Redaction
+ - Password Redaction
+ - Token Redaction
+ - API Key Redaction
+ - No Credentials in Logs
+ - No Unnecessary Personal Data in Logs
+
+//Audit Logging & Redaction:
+ - Log auth events, admin actions, and permission failures with timestamps and request IDs; automatically scrub passwords, JWTs, cookies, and API keys before writing logs.
+
+//SERVER BACKUP & RECOVERY SECURITY
+ - Secure Backup Management
+ - Backup Encryption
+ - Backup Access Restrictions
+ - Backup Integrity Verification
+ - Backup Retention Management
+ - Backup Rotation
+ - Backup Restoration Testing
+ - Disaster Recovery Planning
+ - Recovery Point Objective Definition
+ - Recovery Time Objective Definition
+ - Server Configuration Backup
+ - Database Backup Protection
+ - Secret Backup Protection
+ - Backup Isolation
+ - Ransomware Protection
+ - Unauthorized Backup Access Prevention
+ - Secure Data Restoration
+ - Backup Deletion Security
+ - Recovery Procedure Documentation
+
+//Backup Security:
+ - Encrypt backups at rest, restrict access tightly, isolate from live write access, and periodically test restoration to verify integrity.
+
+//SERVER UPDATE & PATCH SECURITY
+ - Server Patch Management
+ - Operating System Updates
+ - Runtime Security Updates
+ - Framework Security Updates
+ - Dependency Security Updates
+ - Web Server Updates
+ - Security Patch Verification
+ - Vulnerability Remediation
+ - Critical Patch Prioritization
+ - Unsupported Software Detection
+ - End-of-Life Software Detection
+ - Update Integrity Verification
+ - Secure Update Installation
+ - Update Rollback Planning
+ - Server Version Monitoring
+ - Security Advisory Monitoring
+ - No Unpatched Critical Vulnerabilities
+ - No Unsupported Production Runtime
+
+//Patch Management:
+ - Stay on supported LTS runtimes, prioritize critical CVE patches promptly, verify integrity, and keep clean rollback steps ready.
+
+//SERVER CONTAINER SECURITY
+ - Container Security Standard
+ - Container Image Scanning
+ - Container Image Integrity Verification
+ - Minimal Base Image Usage
+ - Trusted Base Image Usage
+ - Container User Restrictions
+ - Non-Root Container Execution
+ - Container Capability Restrictions
+ - Container Resource Limits
+ - Container Network Isolation
+ - Container Filesystem Restrictions
+ - Read-Only Filesystem Where Appropriate
+ - Secret Mount Restrictions
+ - Container Runtime Monitoring
+ - Container Escape Prevention
+ - Container Privilege Escalation Prevention
+ - Container Patch Management
+ - Container Registry Access Control
+ - Container Image Version Pinning
+ - No Privileged Containers Without Justification
+
+//Container Hardening:
+ - Use minimal pinned base images (e.g., Alpine), drop privileges to a non-root `USER`, avoid `--privileged`, and cap container memory/CPU.
+
+//SERVER DEPLOYMENT SECURITY
+ - Secure Deployment Pipeline
+ - Deployment Access Control
+ - Deployment Authentication
+ - Deployment Authorization
+ - Build Artifact Verification
+ - Deployment Integrity Verification
+ - Production Environment Isolation
+ - Production Secret Injection
+ - Deployment Approval Restrictions
+ - Secure Rollback Procedures
+ - Deployment Audit Logging
+ - Release Integrity Verification
+ - Infrastructure Configuration Validation
+ - Post-Deployment Security Testing
+ - Production Debug Mode Verification
+ - No Unverified Production Artifacts
+ - No Development Credentials in Production
+
+//Deployment Safety:
+ - Inject production secrets at runtime/platform level (never baked into images), verify builds before promotion, and confirm debug mode is off post-deploy.
+
+//SERVER AVAILABILITY & RESILIENCE
+ - Server Availability Monitoring
+ - Health Check Protection
+ - Readiness Check Protection
+ - Liveness Check Protection
+ - Graceful Shutdown
+ - Graceful Restart
+ - Service Recovery
+ - Process Restart Policies
+ - Request Timeout Enforcement
+ - Connection Timeout Enforcement
+ - Retry Limits
+ - Exponential Backoff
+ - Circuit Breaker Implementation
+ - Queue Overflow Protection
+ - Traffic Spike Protection
+ - Load Management
+ - Failover Planning
+ - Resource Exhaustion Prevention
+ - Denial-of-Service Mitigation
+ - Dependency Failure Handling
+ - Secure Maintenance Mode
+ - Controlled Service Degradation
+
+//Resilience Controls:
+ - Keep health endpoints lightweight and free of internal secrets; enforce timeouts, bounded retries with exponential backoff, and graceful degradation when dependencies stall.
+
+//SERVER MONITORING & INCIDENT RESPONSE
+ - Server Security Monitoring
+ - Intrusion Detection
+ - Suspicious Process Detection
+ - Unauthorized Access Detection
+ - Configuration Drift Detection
+ - File Integrity Monitoring
+ - Malware Detection
+ - Vulnerability Monitoring
+ - Security Alert Management
+ - Incident Response Plan
+ - Security Incident Classification
+ - Credential Compromise Response
+ - Server Compromise Response
+ - Unauthorized Access Investigation
+ - Evidence Preservation
+ - Security Log Review
+ - Secret Rotation During Incidents
+ - Compromised Session Revocation
+ - Service Isolation During Incidents
+ - Recovery Verification
+ - Post-Incident Security Review
+
+//Incident Response:
+ - On suspected breach: isolate affected service, revoke active sessions, rotate compromised secrets immediately, preserve logs, verify clean state, and patch root cause.
+
+//SERVER SECURITY TESTING
+ - Server Security Testing
+ - Server Configuration Auditing
+ - Server Permission Auditing
+ - Server Authentication Testing
+ - Server Authorization Testing
+ - Privilege Escalation Testing
+ - Network Exposure Testing
+ - Port Scanning
+ - Vulnerability Scanning
+ - Dependency Vulnerability Scanning
+ - Static Application Security Testing
+ - Dynamic Application Security Testing
+ - Runtime Security Testing
+ - Penetration Testing
+ - API Security Testing
+ - File System Security Testing
+ - Session Security Testing
+ - Resource Exhaustion Testing
+ - Denial-of-Service Resilience Testing
+ - Backup Restoration Testing
+ - Security Regression Testing
+ - Production Security Verification
+
+//Security Verification:
+ - Explicitly test unauthenticated access, cross-user resource tampering (IDOR), malformed payloads, missing env vars, and oversized uploads before shipping.
+
+//SERVER SECURITY QUALITY GATE
+ - Never Run Untrusted Code on the Server
+ - Never Execute Unvalidated Shell Commands
+ - Never Trust Client-Supplied Permissions
+ - Never Expose Private Server Files
+ - Never Expose Internal Server Paths
+ - Never Expose Stack Traces in Production
+ - Never Expose Server Credentials
+ - Never Store Plaintext Passwords
+ - Never Run Unnecessary Processes as Root
+ - Never Allow Unrestricted File System Access
+ - Never Allow Unrestricted Network Access
+ - Never Allow Unrestricted Resource Consumption
+ - Never Allow Unauthenticated Sensitive Operations
+ - Never Allow Unauthorized Administrative Actions
+ - Never Disable Security Controls to Fix Errors
+ - Never Ignore Critical Security Vulnerabilities
+ - Never Use Unverified Dependencies
+ - Never Deploy Unverified Build Artifacts
+ - Never Expose Development Configuration in Production
+ - Never Trust Internal Network Location Alone
+ - Always Enforce Server-Side Authorization
+ - Always Validate Incoming Requests
+ - Always Sanitize Sensitive Error Responses
+ - Always Restrict Server Permissions
+ - Always Protect Server Secrets
+ - Always Enforce Secure Connections
+ - Always Monitor Suspicious Activity
+ - Always Apply Security Patches
+ - Always Audit Server Dependencies
+ - Always Test Backup Restoration
+ - Always Verify Production Configuration
+ - Always Perform a Final Server Security Audit
+
+//SECURITY (API, ENV, ETC.)
+
+//API SECURITY STANDARD
+ - API Security Standard
+ - API Security Architecture
+ - API Security Principles
+ - API Security Guidelines
+ - API Security Best Practices
+ - Secure API Design
+ - Secure API Architecture
+ - API Threat Modeling
+ - API Attack Surface Analysis
+ - API Vulnerability Assessment
+ - API Security Auditing
+ - API Endpoint Protection
+ - API Access Control
+ - API Authentication
+ - API Authorization
+ - API Request Validation
+ - API Response Validation
+ - API Input Sanitization
+ - API Output Encoding
+ - API Rate Limiting
+ - API Abuse Prevention
+ - API Enumeration Prevention
+ - API Information Disclosure Prevention
+ - API Version Security
+ - API Lifecycle Security
+
+//API Security Standard:
+ - Treat every API endpoint as hostile-input-facing; enforce auth, schema validation, rate limiting, and output filtering by default.
+
+//Least-Privilege API Design:
+ - Expose only strictly required endpoints and fields; deprecate and remove legacy unmaintained API versions promptly.
+
+
+//API AUTHENTICATION & AUTHORIZATION
+ - API Authentication Security
+ - API Authorization Security
+ - API Key Authentication
+ - Token-Based Authentication
+ - OAuth 2.0 Security
+ - OpenID Connect Security
+ - JWT Authentication Security
+ - Access Token Protection
+ - Refresh Token Protection
+ - Token Expiration Management
+ - Token Revocation
+ - Refresh Token Rotation
+ - Token Signature Verification
+ - Token Issuer Validation
+ - Token Audience Validation
+ - Token Scope Validation
+ - Token Replay Prevention
+ - API Role-Based Access Control
+ - API Permission-Based Access Control
+ - API Resource-Level Authorization
+ - API Ownership Validation
+ - API Privilege Escalation Prevention
+ - API Authentication Bypass Prevention
+ - API Unauthorized Access Prevention
+ - No Trust in Client-Supplied Roles
+ - No Frontend-Only API Authorization
+
+//Token & JWT Verification:
+ - Keep access tokens short-lived, rotate refresh tokens on use, and verify cryptographic signature, `alg`, `exp`, `iss`, `aud`, and required `scope` on every request.
+
+//Server-Side Authorization:
+ - Always check object ownership and role permissions on the backend—never trust `role`, `userId`, or `isAdmin` sent by the client.
+
+
+//API REQUEST SECURITY
+ - Request Validation
+ - Request Schema Validation
+ - Request Body Validation
+ - Request Header Validation
+ - Query Parameter Validation
+ - URL Parameter Validation
+ - Path Parameter Validation
+ - HTTP Method Validation
+ - Content-Type Validation
+ - Accept Header Validation
+ - Request Size Restrictions
+ - Payload Size Restrictions
+ - Request Timeout Management
+ - Request Origin Validation
+ - Request Signature Verification
+ - Request Timestamp Validation
+ - Request Replay Attack Prevention
+ - Duplicate Request Prevention
+ - Idempotency Key Validation
+ - Malformed Request Rejection
+ - Unexpected Parameter Rejection
+ - Mass Assignment Prevention
+ - Parameter Pollution Prevention
+ - Request Smuggling Prevention
+
+//Strict Request Contracts:
+ - Reject unexpected HTTP methods, wrong `Content-Type`, oversized bodies, malformed JSON, and extra undeclared fields (prevent mass assignment).
+
+//Idempotency & Replay Safety:
+ - Require idempotency keys on financial/order mutations and validate signed request timestamps where replay attacks matter.
+
+
+//API RESPONSE SECURITY
+ - Response Data Validation
+ - Response Schema Validation
+ - Response Content-Type Validation
+ - Sensitive Data Filtering
+ - Sensitive Field Redaction
+ - Response Header Security
+ - Secure Error Responses
+ - Error Message Sanitization
+ - Internal Information Disclosure Prevention
+ - Stack Trace Exposure Prevention
+ - Database Error Exposure Prevention
+ - Server Configuration Exposure Prevention
+ - API Metadata Exposure Prevention
+ - Excessive Data Exposure Prevention
+ - Property-Level Authorization
+ - Response Size Restrictions
+ - Cache-Control Configuration
+ - Secure Response Serialization
+ - No Internal Credentials in Responses
+ - No Sensitive User Data in Public Responses
+
+//Response Filtering & Errors:
+ - Explicitly whitelist returned JSON fields (never serialize raw DB rows); return clean generic error messages without stack traces, SQL details, or internal paths.
+
+//Response Caching:
+ - Set `Cache-Control: no-store` on authenticated or personal API responses so shared proxies never cache private data.
+
+
+//API ATTACK PREVENTION
+ - Broken Object Level Authorization Prevention
+ - Broken Function Level Authorization Prevention
+ - Broken Object Property Level Authorization Prevention
+ - SQL Injection Prevention
+ - NoSQL Injection Prevention
+ - Command Injection Prevention
+ - Cross-Site Scripting Prevention
+ - Cross-Site Request Forgery Prevention
+ - Server-Side Request Forgery Prevention
+ - XML External Entity Prevention
+ - Path Traversal Prevention
+ - Directory Traversal Prevention
+ - Open Redirect Prevention
+ - HTTP Request Smuggling Prevention
+ - HTTP Response Splitting Prevention
+ - Insecure Deserialization Prevention
+ - Prototype Pollution Prevention
+ - Regular Expression Denial of Service Prevention
+ - API Replay Attack Prevention
+ - API Resource Exhaustion Prevention
+ - API Denial-of-Service Prevention
+
+//OWASP API Top Defense:
+ - Guard every object read/write against BOLA/IDOR, restrict admin functions against BFLA, use parameterized queries, block SSRF private IPs, and reject `__proto__` keys.
+
+
+//API RATE LIMITING & ABUSE PROTECTION
+ - API Rate Limiting
+ - Per-IP Rate Limiting
+ - Per-User Rate Limiting
+ - Per-Token Rate Limiting
+ - Per-Endpoint Rate Limiting
+ - Authentication Rate Limiting
+ - Login Attempt Restrictions
+ - Registration Rate Limiting
+ - Password Reset Rate Limiting
+ - Verification Request Rate Limiting
+ - Request Burst Protection
+ - Request Quota Management
+ - API Usage Restrictions
+ - Concurrent Request Restrictions
+ - Request Timeout Enforcement
+ - Retry Limit Enforcement
+ - Abuse Detection
+ - Automated Bot Detection
+ - Suspicious Request Detection
+ - Resource Exhaustion Prevention
+ - Distributed Denial-of-Service Protection
+
+//Rate Limiting Tiers:
+ - Enforce tight limits on auth, signup, OTP, and password-reset endpoints; return `429 Too Many Requests` with `Retry-After` headers.
+
+
+//CORS & CROSS-ORIGIN SECURITY
+ - CORS Security Standard
+ - CORS Configuration
+ - Allowed Origin Restrictions
+ - Explicit Origin Allowlisting
+ - Credentialed CORS Validation
+ - Allowed HTTP Method Restrictions
+ - Allowed Header Restrictions
+ - Exposed Header Restrictions
+ - Preflight Request Validation
+ - Origin Header Validation
+ - Cross-Origin Resource Policy
+ - Cross-Origin Opener Policy
+ - Cross-Origin Embedder Policy
+ - Same-Origin Policy Enforcement
+ - Cross-Origin Data Exposure Prevention
+ - No Wildcard Origin With Credentials
+ - No Unnecessary Cross-Origin Permissions
+
+//CORS Hardening:
+ - Allowlist exact trusted HTTPS origins only; never combine `Access-Control-Allow-Origin: *` with `Access-Control-Allow-Credentials: true`.
+
+
+//WEBHOOK SECURITY
+ - Webhook Security Standard
+ - Webhook Authentication
+ - Webhook Authorization
+ - Webhook Signature Verification
+ - HMAC Signature Validation
+ - Webhook Secret Protection
+ - Webhook Timestamp Validation
+ - Webhook Replay Attack Prevention
+ - Webhook Payload Validation
+ - Webhook Event Validation
+ - Webhook Source Verification
+ - Webhook Delivery Validation
+ - Webhook Idempotency
+ - Duplicate Event Prevention
+ - Webhook Rate Limiting
+ - Webhook Timeout Management
+ - Webhook Retry Security
+ - Webhook Error Handling
+ - Webhook Logging Security
+ - Webhook Secret Rotation
+ - No Trust in Unverified Webhook Payloads
+
+//Webhook Verification:
+ - Verify raw-body HMAC signatures with constant-time comparison, check timestamp freshness, deduplicate by event ID (idempotency), and return `2xx` quickly.
+
+
+//THIRD-PARTY API SECURITY
+ - Third-Party API Security
+ - External API Authentication
+ - External API Authorization
+ - Third-Party Credential Protection
+ - Third-Party Token Management
+ - Third-Party API Key Rotation
+ - Third-Party API Endpoint Validation
+ - External Response Validation
+ - External Data Sanitization
+ - External Request Timeout
+ - External Request Rate Limiting
+ - External Service Availability Handling
+ - Third-Party Dependency Auditing
+ - Third-Party Permission Restrictions
+ - Third-Party Data Exposure Prevention
+ - Third-Party API Version Monitoring
+ - External Redirect Validation
+ - External URL Validation
+ - External Domain Allowlisting
+ - Untrusted API Response Handling
+ - No Unverified External Integrations
+
+//External API Safety:
+ - Proxy secret third-party calls through your backend, enforce timeouts, validate external response schemas before trusting, and handle outages gracefully.
+
+
+//ENVIRONMENT SECURITY STANDARD
+ - Environment Security Standard
+ - Environment Security Architecture
+ - Environment Security Principles
+ - Environment Security Guidelines
+ - Environment Configuration Security
+ - Environment Isolation
+ - Environment Access Control
+ - Environment Variable Management
+ - Environment Variable Validation
+ - Environment Variable Naming Convention
+ - Environment Variable Type Validation
+ - Environment Variable Availability Validation
+ - Environment Configuration Validation
+ - Environment Configuration Auditing
+ - Environment Configuration Integrity
+ - Environment Configuration Separation
+ - Development Environment Isolation
+ - Testing Environment Isolation
+ - Staging Environment Isolation
+ - Production Environment Isolation
+ - Environment-Specific Configuration
+ - Environment Parity Validation
+ - Secure Default Configuration
+ - Missing Environment Variable Detection
+ - Invalid Environment Variable Detection
+ - Environment Configuration Error Handling
+
+//Environment Isolation:
+ - Separate dev, staging, and prod keys/databases completely; validate required env vars at startup and fail fast if any critical key is missing or malformed.
+
+
+//ENVIRONMENT VARIABLE PROTECTION
+ - Environment Variable Protection
+ - Secret Environment Variable Protection
+ - Public Environment Variable Restrictions
+ - Private Environment Variable Isolation
+ - Server-Side Environment Variable Isolation
+ - Client-Side Environment Variable Exposure Prevention
+ - Environment Variable Access Restrictions
+ - Environment Variable Leakage Prevention
+ - Environment Variable Rotation
+ - Environment Variable Revocation
+ - Environment Variable Validation
+ - Environment Variable Redaction
+ - Environment Variable Audit
+ - Environment Variable Injection Prevention
+ - Environment Variable Scope Restrictions
+ - No Hardcoded Secrets
+ - No Hardcoded API Keys
+ - No Hardcoded Passwords
+ - No Hardcoded Database Credentials
+ - No Hardcoded Private Tokens
+ - No Secrets in Frontend Variables
+ - No Secrets in Client Bundles
+ - No Secrets in Public Configuration
+ - No Secrets in Browser Storage
+ - No Secrets in URLs
+ - No Secrets in Console Logs
+
+//Public vs. Private Env Vars:
+ - Anything prefixed with `VITE_`, `NEXT_PUBLIC_`, or bundled into client JS is public—never put service-role keys, signing secrets, or DB passwords there.
+
+
+//ENVIRONMENT FILE SECURITY
+ - .env File Protection
+ - .env.local Protection
+ - .env.development Protection
+ - .env.production Protection
+ - .env.example Safety
+ - .gitignore Configuration
+ - Git Secret Scanning
+ - Git History Secret Inspection
+ - Environment File Permission Restrictions
+ - Environment File Access Restrictions
+ - Environment File Encryption Where Appropriate
+ - Environment File Backup Protection
+ - Environment File Distribution Restrictions
+ - Environment File Exposure Prevention
+ - No Real Credentials in .env.example
+ - No Environment Files in Public Directories
+ - No Environment Files in Git Repositories
+ - No Environment Files in Deployment Artifacts
+ - No Environment Files in Public Downloads
+
+//Env File Hygiene:
+ - Add `.env`, `.env.*` (except `!.env.example`) to `.gitignore`; keep only empty placeholder key names in `.env.example`; verify with `git status` before pushing.
+
+
+//SECRETS MANAGEMENT
+ - Secrets Management Standard
+ - Centralized Secrets Management
+ - Secret Storage Security
+ - Secret Access Control
+ - Secret Permission Management
+ - Secret Rotation
+ - Secret Revocation
+ - Secret Expiration
+ - Secret Versioning
+ - Secret Audit Logging
+ - Secret Exposure Detection
+ - Secret Leak Prevention
+ - Secret Lifecycle Management
+ - Secret Recovery Procedures
+ - Secret Incident Response
+ - API Key Management
+ - Database Key Management
+ - Encryption Key Management
+ - Signing Key Management
+ - OAuth Client Secret Management
+ - Webhook Secret Management
+ - Service Account Credential Management
+ - Cloud Credential Management
+ - No Shared Production Secrets
+ - No Unnecessary Secret Access
+ - No Secrets in Source Control
+
+//Secret Lifecycle:
+ - Store secrets in platform env vaults (Render/Vercel/Supabase Secrets), rotate immediately upon exposure, and use distinct keys per environment.
+
+
+//SERVER CONFIGURATION SECURITY
+ - Server Security Standard
+ - Server Configuration Security
+ - Secure Server Defaults
+ - Server Access Control
+ - Server Authentication
+ - Server Authorization
+ - Server Permission Restrictions
+ - Server Process Isolation
+ - Server Runtime Security
+ - Server Information Disclosure Prevention
+ - Server Fingerprint Exposure Prevention
+ - Server Banner Restriction
+ - Server Error Handling Security
+ - Server Resource Restrictions
+ - Server Request Validation
+ - Server Timeout Management
+ - Server Rate Limiting
+ - Server Patch Management
+ - Server Update Management
+ - Server Configuration Auditing
+ - Server Hardening
+ - Unnecessary Service Disabling
+ - Unnecessary Port Restrictions
+ - Administrative Interface Protection
+ - Production Debug Mode Restriction
+
+//Hardened Config:
+ - Disable debug flags, hide `X-Powered-By`, enforce timeouts, lock down admin routes, and apply least-privilege process permissions.
+
+
+//HTTP & HTTPS SECURITY
+ - HTTPS Enforcement
+ - HTTP-to-HTTPS Redirection
+ - TLS Security
+ - TLS Version Restrictions
+ - TLS Certificate Validation
+ - TLS Certificate Expiration Monitoring
+ - Secure Cipher Configuration
+ - HSTS Configuration
+ - HTTP Security Headers
+ - Content Security Policy
+ - X-Content-Type-Options
+ - X-Frame-Options
+ - Referrer Policy
+ - Permissions Policy
+ - Cache-Control Security
+ - Secure Cookie Configuration
+ - HttpOnly Cookie Configuration
+ - SameSite Cookie Configuration
+ - Secure Cookie Attribute
+ - Clickjacking Prevention
+ - MIME Sniffing Prevention
+ - HTTP Method Restrictions
+ - Secure Redirect Handling
+ - Secure Connection Management
+ - No Sensitive Data Over HTTP
+
+//Transport & Headers:
+ - Enforce HTTPS/TLS 1.2+ with HSTS, `CSP`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, and `HttpOnly; Secure; SameSite` cookies.
+
+
+//URL & REDIRECT SECURITY
+ - URL Validation
+ - URL Parsing Security
+ - URL Scheme Validation
+ - URL Domain Validation
+ - URL Allowlisting
+ - URL Denylisting
+ - Redirect Validation
+ - Open Redirect Prevention
+ - External Redirect Restrictions
+ - Query Parameter Sanitization
+ - URL Injection Prevention
+ - Path Traversal Prevention
+ - URL Credential Exposure Prevention
+ - Server-Side URL Fetch Restrictions
+ - Internal IP Access Restrictions
+ - Localhost Access Restrictions
+ - Private Network Access Restrictions
+ - DNS Rebinding Prevention
+ - No Unvalidated Redirect Destinations
+
+//URL & Redirect Safety:
+ - Allow only `https:`/`http:` (block `javascript:`/`data:`), allowlist redirect targets, and block private/loopback/metadata IPs on server-side fetches.
+
+
+//FILE & UPLOAD API SECURITY
+ - File Upload Endpoint Security
+ - File Download Endpoint Security
+ - File Type Validation
+ - MIME Type Validation
+ - File Signature Validation
+ - File Size Restrictions
+ - Filename Sanitization
+ - Path Traversal Prevention
+ - Malicious File Detection
+ - Executable Upload Restrictions
+ - Archive Extraction Security
+ - Archive Bomb Prevention
+ - Upload Authorization
+ - Download Authorization
+ - File Ownership Validation
+ - Private File Access Restrictions
+ - Signed URL Expiration
+ - Signed URL Access Control
+ - Temporary File Cleanup
+ - Secure File Storage
+ - File Upload Rate Limiting
+ - File Download Rate Limiting
+ - No Unrestricted Public Uploads
+
+//Upload & Download Safety:
+ - Require auth, verify size + MIME + file magic bytes, sanitize/randomize filenames, block executables, and serve private downloads via short-lived signed URLs.
+
+
+//CLOUD & HOSTING SECURITY
+ - Cloud Security Standard
+ - Cloud Infrastructure Security
+ - Cloud Account Access Control
+ - Cloud IAM Configuration
+ - Cloud Credential Protection
+ - Cloud Secret Management
+ - Cloud Resource Permissions
+ - Cloud Storage Access Control
+ - Cloud Network Restrictions
+ - Cloud Firewall Configuration
+ - Cloud Environment Isolation
+ - Cloud Runtime Security
+ - Cloud Logging Security
+ - Cloud Monitoring
+ - Cloud Backup Protection
+ - Cloud Configuration Auditing
+ - Cloud Misconfiguration Detection
+ - Public Resource Exposure Prevention
+ - Privileged Cloud Access Restrictions
+ - Least-Privilege Cloud Permissions
+
+//Cloud Posture:
+ - Keep storage buckets private by default, grant minimal IAM roles, enable MFA on hosting/git accounts, and monitor for accidental public exposure.
+
+
+//DEPLOYMENT & CI/CD SECURITY
+ - CI/CD Security Standard
+ - Secure Build Pipeline
+ - Secure Deployment Pipeline
+ - Build Environment Isolation
+ - Deployment Access Control
+ - Deployment Credential Protection
+ - Pipeline Secret Protection
+ - Build Artifact Integrity
+ - Dependency Integrity Verification
+ - Package Lockfile Validation
+ - Automated Security Scanning
+ - Static Application Security Testing
+ - Dynamic Application Security Testing
+ - Software Composition Analysis
+ - Infrastructure as Code Security
+ - Container Image Security
+ - Deployment Approval Requirements
+ - Production Release Authorization
+ - Deployment Rollback Security
+ - Build Provenance Verification
+ - Artifact Signing
+ - Production Environment Protection
+ - No Secrets in Build Logs
+ - No Secrets in Build Artifacts
+ - No Unverified Production Deployments
+
+//Pipeline Safety:
+ - Commit lockfiles, scan dependencies before deploy, never print secrets in build logs, and keep rollback deploys ready.
+
+
+//SUPABASE & SERVERLESS API SECURITY
+ - Supabase API Security
+ - Supabase Project Configuration Security
+ - Supabase API Key Management
+ - Supabase Publishable Key Usage
+ - Supabase Secret Key Protection
+ - Supabase Service Role Key Protection
+ - Supabase Edge Function Security
+ - Edge Function Authentication
+ - Edge Function Authorization
+ - Edge Function Input Validation
+ - Edge Function Rate Limiting
+ - Edge Function Secret Management
+ - Edge Function Error Handling
+ - Edge Function CORS Configuration
+ - Edge Function Request Verification
+ - Edge Function Response Sanitization
+ - Supabase JWT Verification
+ - Supabase Auth Token Validation
+ - Supabase RLS Enforcement
+ - Supabase Database Permission Validation
+ - Supabase Storage Access Policy Validation
+ - Supabase Realtime Authorization
+ - Supabase Webhook Security
+ - Supabase Security Advisor Inspection
+ - Supabase Function Permission Auditing
+ - No Service Role Keys in Frontend
+ - No Secret Keys in Client Bundles
+ - No Unprotected Edge Functions
+ - No Unrestricted Serverless Endpoints
+
+//Supabase Rules:
+ - Use only the publishable/anon key on the client with strict Row Level Security (RLS) enabled on every table; keep the `service_role` key strictly inside server/Edge Function secrets.
+ - Verify user JWTs and validate inputs/CORS inside every Edge Function, and lock Storage buckets with explicit ownership policies.
+
+
+//LOGGING & MONITORING SECURITY
+ - Secure API Logging
+ - Secure Environment Logging
+ - Authentication Event Logging
+ - Authorization Event Logging
+ - API Request Monitoring
+ - API Response Monitoring
+ - API Error Monitoring
+ - Suspicious Request Detection
+ - Unusual Traffic Detection
+ - Rate Limit Violation Monitoring
+ - Credential Abuse Detection
+ - Secret Exposure Monitoring
+ - Security Event Monitoring
+ - Audit Trail Management
+ - Log Access Control
+ - Log Integrity Protection
+ - Log Retention Management
+ - Sensitive Data Redaction
+ - Token Redaction
+ - Password Redaction
+ - API Key Redaction
+ - No Sensitive Data in Logs
+ - No Authentication Tokens in Logs
+ - No Full Credential Logging
+
+//Safe Telemetry:
+ - Log method, path, status, request ID, and latency; redact `Authorization`, `Cookie`, passwords, tokens, and API keys before logging.
+
+
+//SECURITY TESTING & AUDITING
+ - API Security Testing
+ - Environment Security Testing
+ - Secrets Exposure Testing
+ - Authentication Testing
+ - Authorization Testing
+ - Endpoint Permission Testing
+ - Rate Limiting Testing
+ - CORS Configuration Testing
+ - HTTP Header Testing
+ - TLS Configuration Testing
+ - Webhook Signature Testing
+ - Request Validation Testing
+ - Response Validation Testing
+ - Injection Vulnerability Testing
+ - SSRF Vulnerability Testing
+ - File Upload Security Testing
+ - Redirect Security Testing
+ - Third-Party API Security Testing
+ - Environment Isolation Testing
+ - Deployment Configuration Testing
+ - Dependency Vulnerability Scanning
+ - Secret Scanning
+ - Static Code Security Analysis
+ - Dynamic Security Testing
+ - Penetration Testing
+ - Automated Security Auditing
+ - Manual Security Auditing
+ - Security Regression Testing
+ - Production Security Verification
+
+//Pre-Release Audit:
+ - Run quick checks for hardcoded secrets in `src/` and `dist/`, test `401`/`403` access boundaries, malformed inputs, CORS preflights, and webhook signature rejection.
+
+
+//SECURITY QUALITY GATE
+ - Never Hardcode Sensitive Credentials
+ - Never Expose Private API Keys
+ - Never Expose Database Passwords
+ - Never Expose Service Role Keys
+ - Never Expose Signing Secrets
+ - Never Trust Client-Supplied Permissions
+ - Never Trust Unverified API Responses
+ - Never Trust Unverified Webhook Payloads
+ - Never Allow Unauthenticated Sensitive Endpoints
+ - Never Allow Unauthorized API Operations
+ - Never Use Wildcard CORS With Credentials
+ - Never Disable Security Validation to Fix Errors
+ - Never Expose Internal Server Errors
+ - Never Expose Stack Traces in Production
+ - Never Log Passwords or Authentication Tokens
+ - Never Store Secrets in Public Repositories
+ - Never Commit Real Environment Files
+ - Never Expose Environment Variables to Frontend
+ - Never Allow Unrestricted File Uploads
+ - Never Allow Unvalidated External Redirects
+ - Never Allow Unrestricted Server-Side URL Fetching
+ - Never Ignore API Rate Limits
+ - Never Trust Frontend-Only Validation
+ - Always Validate API Requests
+ - Always Validate API Responses
+ - Always Enforce Server-Side Authorization
+ - Always Restrict API Permissions
+ - Always Protect Environment Variables
+ - Always Rotate Exposed Credentials
+ - Always Verify Webhook Signatures
+ - Always Enforce HTTPS
+ - Always Validate TLS Certificates
+ - Always Audit Third-Party Dependencies
+ - Always Inspect Build Artifacts
+ - Always Test Production Configuration
+ - Always Monitor Suspicious API Activity
+ - Always Redact Sensitive Logs
+ - Always Verify Security Headers
+ - Always Test Unauthorized Access Attempts
+ - Always Review Security Warnings
+ - Final API & Environment Security Audit
+
+//SECURITY (SOURCE CODE)
+ - Source Code Security Standard
+ - Secure Coding Standard
+ - Security Architecture
+ - Security Principles
+ - Security Guidelines
+ - Security Best Practices
+ - Security-First Development
+ - Secure-by-Design Architecture
+ - Defense-in-Depth Strategy
+ - Least Privilege Principle
+ - Zero Trust Principles
+ - Threat Modeling
+ - Attack Surface Analysis
+ - Risk Assessment
+ - Vulnerability Assessment
+ - Security Auditing
+ - Source Code Auditing
+ - Static Application Security Testing
+ - Dynamic Application Security Testing
+ - Software Composition Analysis
+ - Security Code Review
+ - Secure Development Lifecycle
+ - OWASP Security Standards
+ - OWASP Top 10 Prevention
+ - CWE Vulnerability Prevention
+ - CVE Vulnerability Monitoring
+
+//Source Code Security Standard:
+ - Build every line of code assuming untrusted input and active attackers; never ship insecure temporary hacks to production.
+
+//Defense-in-Depth & Zero Trust:
+ - Layer independent defenses (validation -> auth -> authorization -> parameterized DB -> output encoding -> security headers) so no single failure compromises the app.
+
+//OWASP Top 10 & CWE/CVE Prevention:
+ - Actively prevent broken access control, injection, cryptographic failures, SSRF, misconfigurations, and vulnerable dependencies during development and review.
+
+
+//SOURCE CODE PROTECTION
+ - Source Code Integrity
+ - Source Code Validation
+ - Code Access Control
+ - Repository Access Control
+ - Branch Protection
+ - Protected Production Branches
+ - Commit Verification
+ - Code Review Requirements
+ - Secure Git Configuration
+ - Git History Inspection
+ - Sensitive File Protection
+ - Source Map Exposure Prevention
+ - Source Code Exposure Prevention
+ - Debug Code Removal
+ - Development Code Isolation
+ - Production Code Isolation
+ - Secure Build Configuration
+ - Build Artifact Inspection
+ - Code Tampering Prevention
+ - Unauthorized Code Modification Prevention
+
+//Source Code Hygiene:
+ - Disable public source maps in production builds, strip debug logs/flags before release, and keep dev-only test utilities completely excluded from production bundles.
+
+//Git Protection:
+ - Protect production branches, inspect `git diff` and `git status` before pushing, and verify no sensitive files or backups (`.env`, `.bak`, `.sql`) enter version control.
+
+
+//SECRETS & CREDENTIAL PROTECTION
+ - Secrets Management
+ - API Key Protection
+ - Secret Key Protection
+ - Database Credential Protection
+ - Access Token Protection
+ - Refresh Token Protection
+ - Authentication Secret Protection
+ - Encryption Key Protection
+ - Private Key Protection
+ - Environment Variable Management
+ - Environment File Protection
+ - .env File Protection
+ - .gitignore Configuration
+ - Secret Scanning
+ - Credential Leak Detection
+ - Hardcoded Secret Detection
+ - Hardcoded Password Prevention
+ - Hardcoded API Key Prevention
+ - Hardcoded Token Prevention
+ - Client-Side Secret Exposure Prevention
+ - Server-Side Secret Isolation
+ - Secret Rotation
+ - Credential Revocation
+ - Least-Privilege Credentials
+ - No Secrets in Source Code
+ - No Secrets in Git History
+ - No Secrets in Logs
+ - No Secrets in URLs
+ - No Secrets in Frontend Bundles
+
+//Secrets Protection:
+ - Keep all API keys, DB credentials, signing secrets, and `service_role` keys strictly inside server-side env vars; never hardcode, commit, log, or bundle them into client JS or URLs.
+
+//Secret Exposure Response:
+ - If any secret ever touches git history or a client bundle, rotate/revoke it immediately and scrub it from the repository.
+
+
+//AUTHENTICATION SECURITY
+ - Authentication Security
+ - Secure Sign-In Implementation
+ - Secure Registration Implementation
+ - Secure Logout Implementation
+ - Password Security
+ - Password Hashing
+ - Password Salt Management
+ - Password Strength Validation
+ - Password Policy Enforcement
+ - Password Reset Security
+ - Account Recovery Security
+ - Multi-Factor Authentication
+ - One-Time Password Security
+ - Email Verification Security
+ - Session Authentication
+ - Token-Based Authentication
+ - JWT Security
+ - Token Expiration
+ - Token Revocation
+ - Refresh Token Rotation
+ - Session Invalidation
+ - Session Fixation Prevention
+ - Session Hijacking Prevention
+ - Brute-Force Protection
+ - Credential Stuffing Prevention
+ - Account Enumeration Prevention
+ - Login Rate Limiting
+ - Authentication Bypass Prevention
+ - Secure Cookie Configuration
+ - HttpOnly Cookie Configuration
+ - Secure Cookie Attribute
+ - SameSite Cookie Configuration
+
+//Authentication Hardening:
+ - Hash passwords with `argon2id`/`scrypt`/`bcrypt` + unique salt, enforce login rate limits, return generic auth errors (no enumeration), and use `HttpOnly; Secure; SameSite=Lax/Strict` cookies.
+
+//Token & Session Safety:
+ - Keep access tokens short-lived, rotate refresh tokens, regenerate sessions on login, and invalidate active sessions on logout or password change.
+
+
+//AUTHORIZATION & ACCESS CONTROL
+ - Authorization Security
+ - Role-Based Access Control
+ - Attribute-Based Access Control
+ - Permission-Based Access Control
+ - Resource-Level Authorization
+ - Server-Side Permission Validation
+ - Admin Access Protection
+ - Privilege Escalation Prevention
+ - Horizontal Privilege Escalation Prevention
+ - Vertical Privilege Escalation Prevention
+ - Insecure Direct Object Reference Prevention
+ - Broken Access Control Prevention
+ - Ownership Validation
+ - Tenant Isolation
+ - User Data Isolation
+ - Administrative Route Protection
+ - Protected API Endpoints
+ - Protected Database Operations
+ - Permission Boundary Validation
+ - Default-Deny Access Policy
+ - Least-Privilege Permissions
+ - No Frontend-Only Authorization
+ - No Client-Side Admin Privileges
+ - No Trust in Client-Supplied Roles
+
+//Authorization Enforcement:
+ - Default-deny every protected route and API action; verify role + record ownership (`owner_id === user.id`) strictly on the server—never rely on hidden UI buttons or client-sent roles.
+
+
+//INPUT VALIDATION & SANITIZATION
+ - Input Validation
+ - Input Sanitization
+ - Output Encoding
+ - Data Type Validation
+ - Schema Validation
+ - Server-Side Validation
+ - Client-Side Validation
+ - Request Validation
+ - Parameter Validation
+ - Query Parameter Validation
+ - Path Parameter Validation
+ - Header Validation
+ - File Input Validation
+ - File Type Validation
+ - File Size Validation
+ - File Content Validation
+ - Unicode Input Handling
+ - HTML Sanitization
+ - URL Validation
+ - Email Validation
+ - Number Boundary Validation
+ - String Length Validation
+ - Null Byte Handling
+ - Malformed Input Handling
+ - Unexpected Input Rejection
+ - Mass Assignment Prevention
+ - Prototype Pollution Prevention
+ - Input Injection Prevention
+
+//Input Validation:
+ - Validate type, length, format, and bounds strictly on the server using explicit allowlists; reject unexpected fields (prevent mass assignment) and block `__proto__`/`constructor` keys.
+
+
+//INJECTION ATTACK PREVENTION
+ - SQL Injection Prevention
+ - NoSQL Injection Prevention
+ - Command Injection Prevention
+ - Shell Injection Prevention
+ - Cross-Site Scripting Prevention
+ - Reflected XSS Prevention
+ - Stored XSS Prevention
+ - DOM-Based XSS Prevention
+ - Cross-Site Request Forgery Prevention
+ - LDAP Injection Prevention
+ - XPath Injection Prevention
+ - Template Injection Prevention
+ - Server-Side Template Injection Prevention
+ - Expression Language Injection Prevention
+ - Header Injection Prevention
+ - HTTP Response Splitting Prevention
+ - Path Traversal Prevention
+ - Directory Traversal Prevention
+ - File Inclusion Vulnerability Prevention
+ - Unsafe Deserialization Prevention
+ - Regular Expression Denial of Service Prevention
+
+//Injection Defense:
+ - Use parameterized SQL queries exclusively, avoid `eval()`/`innerHTML`/`dangerouslySetInnerHTML`/`shell=True`, normalize paths before file access, and guard against ReDoS regexes.
+
+
+//API SECURITY
+ - API Security Standard
+ - API Authentication
+ - API Authorization
+ - API Access Control
+ - API Rate Limiting
+ - API Request Validation
+ - API Response Validation
+ - API Input Sanitization
+ - API Endpoint Protection
+ - API Version Security
+ - API Key Management
+ - API Token Management
+ - Request Size Limits
+ - Payload Size Limits
+ - Request Timeout Management
+ - Secure Error Responses
+ - CORS Configuration
+ - Origin Validation
+ - HTTP Method Restrictions
+ - Content-Type Validation
+ - Secure HTTP Headers
+ - API Abuse Prevention
+ - API Enumeration Prevention
+ - API Replay Attack Prevention
+ - API Information Disclosure Prevention
+ - Webhook Signature Verification
+ - Webhook Authentication
+ - Server-Side API Key Isolation
+ - No Sensitive Data in API Responses
+ - No Trust in Frontend API Requests
+
+//API Hardening:
+ - Rate-limit sensitive endpoints, restrict explicit CORS origins, whitelist returned JSON fields, verify raw-body webhook HMAC signatures, and return sanitized errors.
+
+
+//DATABASE SECURITY
+ - Database Security Standard
+ - Database Access Control
+ - Database Authentication
+ - Database Authorization
+ - Database Connection Security
+ - Database Credential Protection
+ - Database Encryption
+ - Encryption at Rest
+ - Encryption in Transit
+ - Database Schema Security
+ - Database Query Validation
+ - Parameterized Queries
+ - Prepared Statements
+ - SQL Injection Prevention
+ - Row-Level Security
+ - Table-Level Permissions
+ - Column-Level Permissions
+ - Database Role Separation
+ - User Data Isolation
+ - Database Backup Security
+ - Backup Encryption
+ - Database Migration Security
+ - Database Integrity Validation
+ - Database Access Auditing
+ - Database Connection Pool Security
+ - Destructive Query Protection
+ - Database Privilege Restriction
+ - No Public Database Credentials
+ - No Unrestricted Database Access
+
+//Database Code Safety:
+ - Connect via encrypted TLS with least-privilege env credentials, enforce parameterized queries everywhere, and restrict every user query via RLS or explicit ownership filters.
+
+
+//FRONTEND SECURITY
+ - Frontend Security Standard
+ - Client-Side Security
+ - DOM Security
+ - Safe DOM Manipulation
+ - HTML Injection Prevention
+ - XSS Prevention
+ - Content Security Policy
+ - Secure Content Rendering
+ - Secure URL Handling
+ - External Link Protection
+ - Target Blank Protection
+ - Clickjacking Prevention
+ - Browser Storage Security
+ - LocalStorage Security
+ - SessionStorage Security
+ - IndexedDB Security
+ - Sensitive Data Storage Prevention
+ - Browser Cache Security
+ - Service Worker Security
+ - Secure Dependency Loading
+ - Subresource Integrity
+ - Third-Party Script Restrictions
+ - Browser Permission Security
+ - Clipboard Access Security
+ - File Download Security
+ - File Upload Security
+ - Client-Side Data Exposure Prevention
+ - No Sensitive Information in HTML
+ - No Sensitive Information in JavaScript Bundles
+ - No Security Reliance on Hidden UI Elements
+
+//Frontend Safety:
+ - Render untrusted strings safely via text nodes (escape HTML), add `rel="noopener noreferrer"` to `target="_blank"` links, never store passwords/tokens in `localStorage` if `HttpOnly` cookies work, and enforce strict CSP.
+
+
+//BACKEND SECURITY
+ - Backend Security Standard
+ - Server-Side Validation
+ - Server-Side Authorization
+ - Secure Request Handling
+ - Secure Response Handling
+ - Secure Error Handling
+ - Secure File Handling
+ - Secure Process Execution
+ - Secure Temporary File Handling
+ - Server Configuration Security
+ - Runtime Security
+ - Environment Isolation
+ - Process Permission Restriction
+ - Resource Limit Enforcement
+ - Request Rate Limiting
+ - Request Timeout Enforcement
+ - Memory Resource Protection
+ - Denial-of-Service Prevention
+ - Secure Logging
+ - Sensitive Data Redaction
+ - Server Information Disclosure Prevention
+ - Internal Service Protection
+ - Server-Side Request Forgery Prevention
+ - Secure Redirect Validation
+ - Secure Dependency Configuration
+
+//Backend Safety:
+ - Run as non-root with strict timeouts, payload caps, rate limits, clean error sanitization, and SSRF/open-redirect allowlists.
+
+
+//CRYPTOGRAPHY & ENCRYPTION
+ - Cryptographic Security
+ - Encryption Standards
+ - Strong Random Number Generation
+ - Cryptographically Secure Randomness
+ - Secure Hashing
+ - Password Hashing Algorithms
+ - Data Encryption
+ - Symmetric Encryption
+ - Asymmetric Encryption
+ - Transport Layer Security
+ - TLS Configuration
+ - Certificate Validation
+ - Certificate Expiration Monitoring
+ - Key Management
+ - Key Rotation
+ - Key Storage Protection
+ - Secure Initialization Vectors
+ - Secure Nonce Management
+ - Digital Signature Verification
+ - Message Authentication Codes
+ - Data Integrity Verification
+ - Secure Algorithm Selection
+ - No Custom Cryptography
+ - No Hardcoded Encryption Keys
+ - No Weak Hashing Algorithms
+ - No Insecure Random Number Generation
+
+//Crypto Rules:
+ - Never invent custom crypto; use standard libraries (`crypto.randomBytes`, `AES-GCM`, `argon2id`, `HMAC-SHA256`) and never use `Math.random()`, `md5`, or `sha1` for security tokens.
+
+
+//FILE SYSTEM & UPLOAD SECURITY
+ - File System Security
+ - File Upload Security
+ - File Download Security
+ - File Access Authorization
+ - File Extension Validation
+ - MIME Type Validation
+ - File Signature Validation
+ - File Size Restrictions
+ - Filename Sanitization
+ - Path Traversal Prevention
+ - Executable File Upload Prevention
+ - Malicious File Detection
+ - File Storage Isolation
+ - Secure File Permissions
+ - Temporary File Cleanup
+ - Secure File Deletion
+ - Upload Rate Limiting
+ - Download Authorization
+ - Public File Access Restrictions
+ - Signed URL Validation
+ - File Metadata Inspection
+ - No Unrestricted File Uploads
+
+//File & Upload Safety:
+ - Validate extension + MIME + magic bytes, cap file size, randomize stored filenames, block executable uploads, normalize resolved paths, and serve private files via signed URLs.
+
+
+//NETWORK & TRANSPORT SECURITY
+ - Network Security
+ - HTTPS Enforcement
+ - TLS Enforcement
+ - Secure DNS Configuration
+ - Certificate Validation
+ - Secure WebSocket Connections
+ - WebSocket Authentication
+ - WebSocket Authorization
+ - WebSocket Origin Validation
+ - Secure Connection Management
+ - Network Request Validation
+ - Secure Proxy Configuration
+ - IP-Based Access Restrictions
+ - DNS Rebinding Prevention
+ - Server-Side Request Forgery Prevention
+ - Network Timeout Management
+ - Secure Redirect Handling
+ - No Sensitive Data Over HTTP
+ - No Unverified External Connections
+
+//Transport Safety:
+ - Enforce HTTPS/TLS 1.2+ everywhere, validate WebSocket origins and auth tokens, and block private/loopback/metadata IPs on outbound server fetches.
+
+
+//DEPENDENCY & PACKAGE SECURITY
+ - Dependency Security
+ - Package Security
+ - Dependency Vulnerability Scanning
+ - Package Integrity Verification
+ - Lockfile Management
+ - Dependency Version Pinning
+ - Dependency Update Management
+ - Supply Chain Attack Prevention
+ - Malicious Package Detection
+ - Typosquatting Prevention
+ - Dependency Confusion Prevention
+ - Transitive Dependency Inspection
+ - Unused Dependency Removal
+ - Package Source Verification
+ - Secure Installation Scripts
+ - Third-Party Library Auditing
+ - License Compliance
+ - Vulnerable Dependency Replacement
+ - No Unverified Dependencies
+ - No Unnecessary Packages
+
+//Package Safety:
+ - Commit lockfiles, audit packages (`npm audit` / `pip-audit`), remove unused dependencies, and avoid unverified or typosquatted packages.
+
+
+//WEB SECURITY HEADERS
+ - Content Security Policy
+ - Strict Transport Security
+ - X-Content-Type-Options
+ - X-Frame-Options
+ - Referrer Policy
+ - Permissions Policy
+ - Cross-Origin Resource Policy
+ - Cross-Origin Opener Policy
+ - Cross-Origin Embedder Policy
+ - Secure Cookie Attributes
+ - Cache-Control Security
+ - Clickjacking Protection
+ - MIME Sniffing Prevention
+ - Referrer Information Control
+ - Browser Feature Restrictions
+ - Security Header Validation
+
+//Header Baseline:
+ - Ship `Strict-Transport-Security`, `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy`.
+
+
+//PRIVACY & DATA PROTECTION
+ - Data Privacy Security
+ - Personal Information Protection
+ - Sensitive Data Protection
+ - Data Minimization
+ - Data Classification
+ - Data Retention Policy
+ - Data Deletion Security
+ - Data Access Restrictions
+ - Data Export Security
+ - Data Masking
+ - Data Redaction
+ - Personally Identifiable Information Protection
+ - Financial Data Protection
+ - User Consent Validation
+ - Privacy Policy Compliance
+ - Secure Data Transmission
+ - Secure Data Storage
+ - Privacy-Aware Logging
+ - No Sensitive Data Exposure
+ - No Unnecessary Personal Data Collection
+
+//Privacy Rules:
+ - Collect and return only the minimum personal data required; mask sensitive fields, support secure account/data deletion, and never leak PII in public responses or logs.
+
+
+//ERROR HANDLING & LOGGING SECURITY
+ - Secure Error Handling
+ - Exception Management
+ - Error Message Sanitization
+ - Information Disclosure Prevention
+ - Stack Trace Exposure Prevention
+ - Debug Information Protection
+ - Secure Logging
+ - Log Access Control
+ - Log Integrity Protection
+ - Log Retention Management
+ - Sensitive Data Redaction
+ - Security Event Logging
+ - Authentication Event Logging
+ - Authorization Failure Logging
+ - Suspicious Activity Logging
+ - Audit Trail Management
+ - Log Injection Prevention
+ - Production Debugging Restrictions
+ - No Password Logging
+ - No Token Logging
+ - No Database Credential Logging
+ - No Internal Stack Trace Exposure
+
+//Error & Log Hygiene:
+ - Return clean generic errors to users while logging structured, redacted diagnostics server-side; never log passwords, tokens, cookies, or DB credentials.
+
+
+//SECURITY TESTING & MONITORING
+ - Security Testing Standard
+ - Static Code Analysis
+ - Dynamic Security Testing
+ - Software Composition Analysis
+ - Secret Scanning
+ - Vulnerability Scanning
+ - Dependency Auditing
+ - Penetration Testing
+ - Automated Security Testing
+ - Manual Security Testing
+ - Authentication Testing
+ - Authorization Testing
+ - Session Security Testing
+ - Input Validation Testing
+ - Injection Testing
+ - API Security Testing
+ - Database Security Testing
+ - File Upload Security Testing
+ - Access Control Testing
+ - Encryption Testing
+ - Security Regression Testing
+ - Security Configuration Testing
+ - Production Security Monitoring
+ - Intrusion Detection
+ - Suspicious Activity Detection
+ - Vulnerability Remediation
+ - Security Incident Response
+
+//Security Verification:
+ - Run secret scans, dependency audits, auth/ownership boundary tests, and malformed-input tests before every production release.
+
+
+//BUILD & DEPLOYMENT SECURITY
+ - Secure Build Pipeline
+ - Build Environment Isolation
+ - CI/CD Security
+ - Deployment Access Control
+ - Production Environment Protection
+ - Environment Variable Isolation
+ - Secret Injection Security
+ - Build Artifact Integrity
+ - Artifact Signing
+ - Deployment Verification
+ - Release Approval
+ - Rollback Security
+ - Infrastructure Configuration Security
+ - Container Security
+ - Container Image Scanning
+ - Runtime Configuration Validation
+ - Production Debug Mode Restriction
+ - Secure Hosting Configuration
+ - Least-Privilege Deployment Permissions
+ - No Secrets in Build Artifacts
+ - No Debug Configuration in Production
+
+//Deployment Hygiene:
+ - Inject secrets strictly at runtime/platform level, verify production build output contains zero leaked keys or debug flags, and keep rollback deploys ready.
+
+
+//SECURITY QUALITY GATE
+ - Fix Security Vulnerabilities Before Release
+ - Validate All Untrusted Inputs
+ - Enforce Server-Side Authorization
+ - Protect All Sensitive Credentials
+ - Apply Least-Privilege Access
+ - Verify Every Protected Endpoint
+ - Use Secure Authentication
+ - Use Secure Password Hashing
+ - Validate Every Database Operation
+ - Sanitize Untrusted Output
+ - Encrypt Sensitive Data Appropriately
+ - Enforce HTTPS
+ - Validate External Requests
+ - Audit Third-Party Dependencies
+ - Remove Unused Dependencies
+ - Scan for Exposed Secrets
+ - Protect Production Configuration
+ - Prevent Unauthorized Data Access
+ - Prevent Privilege Escalation
+ - Prevent Information Disclosure
+ - Prevent Injection Attacks
+ - Prevent Cross-Site Scripting
+ - Prevent Cross-Site Request Forgery
+ - Prevent Path Traversal
+ - Prevent Server-Side Request Forgery
+ - Prevent Insecure Deserialization
+ - Prevent Broken Access Control
+ - Prevent Sensitive Data Exposure
+ - Verify Error Handling
+ - Verify Logging Security
+ - Verify Database Permissions
+ - Verify API Permissions
+ - Verify File Permissions
+ - Verify Session Security
+ - Verify Encryption Configuration
+ - Verify Security Headers
+ - Verify Dependency Integrity
+ - Verify Build Integrity
+ - Verify Deployment Configuration
+ - Verify Security Test Results
+ - Verify No Critical Vulnerabilities Remain
+ - Final Source Code Security Audit
+
+
+
+//SECURITY (DATABASE)
+ - Database Security Standard
+ - Database Security Architecture
+ - Database Security Principles
+ - Database Security Guidelines
+ - Database Security Best Practices
+ - Secure Database Design
+ - Secure Database Architecture
+ - Database Protection Strategy
+ - Database Threat Modeling
+ - Database Risk Assessment
+ - Database Vulnerability Assessment
+ - Database Security Auditing
+ - Database Access Control
+ - Database Authentication
+ - Database Authorization
+ - Database Permission Management
+ - Database Role Management
+ - Database Privilege Management
+ - Least Privilege Principle
+ - Default-Deny Access Policy
+ - Database User Isolation
+ - Database Tenant Isolation
+ - Database Ownership Validation
+ - Database Access Restrictions
+ - Database Connection Security
+ - Database Connection Pool Security
+ - Database Connection Limits
+ - Database Session Management
+ - Database Network Restrictions
+
+//Database Security Standard:
+ - Enforce default-deny access, strict tenant/user isolation, encrypted connections, and least-privilege roles across every table, view, and function.
+
+
+//DATABASE AUTHENTICATION & AUTHORIZATION
+ - Database User Authentication
+ - Database Role-Based Access Control
+ - Database Permission-Based Access Control
+ - Database Schema Permissions
+ - Database Table Permissions
+ - Database Column Permissions
+ - Database Function Permissions
+ - Database Sequence Permissions
+ - Database View Permissions
+ - Database Procedure Permissions
+ - Database Role Separation
+ - Administrative Role Protection
+ - Superuser Access Restriction
+ - Service Account Protection
+ - Anonymous Access Restrictions
+ - Public Role Restrictions
+ - Privileged Account Auditing
+ - Unauthorized Access Prevention
+ - Privilege Escalation Prevention
+ - Ownership-Based Authorization
+ - Server-Side Permission Validation
+ - Database Credential Rotation
+ - Database Credential Revocation
+
+//Role & Privilege Separation:
+ - Never connect apps using superuser/admin roles; grant minimal `SELECT`/`INSERT`/`UPDATE`/`DELETE` rights per role and revoke unnecessary `PUBLIC` privileges.
+
+
+//ROW LEVEL SECURITY (RLS)
+ - Row-Level Security
+ - RLS Architecture
+ - RLS Policy Design
+ - RLS Policy Validation
+ - RLS Policy Testing
+ - RLS Policy Auditing
+ - SELECT Policy Restrictions
+ - INSERT Policy Restrictions
+ - UPDATE Policy Restrictions
+ - DELETE Policy Restrictions
+ - Ownership-Based RLS
+ - User-Based RLS
+ - Role-Based RLS
+ - Tenant-Based RLS
+ - Organization-Based RLS
+ - Department-Based RLS
+ - Public Data Access Policies
+ - Private Data Access Policies
+ - Authenticated User Policies
+ - Anonymous User Policies
+ - Administrative RLS Policies
+ - Multi-Tenant Data Isolation
+ - Cross-User Data Access Prevention
+ - Cross-Tenant Data Access Prevention
+ - Unauthorized Row Access Prevention
+ - RLS Bypass Prevention
+ - RLS Policy Conflict Detection
+ - RLS Policy Recursion Prevention
+ - RLS Coverage Verification
+ - RLS Enforcement Verification
+
+//RLS Rules:
+ - Enable RLS on every table containing user/private data, write explicit `SELECT`/`INSERT`/`UPDATE`/`DELETE` policies checking `auth.uid() = user_id`, and test cross-user access attempts before shipping.
+ - Avoid recursive RLS policies (use clean non-recursive joins or carefully audited helper functions).
+
+
+//DATABASE STRUCTURE SECURITY
+ - Schema Security
+ - Schema Access Restrictions
+ - Table Access Restrictions
+ - Column-Level Security
+ - View Security
+ - Materialized View Security
+ - Stored Procedure Security
+ - Database Function Security
+ - Trigger Security
+ - Sequence Security
+ - Foreign Key Integrity
+ - Primary Key Integrity
+ - Unique Constraint Enforcement
+ - Check Constraint Enforcement
+ - Not Null Constraint Enforcement
+ - Referential Integrity
+ - Relationship Validation
+ - Cascade Operation Restrictions
+ - Database Object Ownership
+ - Database Object Permissions
+ - Secure Schema Separation
+ - Internal Schema Protection
+ - Public Schema Restrictions
+ - System Catalog Protection
+
+//Schema Integrity:
+ - Enforce `PRIMARY KEY`, `FOREIGN KEY`, `UNIQUE`, `CHECK`, and `NOT NULL` constraints at the DB level; keep internal tables inside private schemas.
+
+
+//SQL INJECTION & QUERY SECURITY
+ - SQL Injection Prevention
+ - Parameterized Queries
+ - Prepared Statements
+ - Query Parameter Validation
+ - Dynamic SQL Restrictions
+ - SQL Query Validation
+ - Query Input Sanitization
+ - Query Execution Permissions
+ - Query Complexity Restrictions
+ - Query Timeout Management
+ - Unsafe Query Prevention
+ - Untrusted SQL Execution Prevention
+ - Stored Procedure Injection Prevention
+ - Database Function Injection Prevention
+ - NoSQL Injection Prevention
+ - Query Manipulation Prevention
+ - Database Command Injection Prevention
+ - Unsafe Dynamic Query Prevention
+ - Mass Assignment Prevention
+ - Database Query Auditing
+
+//Query Safety:
+ - Use parameterized queries/prepared statements exclusively; never concatenate raw user strings into SQL, and enforce query timeouts and row limits.
+
+
+//DATABASE CREDENTIAL & SECRET SECURITY
+ - Database Credential Protection
+ - Database Password Protection
+ - Database Connection String Protection
+ - Database URL Protection
+ - Database API Key Protection
+ - Database Service Key Protection
+ - Database Secret Management
+ - Database Environment Variable Management
+ - Database Credential Rotation
+ - Database Credential Expiration
+ - Database Credential Revocation
+ - Database Secret Isolation
+ - Database Secret Access Restrictions
+ - Database Secret Leak Detection
+ - Hardcoded Database Credential Prevention
+ - Hardcoded Connection String Prevention
+ - Client-Side Database Secret Exposure Prevention
+ - No Database Passwords in Source Code
+ - No Private Database Keys in Frontend
+ - No Service Role Keys in Frontend
+ - No Credentials in Logs
+ - No Credentials in Git Repositories
+
+//DB Credential Hygiene:
+ - Store connection strings and service keys strictly in backend env vaults; never expose passwords or `service_role` keys in frontend bundles, logs, or git history.
+
+
+//DATABASE ENCRYPTION
+ - Database Encryption Standard
+ - Encryption at Rest
+ - Encryption in Transit
+ - Database Connection TLS
+ - Sensitive Column Encryption
+ - Personal Data Encryption
+ - Financial Data Encryption
+ - Backup Encryption
+ - Database Credential Encryption
+ - Encryption Key Management
+ - Encryption Key Rotation
+ - Encryption Key Access Restrictions
+ - Encryption Key Storage Protection
+ - Secure Key Generation
+ - Secure Random Number Generation
+ - Cryptographic Integrity Verification
+ - Secure Hashing
+ - Password Hashing
+ - Salt Management
+ - Data Decryption Access Control
+ - Encryption Configuration Auditing
+ - No Hardcoded Encryption Keys
+ - No Custom Cryptographic Algorithms
+ - No Weak Encryption Algorithms
+
+//DB Encryption:
+ - Enforce TLS for all database connections, encryption at rest for data and backups, and strong salted hashing (`argon2id`/`bcrypt`) for passwords.
+
+
+//DATABASE DATA PROTECTION
+ - Data Protection Standard
+ - Sensitive Data Classification
+ - Personally Identifiable Information Protection
+ - Personal Information Protection
+ - Financial Information Protection
+ - Authentication Data Protection
+ - User Profile Protection
+ - Account Data Protection
+ - Payment Data Protection
+ - Private Record Protection
+ - Confidential Data Protection
+ - Data Minimization
+ - Data Masking
+ - Data Redaction
+ - Data Anonymization
+ - Data Pseudonymization
+ - Data Retention Management
+ - Secure Data Deletion
+ - Data Access Auditing
+ - Data Export Restrictions
+ - Data Modification Auditing
+ - Data Exposure Prevention
+ - Unauthorized Data Extraction Prevention
+ - Bulk Data Access Restrictions
+ - Sensitive Field Access Restrictions
+
+//Sensitive Data Rules:
+ - Restrict bulk exports, mask sensitive fields in standard queries, isolate payment/PII records, and enforce clean retention/deletion policies.
+
+
+//DATABASE INTEGRITY & VALIDATION
+ - Database Integrity Standard
+ - Data Integrity Validation
+ - Data Consistency Validation
+ - Data Type Validation
+ - Schema Validation
+ - Input Validation
+ - Server-Side Data Validation
+ - Database Constraint Validation
+ - Referential Integrity Validation
+ - Foreign Key Validation
+ - Unique Value Validation
+ - Duplicate Record Prevention
+ - Null Value Handling
+ - Invalid Data Rejection
+ - Malformed Data Rejection
+ - Data Corruption Detection
+ - Transaction Integrity
+ - Atomic Transaction Enforcement
+ - Transaction Isolation
+ - Concurrency Control
+ - Race Condition Prevention
+ - Lost Update Prevention
+ - Unauthorized Data Modification Prevention
+ - Data Tampering Detection
+ - Data Integrity Auditing
+
+//Integrity Enforcement:
+ - Validate data on both server and database schema layers so corrupt, duplicate, or out-of-range records can never persist.
+
+
+//DATABASE TRANSACTION SECURITY
+ - Transaction Security
+ - ACID Compliance
+ - Transaction Atomicity
+ - Transaction Consistency
+ - Transaction Isolation
+ - Transaction Durability
+ - Isolation Level Configuration
+ - Deadlock Handling
+ - Transaction Timeout Management
+ - Concurrent Transaction Management
+ - Race Condition Prevention
+ - Duplicate Transaction Prevention
+ - Idempotency Enforcement
+ - Transaction Rollback Protection
+ - Partial Transaction Failure Handling
+ - Transaction Authorization
+ - Financial Transaction Integrity
+ - Critical Operation Verification
+ - Destructive Transaction Protection
+ - Safe Transaction Recovery
+
+//Transaction Safety:
+ - Wrap wallet, balance, inventory, and order updates in atomic ACID transactions with row locks or conditional `WHERE` checks plus idempotency keys.
+
+
+//DATABASE BACKUP & RECOVERY SECURITY
+ - Database Backup Security
+ - Automated Backup Protection
+ - Scheduled Backup Management
+ - Backup Access Restrictions
+ - Backup Encryption
+ - Backup Integrity Verification
+ - Backup Retention Policy
+ - Backup Version Management
+ - Backup Isolation
+ - Backup Credential Protection
+ - Backup Restoration Security
+ - Recovery Point Objective
+ - Recovery Time Objective
+ - Disaster Recovery Planning
+ - Point-in-Time Recovery
+ - Database Replication Security
+ - Replica Access Restrictions
+ - Backup Deletion Protection
+ - Recovery Testing
+ - Database Restoration Validation
+ - Backup Failure Monitoring
+ - Recovery Procedure Documentation
+
+//Backup Hygiene:
+ - Schedule encrypted, isolated backups with restricted access and verify restoration periodically so recovery actually works when needed.
+
+
+//DATABASE MIGRATION SECURITY
+ - Database Migration Security
+ - Schema Migration Validation
+ - Migration Authorization
+ - Migration Access Restrictions
+ - Migration Integrity Verification
+ - Migration Rollback Strategy
+ - Migration Version Control
+ - Migration Dependency Validation
+ - Production Migration Approval
+ - Destructive Migration Protection
+ - Data Preservation Validation
+ - Migration Backup Verification
+ - Migration Testing
+ - Migration Audit Logging
+ - Unauthorized Schema Modification Prevention
+
+//Migration Safety:
+ - Version-control every schema change, back up before destructive migrations, test rollback plans, and keep column/table drops backward-compatible.
+
+
+//DATABASE FUNCTION & TRIGGER SECURITY
+ - Stored Function Security
+ - Stored Procedure Security
+ - Trigger Security
+ - Trigger Execution Permissions
+ - Function Execution Permissions
+ - Function Search Path Security
+ - Definer Privilege Restrictions
+ - Invoker Privilege Enforcement
+ - Unsafe Function Execution Prevention
+ - Dynamic SQL Restrictions
+ - Trigger Recursion Prevention
+ - Unauthorized Trigger Modification Prevention
+ - Database Extension Security
+ - Untrusted Extension Restrictions
+ - Function Input Validation
+ - Function Output Validation
+ - Internal Function Access Restrictions
+
+//Function & Trigger Safety:
+ - Default to `SECURITY INVOKER`; when `SECURITY DEFINER` is strictly required, pin `SET search_path = ''`, schema-qualify all objects, and revoke `EXECUTE` from `PUBLIC`/`anon`.
+
+
+//DATABASE LOGGING & AUDITING
+ - Database Audit Logging
+ - Database Activity Monitoring
+ - Database Access Logging
+ - Authentication Event Logging
+ - Authorization Failure Logging
+ - Query Execution Logging
+ - Schema Modification Logging
+ - Permission Change Logging
+ - Role Change Logging
+ - Data Modification Logging
+ - Data Deletion Logging
+ - Administrative Activity Logging
+ - Suspicious Query Detection
+ - Unusual Access Pattern Detection
+ - Unauthorized Access Detection
+ - Privilege Escalation Detection
+ - Database Audit Trail
+ - Log Integrity Protection
+ - Log Access Restrictions
+ - Sensitive Data Redaction
+ - Log Retention Management
+ - Audit Log Review
+ - Security Incident Investigation
+
+//DB Audit Logging:
+ - Track schema changes, permission grants, deletions, and failed auth attempts while redacting personal data and credentials from query logs.
+
+
+//DATABASE NETWORK SECURITY
+ - Database Network Security
+ - Database Firewall Configuration
+ - IP Allowlisting
+ - Network Access Restrictions
+ - Private Database Networking
+ - Database Port Restrictions
+ - Secure Connection Enforcement
+ - TLS Certificate Validation
+ - Connection Encryption
+ - Connection Origin Restrictions
+ - Connection Rate Limiting
+ - Connection Timeout Management
+ - Connection Pool Restrictions
+ - Public Database Exposure Prevention
+ - Unauthorized Network Access Prevention
+ - Database Endpoint Protection
+
+//DB Network Isolation:
+ - Never expose raw database ports (`5432`, `3306`, `27017`) publicly without TLS, strict firewalls, and IP/network allowlisting.
+
+
+//DATABASE AVAILABILITY & DOS PROTECTION
+ - Database Availability Security
+ - Denial-of-Service Prevention
+ - Connection Exhaustion Prevention
+ - Query Resource Limits
+ - Query Timeout Enforcement
+ - Connection Rate Limiting
+ - Request Rate Limiting
+ - Database Resource Monitoring
+ - CPU Usage Monitoring
+ - Memory Usage Monitoring
+ - Storage Usage Monitoring
+ - Connection Pool Monitoring
+ - Slow Query Monitoring
+ - Expensive Query Detection
+ - Query Complexity Restrictions
+ - Database Capacity Management
+ - Resource Exhaustion Prevention
+ - Database Failover Security
+ - Replication Health Monitoring
+ - Database Availability Monitoring
+
+//DB Availability:
+ - Enforce connection pool limits, statement timeouts, indexed queries, and pagination (`LIMIT`) to prevent runaway resource exhaustion.
+
+
+//DATABASE PLATFORM SECURITY
+ - Database Platform Security
+ - PostgreSQL Security
+ - MySQL Security
+ - MariaDB Security
+ - SQLite Security
+ - MongoDB Security
+ - Supabase Database Security
+ - Database Version Management
+ - Database Patch Management
+ - Database Update Management
+ - Database Configuration Auditing
+ - Secure Default Configuration
+ - Database Extension Auditing
+ - Database Feature Access Restrictions
+ - Deprecated Feature Detection
+ - Database Vulnerability Monitoring
+ - Database Platform Security Updates
+
+//Platform Hygiene:
+ - Keep database engines patched on supported versions, disable unused extensions, and apply platform-specific hardening guidelines.
+
+
+//SUPABASE DATABASE SECURITY
+ - Supabase Security Standard
+ - Supabase PostgreSQL Security
+ - Supabase Row-Level Security
+ - Supabase RLS Policy Enforcement
+ - Supabase Authentication Integration
+ - Supabase Auth UID Validation
+ - Supabase Role Validation
+ - Supabase Public Schema Protection
+ - Supabase Private Schema Protection
+ - Supabase Table Permission Management
+ - Supabase Function Security
+ - Supabase SECURITY DEFINER Auditing
+ - Supabase Search Path Restrictions
+ - Supabase Service Role Protection
+ - Supabase Anon Key Usage Restrictions
+ - Supabase Database Function Auditing
+ - Supabase Storage Policy Integration
+ - Supabase Realtime Authorization
+ - Supabase Database Connection Security
+ - Supabase Backup Security
+ - Supabase Database Migration Security
+ - Supabase Security Advisor Inspection
+ - Supabase Database Linter Inspection
+ - Supabase Exposed Schema Auditing
+ - Supabase RLS Coverage Verification
+ - Supabase Privilege Escalation Prevention
+ - No Service Role Key in Client Code
+ - No Unrestricted Public Table Access
+ - No Unprotected Sensitive Tables
+ - No Unverified SECURITY DEFINER Functions
+
+//Supabase Rules:
+ - Enable RLS on every public table, bind policies to `(SELECT auth.uid())`, pin `search_path = ''` on `SECURITY DEFINER` functions, check Supabase Security Advisor warnings, and keep `service_role` strictly off the client.
+
+
+//DATABASE MONITORING & TESTING
+ - Database Security Testing
+ - Database Vulnerability Scanning
+ - Database Configuration Auditing
+ - Database Permission Auditing
+ - Database Role Auditing
+ - Database Schema Auditing
+ - Database RLS Testing
+ - Database Access Control Testing
+ - Database Injection Testing
+ - Database Encryption Testing
+ - Database Backup Testing
+ - Database Recovery Testing
+ - Database Integrity Testing
+ - Database Migration Testing
+ - Database Performance Testing
+ - Database Load Testing
+ - Database Stress Testing
+ - Database Failure Testing
+ - Database Regression Testing
+ - Automated Database Security Testing
+ - Manual Database Security Testing
+ - Database Security Monitoring
+ - Database Anomaly Detection
+ - Database Security Incident Response
+
+//DB Security Testing:
+ - Actively test anonymous reads, cross-user updates/deletes, invalid constraints, injection payloads, and backup restores before every major launch.
+
+
+//DATABASE SECURITY QUALITY GATE
+ - Never Expose Database Credentials
+ - Never Expose Private Database Keys
+ - Never Expose Service Role Keys
+ - Never Trust Client-Side Authorization
+ - Never Leave Sensitive Tables Unprotected
+ - Never Assume RLS Is Automatically Enabled
+ - Never Deploy Untested RLS Policies
+ - Never Grant Unnecessary Database Permissions
+ - Never Use Unrestricted Public Database Access
+ - Never Trust User-Supplied Record Ownership
+ - Never Allow Unauthorized Cross-User Access
+ - Never Allow Unauthorized Cross-Tenant Access
+ - Never Execute Unvalidated Dynamic SQL
+ - Never Store Plaintext Passwords
+ - Never Store Sensitive Data Without Appropriate Protection
+ - Never Log Sensitive Database Information
+ - Never Ignore Database Security Warnings
+ - Never Disable Security Controls to Fix Errors
+ - Never Run Unverified Destructive Queries
+ - Never Modify Production Schema Without Safeguards
+ - Never Deploy Unverified Database Migrations
+ - Never Expose Internal Database Errors
+ - Never Allow Unrestricted Database Functions
+ - Never Ignore Backup Integrity
+ - Always Validate Database Permissions
+ - Always Verify RLS Policies
+ - Always Test Unauthorized Access Attempts
+ - Always Verify Data Ownership
+ - Always Validate Database Constraints
+ - Always Use Parameterized Queries
+ - Always Protect Sensitive Database Records
+ - Always Encrypt Data Where Appropriate
+ - Always Audit Privileged Operations
+ - Always Test Backup Restoration
+ - Always Review Database Security Configuration
+ - Always Verify Production Database Access
+ - Always Test Security After Schema Changes
+ - Always Verify No Unauthorized Data Access
+ - Final Database Security Audit
+

@@ -1,0 +1,297 @@
+//RULES — ULTRA-FRONTEND REFERENCE PACK (FILE 2 COMPANION)
+ - Default to Clean, Grounded Archetypes
+ - Override Neon/Glass Defaults
+ - Use Bug-Fixed Patterns Only
+ - Load Only What You Use (CDN & Plugins)
+ - Honor Mobile-First & Reduced Motion Always
+ - Match Stack to Project Constraints
+ - Never Replace File 1 Workflow or Security
+
+//Default to Clean, Grounded Archetypes:
+ - When the user does not specify a theme, default to **Clean White + Blue** or **Refined Minimal**—never auto-select Futurist Dark or Glassmorphic SaaS.
+ - Use `DevTools Chrome` or `Technical Blueprint` for developer/admin tools; use `Brutalist Editorial` or `Cinematic Luxury` only when explicitly requested.
+
+//Override Neon/Glass Defaults:
+ - Skip purple-indigo gradients, neon green/violet glows, glowing blobs, and heavy `backdrop-filter: blur(20px)` halos unless the user explicitly asks for them.
+ - Use Fontshare fonts (`Satoshi`, `Cabinet Grotesk`, `Clash Display`, `General Sans`) for bold display headlines when appropriate; keep clean sans (`DM Sans`, `Inter`, `Plus Jakarta Sans`) and `JetBrains Mono` for dense UI and data.
+
+//Use Bug-Fixed Patterns Only:
+ - **Bento Grid:** Never use dynamic Tailwind classes like ``col-span-${colSpan}`` (purged in production); always use a static lookup map or plain CSS grid classes.
+ - **Infinite Marquee:** Use CSS `@keyframes` (`translateX(0 -> -50%)`) so `animation-play-state: paused` on hover actually works.
+ - **Spotlight Card:** Scope pointer tracking strictly to `@media (hover: hover)` and keep radial highlights subtle and neutral.
+ - **Three.js:** Always cap pixel ratio (`Math.min(window.devicePixelRatio, 2)`) and clean up `requestAnimationFrame`, listeners, and renderer on unmount.
+
+//Load Only What You Use (CDN & Plugins):
+ - Load GSAP plugins exclusively from **jsDelivr** (`https://cdn.jsdelivr.net/npm/gsap@3.14/dist/...`), never cdnjs.
+ - Include ONLY the specific GSAP plugins used in the build—never dump all 14 plugins into a lightweight project.
+ - Prefer zero-dependency CSS Transitions, `@keyframes`, `IntersectionObserver`, and modern CSS (`animation-timeline`, `:has()`, container queries) for simple mobile-first sites.
+
+//Honor Mobile-First & Reduced Motion Always:
+ - Build and verify for `360px`/`375px` mobile first (`44x44px` touch targets, `16px` minimum input font size, zero horizontal overflow).
+ - Wrap every GSAP timeline in `gsap.matchMedia()` checking `(prefers-reduced-motion: reduce)` and include the CSS `@media (prefers-reduced-motion: reduce)` block.
+ - Animate only GPU-composited `transform` and `opacity` with `{ passive: true }` on scroll/touch listeners.
+
+//Match Stack to Project Constraints:
+ - Vanilla HTML/CSS/JS -> GSAP (only if needed) or pure CSS + modern APIs.
+ - React / Vite / Next.js -> Framer Motion + Lucide icons + Tailwind (or CSS variables).
+ - Keep every asset lightweight, fast, and compatible with mobile development environments.
+
+//Never Replace File 1 Workflow or Security:
+ - This pack never overrides File 1's mandatory rules: Acode Alpine Linux/POSIX `sh` workflow, no `set -e`, surgical Python patching, 3-paste phased delivery, secret/credential hygiene, and user-approved `#` add-ons.
+
+
+//PURPOSE
+ - Provide a ready-to-use, bug-fixed technical companion containing CSS design tokens, font pairings, GSAP 3.14 plugin patterns, Framer Motion/React UI component blueprints, Three.js cleanup templates, modern CSS techniques, and the 10-priority UX/accessibility checklist.
+ - Give Claude concrete, copy-paste-ready code patterns (not just abstract names) so implementation stays fast, consistent, accessible, and genuinely well-engineered instead of generic AI boilerplate.
+ - Keep high-craft design tokens and animation techniques organized cleanly in a lightweight `.txt` skill format that works across vanilla HTML/CSS/JS, React/Vite, Next.js, Vue, and Svelte projects.
+
+
+//NOTICE — REFERENCE USAGE ONLY (NOT MANDATORY)
+ - Treat this entire Ultra-Frontend Reference Pack strictly as an **optional technical toolbox and pattern reference**, not a mandatory checklist.
+ - Never force GSAP, Three.js, React libraries, custom cursors, or complex components into projects that don't need them.
+ - Select **only** the specific aesthetic token set, component pattern, or animation technique that directly fits the project's purpose, stack, and user brief.
+ - File 1 rules (security, Acode Alpine Linux workflow, truncation prevention, anti-AI-slop standards, and user-selected `#` add-ons) remain **mandatory** and always take priority over anything in this pack.
+
+//AESTHETIC ARCHETYPES (DEFAULT: REFINED MINIMAL OR CLEAN WHITE + BLUE)
+ - AI tool, fintech, dev tool, startup, futuristic -> Futurist Dark
+ - Agency, portfolio, editorial, bold, architecture -> Brutalist Editorial
+ - Luxury, invite-only, fashion, premium -> Cinematic Luxury
+ - B2B SaaS, infrastructure, technical -> Technical Blueprint
+ - AI startup, premium SaaS, glassmorphism -> Glassmorphic SaaS
+ - Wellness, lifestyle, soft, journal -> Soft Gen-Z
+ - Developer tool, extension, system -> DevTools Chrome
+ - Creative agency, art, wild -> Maximalist Chaos
+ - Luxury brand, minimal portfolio -> Refined Minimal (Recommended Default)
+ - Music, gaming, retro, 80s/90s -> Retro-Futuristic
+ - Marketplace, admin, POS, clean utility -> Clean White + Blue (Recommended Default)
+
+//TOKEN — CLEAN WHITE + BLUE (RECOMMENDED ANTI-SLOP DEFAULT)
+ - :root { --bg: #FFFFFF; --surface: #F8FAFC; --surface-2: #F1F5F9; --border: #E2E8F0; --border-hover: #CBD5E1; --accent: #2563EB; --accent-2: #1D4ED8; --text: #0F172A; --text-muted: #475569; --text-subtle: #94A3B8; --font-display: 'Plus Jakarta Sans', sans-serif; --font-body: 'DM Sans', sans-serif; --font-mono: 'JetBrains Mono', monospace; --radius: 6px; --radius-lg: 10px; }
+
+//TOKEN — REFINED MINIMAL
+ - :root { --bg: #fafafa; --surface: #ffffff; --surface-2: #f4f4f4; --border: #e5e5e5; --accent: #111111; --accent-2: #666666; --text: #111111; --text-muted: #777777; --text-subtle: #bbbbbb; --font-display: 'Cormorant Garamond', serif; --font-body: 'Figtree', sans-serif; --radius: 2px; --radius-lg: 4px; }
+ - Google Fonts: Cormorant Garamond (400, 600, italic) + Figtree (400, 500, 600)
+ - Signature effects: generous whitespace, hairline 0.5px rules, single accent used sparingly, hover shift <= 4px
+
+//TOKEN — DEVTOOLS CHROME
+ - :root { --bg: #f8f9fa; --surface: #ffffff; --surface-2: #f1f3f4; --border: #dadce0; --accent: #06B6D4; --accent-2: #0ea5e9; --text: #202124; --text-muted: #5f6368; --font-display: 'DM Sans', sans-serif; --font-body: 'DM Sans', sans-serif; --font-mono: 'JetBrains Mono', monospace; --radius: 4px; --radius-lg: 8px; }
+ - Google Fonts: DM Sans (400, 500, 600) + JetBrains Mono (400, 500)
+ - Signature effects: monospace for all data/numbers, high density 8px grid, cyan accent strictly on interactive elements
+
+//TOKEN — TECHNICAL BLUEPRINT
+ - :root { --bg: #F7F7F5; --surface: #EEECEA; --surface-dark: #1A3C2B; --border: #d0cdc8; --accent: #1A3C2B; --accent-text: #F7F7F5; --text: #1a1a1a; --text-muted: #666666; --font-display: 'Space Grotesk', sans-serif; --font-body: 'DM Sans', sans-serif; --font-mono: 'JetBrains Mono', monospace; --radius: 0px; --radius-lg: 2px; }
+ - Google Fonts: Space Grotesk (400, 500, 600, 700) + DM Sans (400, 500) + JetBrains Mono (400, 500)
+ - Signature effects: monospace data labels, flat 2D bento grid, 1px borders everywhere
+
+//TOKEN — BRUTALIST EDITORIAL
+ - :root { --bg: #f5f0e8; --surface: #ffffff; --surface-2: #ede8df; --border: #1a1a2e; --accent: #e63946; --accent-2: #1a1a2e; --text: #1a1a2e; --text-muted: #555555; --font-display: 'Bebas Neue', sans-serif; --font-body: 'DM Sans', sans-serif; --font-mono: 'Courier New', monospace; --radius: 0px; --leading-display: 0.85; --tracking-display: -0.02em; }
+ - Google Fonts: Bebas Neue + DM Sans (400, 500, 600)
+ - Signature effects: tight display line-height 0.85, 1px dividers, uppercase labels, diagonal clip-path cuts
+
+//TOKEN — CINEMATIC LUXURY
+ - :root { --bg: #181818; --surface: #222222; --surface-2: #1e1e1e; --border: rgba(201,168,76,0.2); --accent: #c9a84c; --accent-2: #EBDCC4; --text: #EBDCC4; --text-muted: #8a7d6a; --text-subtle: #4a4035; --font-display: 'Playfair Display', serif; --font-body: 'Cormorant Garamond', serif; --font-sans: 'DM Sans', sans-serif; --radius: 2px; --radius-lg: 4px; }
+ - Google Fonts: Playfair Display + Cormorant Garamond + DM Sans
+ - Signature effects: grain SVG overlay at 4% opacity, gold hairline rules, full-bleed editorial images, small caps 0.15em tracking
+
+//TOKEN — SOFT GEN-Z
+ - :root { --bg: #FDFCF8; --surface: #F5F0E8; --surface-2: #EDE8DC; --accent: #FFB7B2; --accent-2: #E8EFE8; --accent-3: #EFEDF4; --text: #2d2a26; --text-muted: #8a8070; --font-display: 'Playfair Display', serif; --font-body: 'Figtree', sans-serif; --radius: 20px; --radius-lg: 32px; }
+ - Google Fonts: Playfair Display + Figtree (400, 500, 600)
+ - Signature effects: grain overlay at 3%, soft scroll reveals, pastel accents
+
+//TOKEN — FUTURIST DARK (OPTIONAL — ONLY IF USER EXPLICITLY ASKS FOR NEON/CYBER)
+ - :root { --bg: #0a0a0f; --surface: #12121a; --surface-2: #1a1a26; --border: rgba(255,255,255,0.08); --border-hover: rgba(255,255,255,0.15); --accent: #39ff14; --accent-2: #7b2fff; --text: #e8e8f0; --text-muted: #6b6b80; --text-subtle: #3a3a4a; --font-display: 'Plus Jakarta Sans', sans-serif; --font-mono: 'JetBrains Mono', monospace; --radius: 8px; --radius-lg: 16px; }
+ - Note: Skip neon purple glow defaults unless explicitly requested by user.
+
+//TOKEN — GLASSMORPHIC SAAS (OPTIONAL — ONLY IF USER EXPLICITLY ASKS FOR GLASS)
+ - :root { --bg: #0f0f17; --surface: rgba(255,255,255,0.06); --surface-2: rgba(255,255,255,0.04); --glass-border: rgba(255,255,255,0.12); --glass-border-hover: rgba(255,255,255,0.2); --accent: #6366f1; --accent-2: #a78bfa; --text: #f0f0f8; --text-muted: #7b7b9a; --font-display: 'Cormorant Garamond', serif; --font-body: 'DM Sans', sans-serif; --radius: 16px; --radius-lg: 24px; }
+ - Note: Avoid indigo glow halos by default per File 1 anti-slop rules.
+
+//TOKEN — MAXIMALIST CHAOS (OPTIONAL — ART/EXPERIMENTAL ONLY)
+ - :root { --bg: #0d0d0d; --surface: #1a1a1a; --accent: #ff2d55; --accent-2: #00ff88; --accent-3: #ffdc00; --text: #ffffff; --text-muted: #aaaaaa; --font-display: 'Bebas Neue', sans-serif; --font-body: 'DM Sans', sans-serif; --radius: 0px; }
+
+//TOKEN — RETRO-FUTURISTIC (OPTIONAL — GAMING/80s ONLY)
+ - :root { --bg: #0a0a1a; --surface: #111128; --crt-green: #00ff41; --accent: #ff6b35; --accent-2: #ffe66d; --text: #e8e8e8; --text-muted: #666666; --font-display: 'Orbitron', sans-serif; --font-body: 'Space Grotesk', sans-serif; --font-mono: 'Share Tech Mono', monospace; --radius: 0px; --radius-lg: 2px; }
+
+//FONTSHARE PREMIUM FREE FONTS
+ - Satoshi: https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap
+ - Cabinet Grotesk: https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&display=swap
+ - Clash Display: https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap
+ - General Sans: https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap
+ - Display Headline Rule: Avoid Arial/Roboto as giant hero display headlines; use Inter/DM Sans/Satoshi freely for clean UI body & dashboards.
+
+//CDN SOURCE RULE
+ - Always load GSAP plugins from jsDelivr (`https://cdn.jsdelivr.net/npm/gsap@3.14/dist/...`), NOT cdnjs (missing bonus plugins).
+ - Load ONLY the specific plugins used by the project.
+ - Register immediately: `gsap.registerPlugin(ScrollTrigger, ...)`
+
+//PLUGIN SELECTION MAP
+ - SplitText: animate text by chars / words / lines (use `mask: 'lines'` for clean overflow reveal, `autoSplit: true` for resize)
+ - ScrollSmoother: smooth scroll + `data-speed` / `data-lag` parallax (requires `#smooth-wrapper` > `#smooth-content`)
+ - Flip: capture DOM state (`Flip.getState`) before filter/sort/tab change, then `Flip.from(state)` to animate positions
+ - DrawSVGPlugin: draw/erase SVG paths (`drawSVG: '0%'` -> `'100%'`)
+ - MorphSVGPlugin: morph one SVG path shape into another (e.g., menu <-> close, play <-> pause)
+ - CustomEase: reusable curves (`premium`, `snap`, `rubber`)
+ - Observer: swipe/wheel/gesture detection for section snapping (pair with ScrollToPlugin)
+ - ScrollToPlugin: smooth programmatic scroll-to
+ - Draggable + InertiaPlugin: throwable/physics dragging
+ - MotionPathPlugin: move element along an SVG curve
+ - ScrambleTextPlugin: matrix/code character scramble reveal
+ - TextPlugin: typewriter text replacement
+ - Physics2DPlugin: gravity/burst effects
+ - gsap.matchMedia(): responsive breakpoints + `prefers-reduced-motion` guard
+
+//CORE BUILT-IN EASES
+ - 'expo.out' — fast start, graceful landing (navs, drawers)
+ - 'power3.out' — clean standard entrance
+ - 'power4.inOut' — refined S-curve (page transitions)
+ - 'back.out(1.7)' — subtle overshoot (playful cards)
+ - 'elastic.out(1, 0.5)' — spring release
+ - 'none' — linear (use ONLY with ScrollTrigger `scrub`)
+
+//REDUCED MOTION PATTERN (ALWAYS WRAP)
+ - Use `gsap.matchMedia().add({ isDesktop: '(min-width: 768px)', reduceMotion: '(prefers-reduced-motion: reduce)' }, ...)`
+ - Return immediately when `reduceMotion` is true.
+ - Clean up ScrollTrigger instances inside the returned cleanup function.
+
+//COMMAND MENU (CMD+K / CTRL+K)
+ - Global `keydown` listener toggles open on `(metaKey || ctrlKey) && key === 'k'`; `Escape` closes.
+ - Auto-focus search input 50ms after open.
+ - Backdrop scrim click closes menu.
+ - Shows filtered list with keyboard shortcut `<kbd>` badges and clean empty state.
+
+//ANIMATED TABS (SHARED LAYOUT)
+ - Track active tab ID.
+ - Render sliding pill/underline behind active tab via `layoutId="active-tab"` (Framer Motion) or FLIP/translateX (vanilla JS).
+ - Crossfade panel content (`opacity 0->1`, `y 8->0`, `200ms`).
+
+//ANIMATED ACCORDION
+ - Toggle active index; rotate chevron `180deg`.
+ - Prefer CSS Grid (`grid-template-rows: 0fr -> 1fr`) or Framer Motion AnimatePresence for smooth height reveal without layout jank.
+
+//SPOTLIGHT CARD (BUG-FIXED NOTE)
+ - Track pointer position (`x = e.clientX - rect.left`, `y = e.clientY - rect.top`) on `@media (hover: hover)` desktop only.
+ - Apply subtle radial-gradient overlay using exact CSS vars (`pointer-events: none`)—keep opacity low and neutral so it never looks like neon slop.
+
+//INFINITE MARQUEE (BUG-FIXED NOTE)
+ - Double the items array (`[...items, ...items]`) and mask edges with `linear-gradient(to right, transparent, black 10%, black 90%, transparent)`.
+ - Use CSS `@keyframes` `transform: translateX(0 -> -50%)` so `animation-play-state: paused` on `:hover` actually works reliably.
+
+//ANIMATED TIMELINE
+ - Use `IntersectionObserver` / `useInView` with `once: true` so items reveal once cleanly and stay visible.
+ - Alternating sides on desktop; single stacked left-aligned column on mobile (`360px`+).
+
+//NUMBER COUNTER (ON SCROLL)
+ - Trigger once when scrolled into view (`useInView` with `{ once: true }`).
+ - Format with `tabular-nums` + `toLocaleString()`.
+ - Only animate real quantitative metrics (never fabricated stats).
+
+//BENTO GRID (BUG-FIXED NOTE)
+ - Use 12-column CSS grid on desktop, single column (`grid-column: 1 / -1`) on mobile (`max-width: 768px`).
+ - Avoid dynamic template strings like ``col-span-${colSpan}`` in Tailwind (gets purged in production); always use a static lookup map (e.g., `{ 4: 'md:col-span-4', 8: 'md:col-span-8' }`).
+
+//TOAST NOTIFICATION
+ - Slide in from bottom/top edge (`200ms`), auto-dismiss with cleanup timer (`2500ms–3000ms`), explicit `×` dismiss button.
+ - Semantic types: `success`, `error`, `info`, `warning`.
+
+//DOCK MAGNIFICATION (MACOS STYLE)
+ - Desktop pointer only (`@media (hover: hover)`).
+ - Compute distance from `mouseX` to item center, map smoothly to spring-damped size.
+
+//STANDARD REACT ANIMATION VARIANTS
+ - fadeUp: `hidden: { opacity: 0, y: 16 }`, `show: { opacity: 1, y: 0, transition: { duration: 0.28, ease: [0.2, 0.8, 0.2, 1] } }`
+ - stagger: `staggerChildren: 0.04` (cap total delay ~0.24s)
+ - Viewport reveal: `viewport={{ once: true, margin: '-60px' }}`
+
+//SCROLL-DRIVEN PARALLAX
+ - `useScroll({ target: ref, offset: ['start end', 'end start'] })` + `useTransform` mapped to subtle `y` shift.
+
+//TAB / MODAL ANIMATEPRESENCE
+ - Always use `<AnimatePresence mode="wait">` with fast exit (`120ms–160ms`) and clean enter (`180ms–260ms`).
+
+//DRAG WITH CONSTRAINTS
+ - Pass container `ref` to `dragConstraints`, keep `dragElastic={0.1}`, elevate `zIndex` while dragging.
+
+//THREE.JS R128 TEMPLATE
+ - CDN: `https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js` (no OrbitControls on CDN).
+ - Cap pixel ratio: `Math.min(window.devicePixelRatio, 2)`.
+ - Always clean up on unmount: `cancelAnimationFrame`, remove resize/mouse listeners, `renderer.dispose()`, remove DOM element.
+
+//HERO PATTERN QUICK MAP
+ - Oversized type + subtle tonal background
+ - Split screen text/visual (`grid 3fr 2fr` desktop, stacked mobile)
+ - Clean product showcase card with restrained scroll reveal
+ - Full-bleed image with dark scrim (`object-fit: cover`)
+
+//PRIORITY 1 — ACCESSIBILITY (CRITICAL)
+ - Contrast >= 4.5:1 body text, >= 3:1 large text (18px+ bold / 24px+)
+ - Full keyboard navigation (Tab, Enter, Space, Arrow keys, Escape)
+ - `aria-label` on all icon-only buttons
+ - `alt` text on all images (`alt=""` if purely decorative)
+ - Visible `:focus-visible` rings always (never `outline: none` without replacement)
+ - `lang` attribute on `<html>`, `<label>` linked to every `<input>`
+
+//PRIORITY 2 — TOUCH & INTERACTION (CRITICAL)
+ - Minimum 44x44px touch target, 8px minimum gap between adjacent targets
+ - Visual feedback within 100ms of tap/click (`:active scale(0.98)`)
+ - Distinct disabled state (`opacity: 0.5`, `cursor: not-allowed`)
+ - Never rely on hover-only interactions for essential mobile actions
+
+//PRIORITY 3 — PERFORMANCE
+ - WebP/AVIF images, `loading="lazy"` below fold, explicit `width`/`height` or `aspect-ratio` (CLS < 0.1)
+ - `font-display: swap` + `preconnect` to font CDN
+ - Animate only `transform` and `opacity` (never width/height/top/left/margin)
+ - Passive scroll/touch listeners (`{ passive: true }`)
+
+//PRIORITY 4 — STYLE SELECTION
+ - Commit to one clear aesthetic archetype matching the product
+ - Single consistent SVG icon set (Lucide preferred; never emojis as UI icons)
+ - Avoid random mixing of flat + glass + skeuomorphic + neon gradients
+
+//PRIORITY 5 — LAYOUT & RESPONSIVE
+ - Mobile-first (360px/375px base -> 768px -> 1024px -> 1280px -> 1440px)
+ - Zero horizontal overflow on any viewport
+ - Fluid type/spacing via `clamp()` and container caps via `min()` / `max-width`
+
+//PRIORITY 6 — TYPOGRAPHY & COLOR
+ - Base body >= 16px (inputs >= 16px to prevent iOS zoom); labels >= 12px
+ - Line-height 1.5–1.7 body, 0.9–1.15 display; max line length 65–75ch
+ - 60/30/10 rule (60% bg, 30% surface/ink, 10% accent); CSS custom properties only
+
+//PRIORITY 7 — ANIMATION
+ - Entrances 150–400ms; page transitions 200–350ms; micro-interactions 100–200ms
+ - Always honor `@media (prefers-reduced-motion: reduce)`
+
+//PRIORITY 8 — FORMS & FEEDBACK
+ - Visible `<label>` (never placeholder-only), inline error directly beneath field
+ - Disable submit button during active request with spinner + success confirmation
+ - Show/hide toggle on password fields
+
+//PRIORITY 9 — NAVIGATION
+ - Browser Back/Forward always work; bottom mobile nav <= 5 items
+ - Clear active state (`aria-current="page"`); breadcrumbs when > 2 levels deep
+
+//PRIORITY 10 — CHARTS & DATA
+ - Legends, hover/focus tooltips, axis labels, clear titles
+ - Color-blind safe palette (`#1f77b4`, `#ff7f0e`, `#2ca02c`, `#9467bd`, `#8c564b`, `#e377c2`)
+ - Avoid 3D charts and pie charts with > 5 slices
+
+//MODERN CSS TRICKS (ZERO BLOAT)
+ - Scroll-driven reveal (CSS only): `animation-timeline: view(); animation-range: entry 0% entry 35%;`
+ - Container queries: `container-type: inline-size;` + `@container (min-width: 400px)`
+ - Parent styling with `:has()`: `.card:has(img) { padding-top: 0; }`
+ - Native Popover API: `<button popovertarget="m">Open</button><div id="m" popover>...</div>`
+ - View Transitions API: `document.startViewTransition(() => render())`
+ - Fluid scale: `h1 { font-size: clamp(2rem, 6vw, 4.5rem); }`, `.section { padding-block: clamp(3.5rem, 8vw, 7rem); }`
+
+//CORE PATTERNS (HTML / VANILLA JS)
+ - Shimmer skeleton: linear-gradient background sweeping `background-position: 200% 0 -> -200% 0`
+ - Dark/Light toggle: `data-theme` on `document.documentElement`, persisted in `localStorage`
+ - Sticky nav: `{ passive: true }` scroll listener toggling subtle border/background tint after 20px scroll
+
+//PRODUCTION CHECKLIST
+ - Semantic HTML (`header`, `main`, `nav`, `section`, `footer`)
+ - All colors via `:root` CSS custom properties
+ - Verified on 360px, 768px, 1280px, 1440px (zero horizontal scroll)
+ - `prefers-reduced-motion` block present
+ - 4.5:1 contrast, visible focus rings, `alt` text on images
+ - `aspect-ratio` on media + `loading="lazy"` below fold + `font-display: swap`

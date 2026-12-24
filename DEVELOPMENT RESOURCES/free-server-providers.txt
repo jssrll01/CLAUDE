@@ -1,0 +1,59 @@
+FREE SERVER PROVIDERS (checked December 13, 2026)
+Main free options found, not every provider in existence. Limits can change.
+
+QUICK PICK
+Oracle Cloud Always Free. Second choice: Google Cloud e2-micro.
+
+
+REAL VPS, NO END DATE
+---------------------
+
+1. Oracle Cloud Always Free
+   Link:   https://www.oracle.com/cloud/free/
+   Limit:  2 Arm CPUs + 12 GB RAM total, plus up to 2 small AMD VMs (1 GB each)
+   Others: 200 GB storage
+   Note:   Card required. Idle servers can be reclaimed and free Arm capacity
+           is often unavailable. Many old guides still say 4 CPUs / 24 GB;
+           it was halved in June 2026
+
+2. Google Cloud
+   Link:   https://cloud.google.com/free
+   Limit:  1 e2-micro VM, 1 GB RAM
+   Others: 30 GB disk, 1 GB outbound data/month
+   Note:   Card required. US regions only (us-west1, us-central1, us-east1)
+
+
+FREE FOR A LIMITED TIME
+-----------------------
+
+3. AWS
+   Link:   https://aws.amazon.com/free/
+   Limit:  Up to $200 in credits
+   Others: Lasts 6 months or until credits run out
+   Note:   Payment method required
+
+4. Azure
+   Link:   https://azure.microsoft.com/free/
+   Limit:  Free VM allowance for 12 months
+   Others: $200 credit for the first 30 days
+   Note:   Phone and card required
+
+
+NOT A FULL SERVER, BUT USEFUL
+-----------------------------
+
+5. alwaysdata (shared hosting)
+   Link:   https://www.alwaysdata.com
+   Limit:  256 MB RAM
+   Others: 1 GB SSD
+
+6. Serv00 (shared hosting)
+   Link:   https://www.serv00.com
+   Limit:  512 MB RAM
+   Others: 3 GB SSD
+   Note:   Check that sign-ups are open
+
+7. Google Cloud Shell (development only, not for hosting)
+   Link:   https://shell.cloud.google.com
+   Limit:  50 hours/week
+   Others: 5 GB persistent storage

@@ -1,0 +1,129 @@
+//GIT RECOVERY & INCIDENT PLAYBOOK (REJECTED PUSHES, CONFLICTS, UNDO & LEAKED KEYS)
+ - Always inspect state **before** running any destructive Git command (`git status`, `git log --oneline -n 10`, `git branch -vv`). When unsure, create a safety backup branch first (`git branch backup-before-fix`) so nothing is permanently lost.
+ - Keep every command POSIX `sh` safe for Acode Alpine Linux (no `set -e`, no `exit`, quote paths with spaces).
+
+ - **Rejected Pushes (`non-fast-forward`, `fetch first`, `failed to push some refs`)**
+   - **Why it happens**: The remote branch (`origin/main`) has commits your local branch does not have yet (e.g., edited directly on GitHub, pushed from another device, or a previous rebase/amend).
+   - **Safest fix (merge or rebase)**:
+     1. Fetch latest remote state: `git fetch origin`
+     2. Check divergence: `git log --oneline --left-right --graph HEAD...origin/main`
+     3. Integrate cleanly:
+        - Clean linear history (recommended for solo branches): `git pull --rebase origin main`
+        - Standard merge commit (safer if unsure): `git pull origin main`
+     4. Verify build/tests pass, then push: `git push origin main`
+   - **When to use `--force-with-lease` (NEVER blind `--force`)**:
+     - Only use `git push --force-with-lease origin <branch>` on your **own** feature branch after intentionally amending/rebasing commits that nobody else pulled.
+     - `--force-with-lease` refuses to overwrite if someone else pushed new commits to the remote in the meantime.
+     - Never force-push directly to shared `main` / production branches unless explicitly required and confirmed.
+   - **Other push rejections**:
+     - **Branch protection / status checks**: Push to a new branch (`git checkout -b fix/my-change && git push -u origin fix/my-change`) and merge via Pull Request.
+     - **Large file rejected (>100MB on GitHub)**: Remove the oversized file from tracking and commit history before retrying (do not commit videos, `.apk` builds, `node_modules/`, or ZIP backups to Git).
+     - **Auth / token expired**: Re-authenticate with a fresh Personal Access Token (PAT) or SSH key; never put your token in a tracked file.
+
+ - **Merge & Rebase Conflicts (`CONFLICT (content)`)**
+   - **Find every conflicted file first**: `git status` (look under `Unmerged paths`).
+   - **Understand the conflict markers**:
+     - `<<<<<<< HEAD` -> your current local branch (or during rebase, the remote branch!)
+     - `=======` -> divider between the two versions
+     - `>>>>>>> <branch/commit>` -> the incoming change being merged/rebased in
+   - **Resolve cleanly without guessing**:
+     1. Open or inspect each conflicted file (`grep -nE "^(<<<<<<<|=======|>>>>>>>)" path/to/file`).
+     2. Keep the correct code (yours, theirs, or a combined version) and **delete all three marker lines** (`<<<<<<<`, `=======`, `>>>>>>>`).
+     3. Confirm zero markers remain anywhere: `grep -rn "<<<<<<< " src/`
+     4. Run typecheck/build (`npx tsc --noEmit && npm run build`) **before** finalizing so a bad merge never slips in.
+     5. Stage and finish:
+        - After merge: `git add <file> && git commit`
+        - After rebase: `git add <file> && git rebase --continue`
+   - **Abort safely if a merge/rebase goes sideways**:
+     - Abort merge: `git merge --abort`
+     - Abort rebase: `git rebase --abort`
+     - Neither loses your pre-existing committed work.
+
+ - **Undoing Commits & Recovering Lost Work**
+   - **Uncommitted edits in a file (discard local changes)**:
+     - `git restore path/to/file` (permanent for uncommitted changes — double-check with `git diff` first).
+   - **Unstage a file without losing edits**:
+     - `git restore --staged path/to/file`
+   - **Undo the last commit, keep all edits staged** (e.g., wrong commit message or forgot a file):
+     - `git reset --soft HEAD~1`
+   - **Undo the last commit, keep edits in working directory (unstaged)**:
+     - `git reset HEAD~1`
+   - **Undo a commit that is ALREADY pushed to shared `main` (SAFE — creates a new reversing commit, no history rewrite)**:
+     - `git revert <commit-hash> && git push origin main`
+   - **Fix the last commit message or add a forgotten file (ONLY if NOT pushed yet)**:
+     - `git add <file> && git commit --amend --no-edit` (or `--edit` to change the message).
+   - **Save work temporarily before switching branches**:
+     - `git stash push -u -m "wip: short note"` -> restore later with `git stash pop`
+   - **Emergency recovery (`git reflog`)**:
+     - If you accidentally ran `git reset --hard`, deleted a branch, or botched a rebase, Git still keeps recent commits in reflog (~30–90 days):
+       1. `git reflog -n 20`
+       2. Find the good commit hash (`HEAD@{N}`)
+       3. Restore safely to a new branch: `git checkout -b recovered-work <hash>`
+
+ - **Leaked Keys, `.env` & Secrets Emergency Protocol**
+   - **Treat any secret that touched GitHub (even for 1 second, even in a private repo) as 100% COMPROMISED.** Removing it from the latest commit is NOT enough — it still lives in commit history and automated bots scrape public pushes within seconds.
+   - **Step 1 — Rotate / Revoke IMMEDIATELY (Do This FIRST)**:
+     - Revoke and regenerate the leaked API key, Supabase `service_role` key, database password, JWT secret, webhook secret, OAuth client secret, or payment key inside the provider's dashboard right away.
+     - Update the new secret in your hosting platform's environment vault (Render, Cloudflare Workers `wrangler secret put`, Vercel) and local `.env`.
+   - **Step 2 — Stop Tracking & Fix `.gitignore`**:
+     - Remove from Git index without deleting your local file: `git rm --cached .env`
+     - Verify `.gitignore` contains: `.env`, `.env.*`, `!.env.example`, `*.pem`, `*.key`, `*.jks`, `*.keystore`, `keystore.properties`, `*.bak`.
+     - Commit the `.gitignore` fix: `git commit -m "chore: untrack env file and harden gitignore"`
+   - **Step 3 — Scrub Secret From Git History (Optional Hygiene After Rotation)**:
+     - For a secret only in the very last commit (unpushed): `git reset --soft HEAD~1`, unstage the secret, re-commit.
+     - For older pushed commits: rewrite history cleanly using `git filter-repo` (preferred) or BFG Repo-Cleaner, then coordinate a force-push and have all clones re-fetch/re-clone.
+     - Note: History rewriting does **not** replace Step 1 (rotation). Rotating the key is what actually closes the breach.
+   - **Step 4 — Check Audit Logs & Billing**:
+     - Inspect provider usage logs, API call spikes, unexpected DB rows, or new users/tokens created during the exposure window.
+
+
+//FINAL PRE-LAUNCH RELEASE CHECKLIST (ONE-PAGE GO-LIVE GATE)
+ - Run through this single-page checklist right before pushing to production, connecting a real domain, or announcing a launch. Fix every failed item before going live.
+
+ - **1. Code, Build & Zero-Error Gate**
+   - [ ] `npx tsc --noEmit` (or `python3 -m py_compile` / `sh -n`) passes with **zero** errors
+   - [ ] `npm run build` succeeds cleanly with zero missing-module or circular-dependency warnings
+   - [ ] Unit tests (`npm test` / `vitest run`) pass without skipped/broken critical logic tests
+   - [ ] Zero red console errors, uncaught promise rejections, or broken 404 assets in browser DevTools
+   - [ ] `git status` and `git diff --stat` are clean (no `.env`, `.bak`, temp files, `console.log` spam, or debug routes)
+
+ - **2. UI, Responsive & Zero-Overlap Gate**
+   - [ ] Checked at **320px–480px (mobile)**, **768px (tablet)**, and **1280px+ (desktop)**
+   - [ ] Zero overlapping text, buttons, badges, floating bars, sticky headers, or bottom navs
+   - [ ] Zero horizontal overflow or clipped containers on mobile
+   - [ ] Custom UI controls used (no ugly raw system `<select>` / `alert()` / `confirm()` / `prompt()`) with working keyboard navigation (`Tab`, `Enter`, `Esc`)
+   - [ ] Layout-matched skeleton loaders, inline button spinners, empty states, and retry UI all work
+   - [ ] `prefers-reduced-motion: reduce` respected; minimum 44×44px mobile touch targets; readable contrast
+
+ - **3. Backend, Database & Offline/Sync Integrity**
+   - [ ] All API endpoints return safe, uniform JSON envelopes (no raw stack traces or SQL errors exposed)
+   - [ ] Database migrations applied cleanly in production; indexes on foreign keys & hot filters; backups verified
+   - [ ] Supabase / DB **Row Level Security (RLS)** enabled and tested for `anon`, standard user, and admin roles
+   - [ ] Payment / order flows verified **server-side** via signed webhook + idempotency (never trust client redirect alone)
+   - [ ] If offline-first: cold offline load, pending queue persistence after reload, reconnect retry, and conflict notice tested
+
+ - **4. Security, Secrets & Access Control**
+   - [ ] Zero hardcoded secrets, API keys, passwords, or `service_role` tokens in client bundles or Git history
+   - [ ] Production environment variables configured separately from dev/staging in host dashboard
+   - [ ] CORS allowlist locked to exact production domain(s) (no wildcard `*` with credentials)
+   - [ ] Auth redirects, session cookies (`HttpOnly`, `Secure`, `SameSite`), rate limits, and file-upload validation active
+   - [ ] Admin routes, debug endpoints, and test/demo accounts disabled or strictly protected
+
+ - **5. Domain, HTTPS, Email & SEO / PWA**
+   - [ ] Root domain and `www` resolve cleanly over **HTTPS** with valid SSL (Cloudflare `Full (strict)` if used)
+   - [ ] Canonical URL redirect (`301`) active; zero mixed-content (`http://`) warnings
+   - [ ] SPA fallback rewrite works (direct refresh on `/products/item` or `/account` never returns `404`)
+   - [ ] Email DNS verified (`SPF` single record, `DKIM` verified, `DMARC` active) — test receipt/reset lands in inbox
+   - [ ] Meta `<title>`, description, Open Graph image, `robots.txt`, `sitemap.xml`, and `manifest.webmanifest` verified
+   - [ ] If wrapping as Android TWA/APK: `/.well-known/assetlinks.json` returns raw JSON `200 OK` with live SHA-256
+
+ - **6. Legal, Content & Compliance**
+   - [ ] Footer links live and real: **Privacy Policy**, **Terms of Service**, **Refund / Digital Delivery Policy**, **Contact**
+   - [ ] Honest pricing, taxes/fees, seller identity, and zero placeholder text (`Lorem ipsum`, `Acme Inc.`, fake stats/timers)
+   - [ ] Consent checkboxes unchecked by default; unsubscribe works on marketing emails; account deletion path exists
+
+ - **7. Post-Deploy Smoke Test & Rollback Readiness**
+   - [ ] Live production URL tested end-to-end on a **real phone** (load -> login -> core action -> logout -> reload)
+   - [ ] Health endpoint (`/health` or ping) returns `200 OK`
+   - [ ] Rollback target noted (previous stable commit hash / Render or Cloudflare deployment ID)
+   - [ ] `PROJECT_NOTES.md` updated with final commit hash, live URLs, and verified checklist status

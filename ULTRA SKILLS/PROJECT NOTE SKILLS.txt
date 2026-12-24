@@ -1,0 +1,73 @@
+//PROJECT NOTES & SESSION HANDOFF TEMPLATE (RESUME IN A NEW CHAT)
+ - Save this file inside the project root as `PROJECT_NOTES.md` (or `NOTES.txt`) and update it at the end of every session, before pushing, or whenever token/context limits approach.
+ - When starting a new chat, attach or paste this filled template so Claude resumes immediately with zero re-explaining, zero guessed file paths, and zero repeated bugs.
+
+ - **Rule for Claude when updating or generating Project Notes:**
+   - Fill every section with concrete facts verified from the current session (exact filenames, line numbers, commands run, error text, env var *names* only — NEVER paste secret values, API keys, or tokens).
+   - Mark anything unverified as `[UNVERIFIED]` instead of guessing.
+   - Keep it compact, scannable, and copy-paste ready.
+
+//--- COPY-PASTE TEMPLATE START ---
+
+# PROJECT NOTES: [Project Name]
+- **Last Updated:** [YYYY-MM-DD HH:MM]
+- **Current Phase / Status:** [e.g., Planning | Phase 1: Core Setup | Phase 2: Features | Debugging | Pre-Push QA | Deployed]
+- **Repo / Deployment URLs:** [GitHub URL | Live URL | Staging URL]
+- **Environment:** [e.g., Acode Alpine Linux / Termux / Desktop | Node vX.X | npm vX.X]
+
+## 1. Project Goal & Scope (1–3 Lines)
+- What we are building:
+- Target users / core workflow:
+- Non-goals / explicitly excluded for now:
+
+## 2. Tech Stack, Design System & Conventions
+- **Stack:** [e.g., React + Vite + TypeScript + Tailwind / CSS Modules + Hono / Supabase]
+- **Theme / UI Tokens:** [e.g., minimalist white + blue, Lucide icons, custom dropdowns/modals/date pickers, skeleton loaders, prefers-reduced-motion]
+- **Key Conventions:** [e.g., strict TypeScript, Zod at boundaries, TanStack Query for server state, POSIX sh only, no `set -e` / no `exit`]
+- **Env Variable Names Only (NO values):** [e.g., `VITE_SUPABASE_URL`, `VITE_API_BASE_URL`, `RESEND_API_KEY`]
+
+## 3. Folder & Key File Map
+- `src/...` — [short purpose]
+- `src/...` — [short purpose]
+- `supabase/migrations/...` — [short purpose]
+- Backup files (if any, remove before push): [e.g., `/tmp/file.bak`]
+
+## 4. Progress Checklist
+### Completed & Verified
+- [x] [Feature / file / fix — how it was verified, e.g., `npm run build` passed]
+- [x] [...]
+
+### In Progress (Exact Stop Point)
+- [ ] **File:** `[exact path]`
+- [ ] **Last completed function / anchor / line:** `[e.g., line 142, handleSubmit()]`
+- [ ] **Exact next step:** `[what to write, patch, or test first]`
+
+### Remaining Backlog (Priority Order)
+- [ ] 1. [...]
+- [ ] 2. [...]
+- [ ] 3. [...]
+
+## 5. Active Bugs, Blockers & Open Questions
+- **Bug / Error:** `[exact error message or symptom]`
+  - **What was already tried:** [...]
+  - **Current hypothesis / next check:** [...]
+- **Open Decisions (Need User Approval):** [...]
+
+## 6. Key Decisions & Constraints Log (Do Not Undo)
+- [Date] — [Decision made and *why*, e.g., "Switched from cdnjs to jsDelivr for GSAP plugins", "Keep project inside `~/projects/` to avoid Android shared storage symlink errors"]
+- [Date] — [Constraint, e.g., "Do not use native `<select>` or `alert()`/`confirm()`"]
+
+## 7. Verification & Git Status
+- **Last `npx tsc --noEmit`:** [PASS / FAIL / NOT RUN]
+- **Last `npm run build`:** [PASS / FAIL / NOT RUN]
+- **Last `npm test`:** [PASS / FAIL / NOT RUN]
+- **Last Layout / Overlap QA (320px / 768px / 1280px):** [PASS / FAIL / NOT RUN]
+- **Last Git commit / branch:** [e.g., `main` @ `abc1234` | dirty files: ...]
+
+## 8. Resume Prompt (Paste This Into the New Chat)
+> Continue working on **[Project Name]** using the Project Notes above.
+> We stopped at **`[exact file + function/line]`**.
+> Start directly with: **`[exact next step]`**.
+> Follow all constraints in `CLAUDE × ACODE - MAIN.txt` (POSIX `sh`, no `set -e` / `exit`, custom UI controls, skeleton loaders, zero-error & zero-overlap check before push). Do not re-explain completed items.
+
+//--- COPY-PASTE TEMPLATE END ---

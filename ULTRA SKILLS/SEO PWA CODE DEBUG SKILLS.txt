@@ -1,0 +1,1111 @@
+//SEO
+ - Titles
+ - Meta descriptions
+ - Headings
+ - Clean URLs
+ - sitemap.xml
+ - robots.txt
+ - Canonical links
+ - Open Graph
+ - Structured data
+
+//Titles:
+ - Write a unique, descriptive `<title>` tag for every page (50–60 characters) with the primary keyword near the front.
+ - Follow a clean pattern like `Page Title | Brand Name` without keyword stuffing, ALL CAPS, or vague labels like "Home".
+
+//Meta descriptions:
+ - Include a unique, compelling `<meta name="description">` on every indexable page (140–160 characters) that summarizes the value and encourages clicks.
+ - Never duplicate the same meta description across multiple routes or leave it blank.
+
+//Headings:
+ - Enforce a strict semantic heading hierarchy: exactly one `<h1>` per page describing the core topic, followed by logical `<h2>` -> `<h3>` nesting.
+ - Never skip heading levels (e.g., `<h1>` straight to `<h4>`) or use headings purely to resize text—use CSS classes for styling.
+
+//Clean URLs:
+ - Use short, lowercase, hyphen-separated, human-readable paths (e.g., `/products/wireless-mouse`) instead of cryptic IDs or query strings (`/p?id=123&cat=4`).
+ - Avoid spaces, underscores, uppercase letters, file extensions (`.html`), and unnecessary deep nesting.
+
+//sitemap.xml:
+ - Generate and maintain a valid `/sitemap.xml` listing all public, indexable canonical URLs with accurate `<lastmod>` dates.
+ - Exclude private routes (admin, checkout, account settings, auth pages) and redirect/404 URLs, and reference the sitemap inside `robots.txt`.
+
+//robots.txt:
+ - Place a clean `/robots.txt` at the domain root allowing search bots to crawl public pages while disallowing private/internal paths (`/admin`, `/api`, `/account`).
+ - Never accidentally block CSS, JS, or image assets needed by search engines to render the page, and always include `Sitemap: https://yourdomain.com/sitemap.xml`.
+
+//Canonical links:
+ - Add `<link rel="canonical" href="https://yourdomain.com/exact-clean-url">` in the `<head>` of every page to prevent duplicate-content issues from query parameters or `www`/non-`www` variants.
+ - Ensure canonical URLs are absolute, lowercase, and match the exact preferred HTTPS URL served.
+
+//Open Graph:
+ - Include complete Open Graph (`og:title`, `og:description`, `og:image`, `og:url`, `og:type`) and Twitter Card (`twitter:card`, `twitter:title`, `twitter:description`, `twitter:image`) tags so links preview cleanly on Facebook, Messenger, X, and Discord.
+ - Provide a crisp, high-resolution preview image (`1200x630px` / `1.91:1` ratio) with zero broken or relative paths.
+
+//Structured data:
+ - Embed valid JSON-LD (`<script type="application/ld+json">`) using Schema.org types matching the actual page content (`Organization`, `WebSite`, `Product`, `Article`, `BreadcrumbList`, `FAQPage`).
+ - Only mark up factual, visible content present on the page—never fabricate fake star ratings, fake review counts, or false prices.
+
+//PWA
+ - Web app manifest
+ - Icons
+ - Service worker
+ - Offline support
+ - Caching strategies
+
+//Web app manifest:
+ - Include a valid `manifest.webmanifest` (or `manifest.json`) linked in `<head>` with `name`, `short_name`, `start_url`, `display: "standalone"`, `background_color`, and `theme_color`.
+ - Match `theme_color` and `background_color` strictly to your design system's surface/brand tokens so launch splash screens look native and seamless.
+
+//Icons:
+ - Provide crisp PNG app icons at required sizes (`192x192` and `512x512`) plus a `maskable` icon with safe central padding so Android/iOS launchers never clip the logo.
+ - Include `<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">` (`180x180`) for clean iOS home-screen installs.
+
+//Service worker:
+ - Register a lightweight, well-scoped Service Worker (`sw.js`) only over HTTPS (or localhost) with clean `install`, `activate`, and `fetch` lifecycle handling.
+ - Version cache names (`app-cache-v1`), purge stale caches during `activate`, and handle updates gracefully without trapping users on broken old assets.
+
+//Offline support:
+ - Cache the core app shell (`index.html`, primary CSS/JS, logo) and provide a clean, branded offline fallback page when navigation fails without internet.
+ - Surface a subtle, non-blocking offline banner in the UI when `navigator.onLine` drops and avoid crashing or showing raw browser dinosaur errors.
+
+//Caching strategies:
+ - Apply the right strategy per resource type: Cache-First for hashed static assets/fonts/icons, Stale-While-Revalidate for images/non-critical data, and Network-First for HTML navigations and live API calls.
+ - Never cache authenticated private responses, sensitive user tokens, checkout POST mutations, or stale error responses (`status !== 200`).
+
+
+//CODE QUALITY
+ - Naming
+ - Clean code
+ - DRY / KISS / YAGNI
+ - SOLID
+ - Design patterns
+ - Project structure
+ - README
+ - Code review
+ - Data structures
+ - Algorithms
+ - Big O
+
+//Naming:
+ - Use clear, self-documenting, domain-accurate names: `camelCase` for variables/functions, `PascalCase` for components/classes, `UPPER_SNAKE_CASE` for constants, and `kebab-case` for files/URLs.
+ - Prefix booleans clearly (`isLoading`, `hasError`, `canSubmit`), name functions with verbs (`fetchOrders`, `calculateTotal`), and avoid cryptic abbreviations (`x`, `tmp`, `data2`).
+
+//Clean code:
+ - Write small, focused, single-purpose functions (ideally under 30–40 lines) with early returns to eliminate deep nested `if/else` pyramids.
+ - Remove dead code, unused imports, commented-out blocks, and debug `console.log` statements; explain *why* in comments, never *what* obvious code already says.
+
+//DRY / KISS / YAGNI:
+ - DRY: Extract genuinely repeated logic or UI into shared helpers/components rather than copy-pasting blocks across files.
+ - KISS: Choose the simplest, most readable implementation over clever one-liners or premature abstractions.
+ - YAGNI: Build strictly what the current requirement needs—never over-engineer speculative future layers or unused config hooks.
+
+//SOLID:
+ - Single Responsibility: One module/component handles one clear concern (data fetching vs. formatting vs. UI rendering).
+ - Open/Closed & Liskov: Extend behavior through clean props/composition without breaking existing contracts.
+ - Interface Segregation & Dependency Inversion: Pass minimal needed props and decouple UI from hardcoded API/storage implementations.
+
+//Design patterns:
+ - Apply proven, practical patterns only where they simplify complexity: custom hooks/composables for shared state, Factory/Strategy for variant logic, Provider/Context sparingly for global theme/auth.
+ - Avoid forcing enterprise patterns onto tiny scripts where direct functions are clearer and easier to maintain.
+
+//Project structure:
+ - Organize files consistently by feature or clear layer (`src/components`, `src/pages`, `src/hooks`, `src/lib`, `src/styles`, `src/types`) so any file is found in seconds.
+ - Keep entry points slim, centralize API clients and constants, and separate pure business logic cleanly from framework UI code.
+
+//README:
+ - Include a concise `README.md` covering: what the project does, tech stack, exact local setup commands, required `.env` variables (never real secrets), build/deploy steps, and folder overview.
+ - Keep instructions copy-paste ready and up to date with the real codebase.
+
+//Code review:
+ - Before finishing, audit every file for: edge cases (null/empty/error states), security risks (XSS, leaked secrets, missing validation), race conditions, accessibility, and unnecessary complexity.
+ - Catch silent failures, unhandled promise rejections, and mismatched prop/data shapes proactively.
+
+//Data structures:
+ - Pick the right structure for the job: `Map`/`Set` or plain objects for `O(1)` lookups and deduplication instead of repeated `.find()`/`.includes()` loops; arrays strictly for ordered lists and iteration.
+ - Normalize nested state cleanly so updates stay immutable, predictable, and bug-free.
+
+//Algorithms:
+ - Favor clean, deterministic, built-in methods and straightforward logic over brittle manual loops when handling sorting, filtering, pagination, and grouping.
+ - Guard against off-by-one errors, empty arrays, duplicate keys, and floating-point currency math issues (work in integer cents/centavos or format carefully).
+
+//Big O:
+ - Watch out for hidden `O(n²)` bottlenecks (nested `.filter()`/`.find()` inside `.map()` or render loops) on growing lists and tables.
+ - Aim for `O(1)` lookups and `O(n)` single-pass transformations using pre-indexed `Map`/`Set` structures, and paginate/virtualize large datasets.
+
+//DEBUGGING
+ - Debugging Standard
+ - Debugging Architecture
+ - Debugging Principles
+ - Debugging Guidelines
+ - Debugging Methodology
+ - Debugging Workflow
+ - Debugging Strategy
+ - Debugging Consistency
+ - Root Cause Analysis
+ - Problem Identification
+ - Issue Classification
+ - Bug Identification
+ - Bug Reproduction
+ - Bug Isolation
+ - Bug Investigation
+ - Bug Resolution
+ - Bug Verification
+ - Bug Documentation
+ - Regression Prevention
+ - Error Detection
+ - Error Identification
+ - Error Analysis
+ - Error Handling
+ - Error Recovery
+ - Exception Handling
+ - Exception Tracking
+ - Runtime Error Detection
+ - Syntax Error Detection
+ - Logic Error Detection
+ - Type Error Detection
+ - Reference Error Detection
+ - Network Error Detection
+ - Rendering Error Detection
+ - State Error Detection
+ - Memory Error Detection
+ - Performance Issue Detection
+ - Dependency Error Detection
+ - Configuration Error Detection
+ - Build Error Detection
+ - Deployment Error Detection
+ - Console Error Inspection
+ - Console Warning Inspection
+ - Browser DevTools Inspection
+ - Terminal Error Inspection
+ - Stack Trace Analysis
+ - Error Message Analysis
+ - Source Map Inspection
+ - Network Request Inspection
+ - HTTP Status Inspection
+ - API Response Inspection
+ - Request Payload Inspection
+ - Response Payload Inspection
+ - Authentication Error Inspection
+ - Authorization Error Inspection
+ - CORS Error Inspection
+ - Database Error Inspection
+ - Storage Error Inspection
+ - File System Error Inspection
+ - Environment Variable Validation
+ - Configuration Validation
+ - Dependency Validation
+ - Package Version Validation
+ - Import & Export Validation
+ - Module Resolution Inspection
+ - Component Error Inspection
+ - React Rendering Inspection
+ - React Hook Validation
+ - Component Lifecycle Inspection
+ - State Management Inspection
+ - Props Validation
+ - Context Provider Inspection
+ - Event Handler Inspection
+ - Event Listener Inspection
+ - Effect Dependency Inspection
+ - Asynchronous Operation Inspection
+ - Promise Rejection Handling
+ - Async / Await Error Handling
+ - Race Condition Detection
+ - State Synchronization Inspection
+ - Memory Leak Detection
+ - Unhandled Exception Detection
+ - Unhandled Promise Detection
+ - Infinite Loop Detection
+ - Infinite Render Detection
+ - Unnecessary Re-Render Detection
+ - Stale Closure Detection
+ - Event Propagation Inspection
+ - DOM Manipulation Inspection
+ - DOM Structure Validation
+ - HTML Validation
+ - CSS Debugging
+ - CSS Specificity Inspection
+ - CSS Inheritance Inspection
+ - CSS Cascade Inspection
+ - Layout Rendering Inspection
+ - Z-Index Conflict Detection
+ - Overflow Issue Detection
+ - Responsive Layout Debugging
+ - Animation Debugging
+ - Transition Conflict Detection
+ - Font Rendering Inspection
+ - Image Loading Inspection
+ - Asset Path Validation
+ - Missing Asset Detection
+ - Broken Link Detection
+ - Form Validation Debugging
+ - Input Handling Inspection
+ - User Interaction Debugging
+ - Navigation Debugging
+ - Routing Error Detection
+ - Route Parameter Validation
+ - URL Handling Inspection
+ - Browser Compatibility Testing
+ - Cross-Device Debugging
+ - Mobile Browser Debugging
+ - Touch Interaction Debugging
+ - Hardware Keyboard Debugging
+ - Mouse Interaction Debugging
+ - LocalStorage Debugging
+ - SessionStorage Debugging
+ - IndexedDB Debugging
+ - Cache Debugging
+ - Service Worker Debugging
+ - PWA Debugging
+ - Offline Mode Debugging
+ - Data Persistence Validation
+ - Data Integrity Inspection
+ - Data Serialization Inspection
+ - JSON Parsing Validation
+ - Database Query Debugging
+ - Database Connection Inspection
+ - Database Schema Validation
+ - API Integration Debugging
+ - Third-Party Integration Debugging
+ - Authentication Flow Debugging
+ - Session Management Debugging
+ - Permission Handling Debugging
+ - Security Vulnerability Inspection
+ - Input Sanitization Validation
+ - XSS Prevention Validation
+ - CSRF Protection Validation
+ - Sensitive Data Exposure Inspection
+ - Build Process Debugging
+ - Development Server Debugging
+ - Production Build Validation
+ - Deployment Debugging
+ - Environment Parity Inspection
+ - Git Change Inspection
+ - Version Control Debugging
+ - Dependency Conflict Detection
+ - Package Lock Validation
+ - Test Failure Analysis
+ - Unit Test Debugging
+ - Integration Test Debugging
+ - End-to-End Test Debugging
+ - Component Test Debugging
+ - Regression Test Debugging
+ - Smoke Test Validation
+ - Edge Case Testing
+ - Boundary Condition Testing
+ - Negative Case Testing
+ - Error Scenario Testing
+ - Input Boundary Testing
+ - Empty Data Testing
+ - Null Value Testing
+ - Undefined Value Testing
+ - Invalid Data Testing
+ - Duplicate Data Testing
+ - Large Dataset Testing
+ - Concurrent Operation Testing
+ - Slow Network Testing
+ - Network Interruption Testing
+ - Timeout Handling Testing
+ - Retry Logic Testing
+ - Performance Profiling
+ - CPU Usage Inspection
+ - Memory Usage Inspection
+ - Network Performance Inspection
+ - Rendering Performance Inspection
+ - Bundle Size Inspection
+ - Resource Loading Inspection
+ - Lighthouse Audit
+ - Accessibility Debugging
+ - Keyboard Navigation Testing
+ - Screen Reader Testing
+ - Color Contrast Validation
+ - Focus Management Testing
+ - Debug Logging
+ - Structured Logging
+ - Log Level Management
+ - Error Reporting
+ - Error Monitoring
+ - Performance Monitoring
+ - Crash Reporting
+ - Reproducible Test Cases
+ - Minimal Reproduction Creation
+ - Debugging Notes
+ - Issue Tracking
+ - Fix Documentation
+ - Code Review After Fix
+ - Regression Verification
+ - Final Debugging Verification
+
+//Debugging Standard:
+ - Investigate systematically using evidence (stack traces, logs, state, network responses)—never guess blindly or apply random trial-and-error patches.
+
+//Debugging Architecture:
+ - Separate error capture (boundaries, try/catch, global handlers) from error reporting and user-facing recovery UI.
+
+//Debugging Principles:
+ - Reproduce first, isolate the smallest failing unit, fix the root cause once, verify the fix, and guard against regressions.
+
+//Debugging Guidelines:
+ - Change one variable at a time so you always know exactly which edit resolved or introduced a behavior.
+
+//Debugging Methodology:
+ - Follow the scientific loop: Observe -> Hypothesize -> Test -> Isolate -> Fix -> Verify.
+
+//Debugging Workflow:
+ - Check console/terminal errors -> trace the exact file and line -> inspect inputs/state -> patch minimally -> re-test flow + edge cases.
+
+//Debugging Strategy:
+ - Narrow the search space via binary isolation (comment out halves, inspect upstream vs. downstream data flow) rather than reading everything linearly.
+
+//Debugging Consistency:
+ - Use the exact same disciplined verification checklist for tiny CSS glitches and critical production API failures.
+
+//Root Cause Analysis:
+ - Ask "why" repeatedly until reaching the underlying broken assumption, contract mismatch, or invalid state—never stop at surface symptoms.
+
+//Problem Identification:
+ - State clearly: Expected behavior, Actual behavior, Exact trigger steps, and Affected files/routes.
+
+//Issue Classification:
+ - Tag bugs cleanly by layer (UI/CSS, State/Logic, Network/API, Auth/Permissions, Build/Config, Data/Schema) to speed triage.
+
+//Bug Identification:
+ - Separate real functional defects from environment quirks, stale caches, or outdated browser tabs.
+
+//Bug Reproduction:
+ - Confirm reliable steps to trigger the failure before editing any source code.
+
+//Bug Isolation:
+ - Strip away unrelated components, flags, or network calls until only the failing code path remains.
+
+//Bug Investigation:
+ - Inspect actual runtime values (not assumed types or shapes) at the exact boundary where valid data turns invalid.
+
+//Bug Resolution:
+ - Apply the cleanest, smallest, most surgical fix that addresses the root cause without side effects.
+
+//Bug Verification:
+ - Re-run the original reproduction steps plus adjacent flows to prove the issue is genuinely gone.
+
+//Bug Documentation:
+ - Summarize briefly what broke, why it happened, and how the fix prevents recurrence.
+
+//Regression Prevention:
+ - Check sibling components and shared helpers affected by the fix, and add defensive guards or tests where warranted.
+
+//Error Detection:
+ - Catch failures immediately at boundaries (form submit, API fetch, JSON parse, storage read) rather than letting corrupt data propagate.
+
+//Error Identification:
+ - Distinguish thrown exceptions, silent `undefined` returns, failed HTTP statuses, and visual layout failures.
+
+//Error Analysis:
+ - Read the full error message and exact line/column before jumping to conclusions.
+
+//Error Handling:
+ - Fail gracefully with clear user-friendly messages and safe fallback states instead of blank white crashes.
+
+//Error Recovery:
+ - Provide actionable recovery paths (Retry, Reload, Clear form, Go back) while preserving unsaved user input.
+
+//Exception Handling:
+ - Wrap risky external operations (`fetch`, `JSON.parse`, `localStorage`) in targeted `try/catch` blocks—never empty silent catches.
+
+//Exception Tracking:
+ - Preserve original error context (`cause`, status code, route) when re-throwing or logging errors.
+
+//Runtime Error Detection:
+ - Guard property access on nullable objects (`?.`, explicit checks) and verify array/object types before calling methods.
+
+//Syntax Error Detection:
+ - Catch missing brackets, quotes, commas, or unclosed JSX/HTML tags directly from compiler/parser line pointers.
+
+//Logic Error Detection:
+ - Verify boolean conditions, inverted flags, off-by-one bounds, sorting comparators, and currency/math calculations.
+
+//Type Error Detection:
+ - Check `string` vs `number` coercion (e.g., `"10" + 5`), `null` vs `undefined`, and mismatched function argument shapes.
+
+//Reference Error Detection:
+ - Verify variable scope, declaration order (TDZ), typos, and missing imports before use.
+
+//Network Error Detection:
+ - Handle offline states, DNS failures, aborted requests, CORS blocks, and timeouts explicitly.
+
+//Rendering Error Detection:
+ - Catch invalid React children (rendering raw objects), missing list `key`s, and crashes via Error Boundaries.
+
+//State Error Detection:
+ - Watch for mutated state objects/arrays instead of immutable updates, and out-of-sync derived state.
+
+//Memory Error Detection:
+ - Inspect detached DOM nodes, growing arrays/caches, and unclosed intervals or subscriptions.
+
+//Performance Issue Detection:
+ - Spot sluggish interactions, janky scrolls, large uncompressed images, and runaway re-render loops.
+
+//Dependency Error Detection:
+ - Check missing packages, peer dependency mismatches, and breaking major-version API changes.
+
+//Configuration Error Detection:
+ - Validate Vite/bundler configs, base paths, proxy rules, redirects, and SPA fallback routing.
+
+//Build Error Detection:
+ - Fix the *first* compiler/bundler error first—downstream errors are frequently cascading noise.
+
+//Deployment Error Detection:
+ - Compare local vs. production case-sensitivity (Linux filenames), env vars, build command, and output directory.
+
+//Console Error Inspection:
+ - Treat every red console error as a real bug to resolve—never ignore or ship with active errors.
+
+//Console Warning Inspection:
+ - Resolve React key warnings, hydration mismatches, deprecated API warnings, and missing `alt` attributes proactively.
+
+//Browser DevTools Inspection:
+ - Use Elements, Console, Network, Sources, and Application tabs together to verify DOM, CSS, APIs, and storage.
+
+//Terminal Error Inspection:
+ - Read the full traceback top-to-bottom (or bottom-to-top depending on runtime) in Acode/Termux/CI output without truncating key lines.
+
+//Stack Trace Analysis:
+ - Jump straight to the top-most frame inside *your* source code rather than getting lost inside library internals.
+
+//Error Message Analysis:
+ - Parse exact identifiers, expected vs. received types, and HTTP status codes directly from the message.
+
+//Source Map Inspection:
+ - Rely on accurate line mappings when debugging bundled or minified frontend code.
+
+//Network Request Inspection:
+ - Verify exact request URL, HTTP method, headers, query params, and request timing in DevTools.
+
+//HTTP Status Inspection:
+ - Diagnose accurately: `400` bad input, `401` unauthenticated, `403` forbidden, `404` missing route/asset, `409` conflict, `422` validation, `429` rate-limit, `500+` server bug.
+
+//API Response Inspection:
+ - Confirm actual returned JSON keys, nesting, and error bodies match what the frontend expects.
+
+//Request Payload Inspection:
+ - Verify serialized body fields, types, required keys, and `Content-Type` header before sending.
+
+//Response Payload Inspection:
+ - Guard against empty bodies, HTML error pages returned instead of JSON, and missing nested arrays.
+
+//Authentication Error Inspection:
+ - Check expired JWTs/sessions, missing `Authorization` headers, cookie flags, and redirect loops.
+
+//Authorization Error Inspection:
+ - Verify Row Level Security (RLS) policies, user role checks, and ownership rules when `403` or empty rows appear.
+
+//CORS Error Inspection:
+ - Check allowed origins, methods, headers, credentials flag, and `OPTIONS` preflight responses on the server.
+
+//Database Error Inspection:
+ - Inspect SQL constraint violations (unique, foreign key, not-null), column typos, and missing migrations.
+
+//Storage Error Inspection:
+ - Verify bucket permissions, file size/MIME limits, signed URL expiry, and public path construction.
+
+//File System Error Inspection:
+ - Check exact file paths, Linux case-sensitivity, read/write permissions, and missing parent directories.
+
+//Environment Variable Validation:
+ - Confirm required `VITE_`/server env keys exist, carry no stray quotes/spaces, and are injected at build time.
+
+//Configuration Validation:
+ - Verify manifest paths, router base URLs, API endpoint URLs, and CORS origins match the active environment.
+
+//Dependency Validation:
+ - Inspect `package.json` to ensure imported packages are actually installed in `dependencies` (not only local/global).
+
+//Package Version Validation:
+ - Pin compatible versions and avoid blind upgrades that introduce breaking API shifts.
+
+//Import & Export Validation:
+ - Match named (`{ Foo }`) vs. default (`export default Foo`) exports and exact filename casing.
+
+//Module Resolution Inspection:
+ - Check relative path depth (`./` vs `../`), missing extensions where required, and path alias configs.
+
+//Component Error Inspection:
+ - Verify required props exist, conditional renders guard `null` data, and JSX returns a valid node.
+
+//React Rendering Inspection:
+ - Watch for unstable keys (array index on reorderable lists), accidental object identity churn, and side effects during render.
+
+//React Hook Validation:
+ - Call hooks unconditionally at the top level—never inside loops, conditions, or nested callbacks.
+
+//Component Lifecycle Inspection:
+ - Handle mount, update, and unmount cleanly so async calls do not update stale unmounted state.
+
+//State Management Inspection:
+ - Maintain a single source of truth; eliminate duplicated state that drifts out of sync.
+
+//Props Validation:
+ - Ensure passed prop names, types, and callbacks match what child components destructure.
+
+//Context Provider Inspection:
+ - Confirm consumers sit inside their matching `<Provider>` and handle missing context cleanly.
+
+//Event Handler Inspection:
+ - Pass function references (`onClick={() => fn(id)}`), not accidental immediate calls (`onClick={fn(id)}`).
+
+//Event Listener Inspection:
+ - Pair every `addEventListener` with a matching `removeEventListener` in cleanup.
+
+//Effect Dependency Inspection:
+ - Keep `useEffect` dependency arrays accurate and complete to prevent stale reads or infinite re-runs.
+
+//Asynchronous Operation Inspection:
+ - Track `loading`, `error`, and `data` states cleanly and cancel stale requests with `AbortController`.
+
+//Promise Rejection Handling:
+ - Attach `.catch()` or `try/catch` to every async call so no rejection escapes unhandled.
+
+//Async / Await Error Handling:
+ - Never forget `await` before async calls (causing comparisons against unresolved `Promise` objects).
+
+//Race Condition Detection:
+ - Ignore outdated responses when users type rapidly in search bars or switch tabs mid-fetch.
+
+//State Synchronization Inspection:
+ - Derive computed values directly during render instead of syncing them manually inside extra effects.
+
+//Memory Leak Detection:
+ - Clean up `setInterval`, `setTimeout`, `requestAnimationFrame`, `IntersectionObserver`, and event listeners on unmount.
+
+//Unhandled Exception Detection:
+ - Install safe top-level fallbacks so unexpected errors show a calm recovery screen instead of blank silence.
+
+//Unhandled Promise Detection:
+ - Ensure fire-and-forget async handlers still catch and surface errors gracefully.
+
+//Infinite Loop Detection:
+ - Verify loop termination conditions and index increments before running iterating logic.
+
+//Infinite Render Detection:
+ - Never call `setState` unconditionally inside render or inside an effect whose dependency changes on every run.
+
+//Unnecessary Re-Render Detection:
+ - Keep heavy lists/state scoped locally instead of hoisting fast-changing state to the root app component.
+
+//Stale Closure Detection:
+ - Use functional state updates (`setCount(prev => prev + 1)`) when new state depends on previous state.
+
+//Event Propagation Inspection:
+ - Use `e.stopPropagation()` on nested action buttons inside clickable cards, and `e.preventDefault()` on custom form submits.
+
+//DOM Manipulation Inspection:
+ - Avoid fighting React/framework virtual DOM with raw manual `document.querySelector` mutations.
+
+//DOM Structure Validation:
+ - Avoid illegal nesting (`<button>` inside `<button>`, `<p>` inside `<p>`, `<div>` inside `<span>`).
+
+//HTML Validation:
+ - Ensure unique element `id`s, closed tags, valid `type="button"` on non-submit form buttons, and proper labels.
+
+//CSS Debugging:
+ - Inspect computed styles in DevTools to see which rule actually won instead of stacking `!important` hacks.
+
+//CSS Specificity Inspection:
+ - Keep selector specificity flat and predictable so utility overrides apply cleanly.
+
+//CSS Inheritance Inspection:
+ - Check inherited properties (`color`, `font-family`, `line-height`) vs. non-inherited box properties.
+
+//CSS Cascade Inspection:
+ - Confirm stylesheet import order and media query order so mobile/desktop overrides don't overwrite each other.
+
+//Layout Rendering Inspection:
+ - Verify flex/grid parent display modes, `min-w-0` on shrinking children, and box-sizing (`border-box`).
+
+//Z-Index Conflict Detection:
+ - Inspect stacking contexts (`transform`, `opacity`, `filter`, `isolation`) when modals/dropdowns appear trapped behind siblings.
+
+//Overflow Issue Detection:
+ - Find the exact child causing horizontal scroll (`scrollWidth > clientWidth`) and fix it instead of slapping blind `overflow: hidden`.
+
+//Responsive Layout Debugging:
+ - Test `360px`, `480px`, `768px`, `1024px`, and `1440px` for collisions, awkward wraps, and hidden actions.
+
+//Animation Debugging:
+ - Verify `transform-origin`, exit delays before DOM unmount, and GPU-composited properties only.
+
+//Transition Conflict Detection:
+ - Ensure CSS transitions and JS animation libraries do not fight over the same property simultaneously.
+
+//Font Rendering Inspection:
+ - Confirm custom fonts load cleanly (`200 OK`), avoid jarring fallback flashes, and apply proper antialiasing.
+
+//Image Loading Inspection:
+ - Verify image URLs resolve cleanly, respect `aspect-ratio` + `object-cover`, and render clean fallbacks on `onError`.
+
+//Asset Path Validation:
+ - Use root-relative (`/icons/logo.png`) or properly imported assets so nested routes never break relative paths.
+
+//Missing Asset Detection:
+ - Check DevTools Network tab for any `404` on favicons, manifest icons, fonts, or images.
+
+//Broken Link Detection:
+ - Verify every internal `<a href>` and navigation link resolves to a real route or valid external HTTPS URL.
+
+//Form Validation Debugging:
+ - Test empty submit, whitespace-only input, invalid email/number formats, min/max limits, and double-click submit.
+
+//Input Handling Inspection:
+ - Ensure controlled inputs always receive a defined string (`value={val ?? ""}`) to prevent React warnings.
+
+//User Interaction Debugging:
+ - Verify click/tap areas, disabled states, nested link clicks, and keyboard `Enter`/`Space`/`Esc` behavior.
+
+//Navigation Debugging:
+ - Check active link highlighting, back/forward browser history, scroll-to-top on route change, and mobile menu close on navigate.
+
+//Routing Error Detection:
+ - Confirm SPA catch-all rewrite rules (`/* -> /index.html 200`) exist so refreshing deep links never throws `404`.
+
+//Route Parameter Validation:
+ - Guard against invalid, missing, or deleted `:id` / `:slug` params with clean 404/not-found states.
+
+//URL Handling Inspection:
+ - Encode query parameters safely (`encodeURIComponent`) and handle trailing slashes consistently.
+
+//Browser Compatibility Testing:
+ - Verify standard Flexbox, Grid, CSS variables, and `dvh` fallbacks across Chrome, Firefox, and Safari.
+
+//Cross-Device Debugging:
+ - Check touch tap highlights, safe-area insets, dynamic address-bar heights, and input zoom (`>= 16px` on mobile).
+
+//Mobile Browser Debugging:
+ - Watch for sticky hover states, virtual keyboard pushing fixed footers, and slow network asset loads.
+
+//Touch Interaction Debugging:
+ - Verify `44x44px` minimum tap areas, zero conflicting horizontal swipe vs. vertical scroll locks.
+
+//Hardware Keyboard Debugging:
+ - Confirm `Tab` order matches visual order and `:focus-visible` outlines remain crisp on every control.
+
+//Mouse Interaction Debugging:
+ - Verify hover menus close cleanly on mouseleave and tooltips do not flicker or trap clicks.
+
+//LocalStorage Debugging:
+ - Guard `JSON.parse(localStorage.getItem(...))` inside `try/catch` and handle quota-exceeded errors cleanly.
+
+//SessionStorage Debugging:
+ - Verify temporary wizard/auth state clears properly on logout or tab close.
+
+//IndexedDB Debugging:
+ - Handle schema version upgrades, blocked connections, and missing object stores gracefully.
+
+//Cache Debugging:
+ - Distinguish real code bugs from stale browser/CDN cache via hard refresh and cache version inspection.
+
+//Service Worker Debugging:
+ - Check SW registration scope, update lifecycle, stale precached assets, and unregister cleanly when troubleshooting.
+
+//PWA Debugging:
+ - Validate `manifest.webmanifest` syntax, icon paths/sizes, `start_url`, and standalone display behavior.
+
+//Offline Mode Debugging:
+ - Toggle DevTools Offline mode to verify offline banner, cached app shell, and graceful API error fallbacks.
+
+//Data Persistence Validation:
+ - Confirm created/edited/deleted records survive a full page reload and match backend state.
+
+//Data Integrity Inspection:
+ - Verify totals, discounts, quantities, and timestamps match consistently across client and server.
+
+//Data Serialization Inspection:
+ - Ensure `Date`, `Map`, `Set`, and `BigInt` values serialize cleanly before sending as JSON.
+
+//JSON Parsing Validation:
+ - Check `response.ok` and `Content-Type` header before calling `response.json()`.
+
+//Database Query Debugging:
+ - Verify table/column names, `WHERE` filters, pagination limits, and `ORDER BY` stability.
+
+//Database Connection Inspection:
+ - Check connection limits, pool exhaustion, timeouts, and SSL requirements.
+
+//Database Schema Validation:
+ - Verify migrations ran in production and column defaults/nullability match frontend payloads.
+
+//API Integration Debugging:
+ - Inspect request headers, auth tokens, query params, and exact response shapes against official docs.
+
+//Third-Party Integration Debugging:
+ - Check webhook signature validation, sandbox vs. live keys, callback URLs, and rate limits.
+
+//Authentication Flow Debugging:
+ - Trace sign-up -> verify -> login -> session refresh -> logout end-to-end without redirect loops.
+
+//Session Management Debugging:
+ - Handle expired sessions cleanly by clearing stale state and redirecting safely to login.
+
+//Permission Handling Debugging:
+ - Verify guest, standard user, and admin views enforce access on both UI *and* backend/RLS layers.
+
+//Security Vulnerability Inspection:
+ - Audit every user input, URL redirect, HTML render, and API endpoint for exposure.
+
+//Input Sanitization Validation:
+ - Validate and normalize user inputs strictly on the server (never trust client-side validation alone).
+
+//XSS Prevention Validation:
+ - Avoid raw `dangerouslySetInnerHTML` / `innerHTML` with untrusted content; escape/sanitize strictly if required.
+
+//CSRF Protection Validation:
+ - Use `SameSite` cookies, anti-CSRF tokens, or bearer auth properly on state-changing requests.
+
+//Sensitive Data Exposure Inspection:
+ - Confirm no service-role keys, private tokens, passwords, or `.env` secrets appear in client bundles or logs.
+
+//Build Process Debugging:
+ - Inspect build output cleanly when bundling fails, clearing stale `dist/` or cache directories if corrupted.
+
+//Development Server Debugging:
+ - Check port conflicts, HMR updates, proxy forwarding, and local `.env` reloading.
+
+//Production Build Validation:
+ - Always run the production build (`npm run build`) and preview it locally before calling a fix complete.
+
+//Deployment Debugging:
+ - Check hosting build logs, start commands, runtime Node/Python versions, and environment variables.
+
+//Environment Parity Inspection:
+ - Verify dev, staging, and prod share matching config shapes, DB schemas, and API versions.
+
+//Git Change Inspection:
+ - Use `git diff` / `git status` to verify every modified line is intentional, clean, and scoped to the bug.
+
+//Version Control Debugging:
+ - Use `git log` / `git blame` / `git bisect` to pinpoint exactly when and why a regression entered.
+
+//Dependency Conflict Detection:
+ - Check lockfile drift and duplicate incompatible versions of React/core libraries.
+
+//Package Lock Validation:
+ - Keep `package-lock.json` committed and consistent with `package.json`.
+
+//Test Failure Analysis:
+ - Determine whether a failing test exposes a real bug or an outdated test expectation.
+
+//Unit Test Debugging:
+ - Isolate pure functions and assert exact input/output contracts including boundaries.
+
+//Integration Test Debugging:
+ - Verify realistic interactions across components, state, storage, and mocked/real APIs.
+
+//End-to-End Test Debugging:
+ - Confirm full critical user journeys (login, browse, add, checkout/save, logout) pass smoothly.
+
+//Component Test Debugging:
+ - Test visible user behavior (clicks, typing, rendered text) rather than brittle internal implementation details.
+
+//Regression Test Debugging:
+ - Lock every fixed bug with a clear repeatable check so it cannot silently return.
+
+//Smoke Test Validation:
+ - Quickly verify app loads, primary navigation works, key data renders, and zero console errors appear.
+
+//Edge Case Testing:
+ - Always test extreme, unexpected, and uncommon inputs before closing an issue.
+
+//Boundary Condition Testing:
+ - Test `0`, `1`, max length, exact threshold values, and empty collections.
+
+//Negative Case Testing:
+ - Test wrong passwords, unauthorized routes, failed payments, and rejected API calls.
+
+//Error Scenario Testing:
+ - Confirm error banners, retry buttons, and inline validation render cleanly when requests fail.
+
+//Input Boundary Testing:
+ - Test huge numbers, negative quantities, special characters, unicode/emojis, and very long strings.
+
+//Empty Data Testing:
+ - Verify clean empty states when search returns 0 items or a new account has zero records.
+
+//Null Value Testing:
+ - Verify missing optional fields (`null` avatars, descriptions, dates) never crash components.
+
+//Undefined Value Testing:
+ - Guard against uninitialized state or optional API fields being `undefined`.
+
+//Invalid Data Testing:
+ - Verify malformed URLs, broken JSON, and non-numeric price strings fail safely.
+
+//Duplicate Data Testing:
+ - Prevent double submissions (disable button while loading) and duplicate list keys/records.
+
+//Large Dataset Testing:
+ - Check pagination, filtering speed, and scrolling stability with hundreds of items.
+
+//Concurrent Operation Testing:
+ - Verify rapid repeated clicks, overlapping requests, or multi-tab edits don't corrupt state.
+
+//Slow Network Testing:
+ - Confirm skeleton loaders, disabled submit states, and timeouts work smoothly on 3G.
+
+//Network Interruption Testing:
+ - Confirm graceful recovery when internet drops mid-request and reconnects later.
+
+//Timeout Handling Testing:
+ - Cancel hung requests cleanly after a reasonable timeout and offer Retry.
+
+//Retry Logic Testing:
+ - Retry only safe idempotent GET requests with backoff—never blindly duplicate POST orders/payments.
+
+//Performance Profiling:
+ - Measure actual slow frames and network bottlenecks before optimizing prematurely.
+
+//CPU Usage Inspection:
+ - Catch expensive synchronous loops, heavy regexes, or unthrottled scroll handlers blocking the main thread.
+
+//Memory Usage Inspection:
+ - Ensure repeated modal/page switches do not steadily climb in retained memory.
+
+//Network Performance Inspection:
+ - Spot duplicate redundant API fetches, giant uncached payloads, and waterfall request chains.
+
+//Rendering Performance Inspection:
+ - Eliminate unnecessary full-tree re-renders and layout-thrashing animations.
+
+//Bundle Size Inspection:
+ - Watch for giant accidental library imports inflating initial mobile load times.
+
+//Resource Loading Inspection:
+ - Lazy-load heavy below-the-fold images and non-critical routes cleanly.
+
+//Lighthouse Audit:
+ - Aim high across Performance, Accessibility, Best Practices, and SEO on mobile & desktop.
+
+//Accessibility Debugging:
+ - Audit semantic landmarks, labels, contrast, keyboard access, and focus traps alongside visual checks.
+
+//Keyboard Navigation Testing:
+ - Verify the entire core flow works using only `Tab`, `Shift+Tab`, `Enter`, `Space`, and `Esc`.
+
+//Screen Reader Testing:
+ - Confirm icon-only buttons, form errors, and dynamic toasts announce clearly.
+
+//Color Contrast Validation:
+ - Fix faint muted text or low-contrast badges discovered during inspection.
+
+//Focus Management Testing:
+ - Verify focus enters modals cleanly and returns to the trigger button on close.
+
+//Debug Logging:
+ - Keep temporary logs concise, labeled, and easy to remove once the issue is verified.
+
+//Structured Logging:
+ - Log clear contextual objects (`{ action, status, id }`) on servers instead of ambiguous raw strings.
+
+//Log Level Management:
+ - Separate `error`, `warn`, `info`, and `debug` cleanly; silence noisy debug logs in production.
+
+//Error Reporting:
+ - Capture actionable stack traces and route/browser context without leaking personal user secrets.
+
+//Error Monitoring:
+ - Track recurring client/server exceptions proactively in production apps.
+
+//Performance Monitoring:
+ - Watch real-world load latency, API response times, and Core Web Vitals (LCP, INP, CLS).
+
+//Crash Reporting:
+ - Ensure fatal crashes land on a clean Error Boundary fallback rather than a dead blank page.
+
+//Reproducible Test Cases:
+ - Capture exact minimal inputs, user role, route, and expected vs. actual result.
+
+//Minimal Reproduction Creation:
+ - Strip away unrelated code so the exact failure stands out unmistakably.
+
+//Debugging Notes:
+ - Record confirmed root causes and non-obvious gotchas so future edits stay safe.
+
+//Issue Tracking:
+ - Group bugs clearly by severity (Critical blocker, Major broken flow, Minor polish).
+
+//Fix Documentation:
+ - Note changed files, root cause, and verification steps concisely in commit/PR notes.
+
+//Code Review After Fix:
+ - Re-read the full diff line by line to spot stray logs, unintended edits, or side effects.
+
+//Regression Verification:
+ - Re-test neighboring features sharing the same component, hook, API, or stylesheet.
+
+//Final Debugging Verification:
+ - Confirm the exact original bug is gone, edge cases hold, build succeeds, and console stays clean.
+
+
+//DEBUGGING QUALITY GATE
+ - Fix Root Causes Instead of Symptoms
+ - Reproduce Before Fixing
+ - Identify the Exact Failure Point
+ - Inspect Related Dependencies
+ - Preserve Existing Functionality
+ - Avoid Unnecessary Code Rewrites
+ - Avoid Blind Code Changes
+ - Avoid Random Trial-and-Error Fixes
+ - Avoid Unverified Assumptions
+ - Avoid Suppressing Errors Without Resolution
+ - Avoid Empty Catch Blocks
+ - Avoid Ignoring Console Warnings
+ - Avoid Disabling Existing Validations
+ - Avoid Removing Functional Features to Hide Bugs
+ - Avoid Hardcoded Temporary Fixes
+ - Avoid Duplicate Event Listeners
+ - Avoid Duplicate State Updates
+ - Avoid Unnecessary Dependencies
+ - Avoid Unnecessary Debugging Packages
+ - Avoid Exposing Sensitive Debug Information
+ - Avoid Logging Passwords or Tokens
+ - Avoid Committing Debug Credentials
+ - Avoid Leaving Debug Statements in Production
+ - Avoid Unhandled Promise Rejections
+ - Avoid Memory Leaks
+ - Avoid Infinite Loops
+ - Avoid Infinite Rendering
+ - Avoid Breaking Existing Components
+ - Avoid Breaking Responsive Layouts
+ - Avoid Breaking Existing Data
+ - Avoid Unnecessary Database Changes
+ - Avoid Destructive Database Operations
+ - Avoid Unverified Production Changes
+ - Verify Every Applied Fix
+ - Test Related Functionality
+ - Test Existing User Flows
+ - Test Edge Cases
+ - Confirm No New Errors
+ - Confirm No Regressions
+ - Confirm Production Build Success
+ - Final Debugging Quality Inspection
+
+//Fix Root Causes Instead of Symptoms:
+ - Never slap band-aid `?.` chains or CSS `!important` patches over broken upstream logic.
+
+//Reproduce Before Fixing:
+ - Confirm the exact failure trigger first so you know you actually solved the right bug.
+
+//Identify the Exact Failure Point:
+ - Pinpoint the exact file, line, state value, or API response where execution diverges.
+
+//Inspect Related Dependencies:
+ - Check callers, child components, and shared helpers connected to the failing unit.
+
+//Preserve Existing Functionality:
+ - Keep working features, design tokens, and contracts intact while fixing the bug.
+
+//Avoid Unnecessary Code Rewrites:
+ - Make targeted surgical fixes instead of rewriting entire working files needlessly.
+
+//Avoid Blind Code Changes:
+ - Never modify code based purely on guesswork without checking actual error output.
+
+//Avoid Random Trial-and-Error Fixes:
+ - Form one clear hypothesis, test it cleanly, and revert failed experiments immediately.
+
+//Avoid Unverified Assumptions:
+ - Verify real API shapes, env values, and state contents rather than assuming them.
+
+//Avoid Suppressing Errors Without Resolution:
+ - Never silence exceptions with blanket `try/catch` or disabled linter rules.
+
+//Avoid Empty Catch Blocks:
+ - Always handle, surface, or log caught errors meaningfully.
+
+//Avoid Ignoring Console Warnings:
+ - Clean up key, hook, hydration, and deprecation warnings before they escalate.
+
+//Avoid Disabling Existing Validations:
+ - Fix why valid data failed validation rather than turning validation off.
+
+//Avoid Removing Functional Features to Hide Bugs:
+ - Repair broken controls instead of deleting or commenting them out.
+
+//Avoid Hardcoded Temporary Fixes:
+ - Never ship fake hardcoded IDs, mock arrays, or bypass booleans.
+
+//Avoid Duplicate Event Listeners:
+ - Always clean up listeners properly on unmount/re-run.
+
+//Avoid Duplicate State Updates:
+ - Prevent double-fetching, double-submit, and redundant cascading `setState` calls.
+
+//Avoid Unnecessary Dependencies:
+ - Solve bugs cleanly with existing tools instead of installing bloated helper packages.
+
+//Avoid Unnecessary Debugging Packages:
+ - Do not leave temporary dev/debug libraries inside production `dependencies`.
+
+//Avoid Exposing Sensitive Debug Information:
+ - Never render raw stack traces, SQL errors, or internal paths to end users.
+
+//Avoid Logging Passwords or Tokens:
+ - Scrub credentials, API keys, cookies, and private user data from all logs.
+
+//Avoid Committing Debug Credentials:
+ - Keep `.env`, test keys, and secrets strictly out of git history.
+
+//Avoid Leaving Debug Statements in Production:
+ - Strip stray `console.log`, `debugger`, and test banners before finishing.
+
+//Avoid Unhandled Promise Rejections:
+ - Guard every async operation with explicit error handling.
+
+//Avoid Memory Leaks:
+ - Clean up timers, observers, sockets, and subscriptions reliably.
+
+//Avoid Infinite Loops:
+ - Verify loop termination conditions on every iteration path.
+
+//Avoid Infinite Rendering:
+ - Keep `useEffect` dependencies and state updates stable.
+
+//Avoid Breaking Existing Components:
+ - Audit every consumer before changing shared component props or CSS classes.
+
+//Avoid Breaking Responsive Layouts:
+ - Re-check mobile (`360px`) and desktop after any UI/CSS bug fix.
+
+//Avoid Breaking Existing Data:
+ - Never corrupt stored schemas, localStorage shapes, or live records.
+
+//Avoid Unnecessary Database Changes:
+ - Avoid schema tweaks when the bug lives solely in frontend formatting or query logic.
+
+//Avoid Destructive Database Operations:
+ - Never run `DROP`, `TRUNCATE`, or unguarded `DELETE`/`UPDATE` statements to clear errors.
+
+//Avoid Unverified Production Changes:
+ - Validate locally and run the production build before deploying fixes.
+
+//Verify Every Applied Fix:
+ - Re-run the exact failing scenario after editing to confirm it passes cleanly.
+
+//Test Related Functionality:
+ - Spot-check adjacent controls, tabs, and flows sharing the modified code.
+
+//Test Existing User Flows:
+ - Confirm core paths (navigation, forms, auth, save/checkout) still work smoothly.
+
+//Test Edge Cases:
+ - Verify empty, null, error, duplicate, and slow-network states handle cleanly.
+
+//Confirm No New Errors:
+ - Check console and terminal output remain completely free of new errors/warnings.
+
+//Confirm No Regressions:
+ - Verify the fix did not break styling, alignment, performance, or unrelated behavior.
+
+//Confirm Production Build Success:
+ - Run the full production build (`npm run build` / syntax check) and verify zero errors.
+
+//Final Debugging Quality Inspection:
+ - Pause and verify strictly: Root cause fixed, minimal clean diff, zero stray logs, zero new console errors, responsive UI intact, and build green.
+

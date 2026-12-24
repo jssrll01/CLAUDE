@@ -1,0 +1,17 @@
+Find me a GitHub repository for a standalone web app about ""
+
+Requirements:
+- Built with React Framework 
+- Fully standalone: runs on its own in the browser with no required backend, database, or external API keys
+- Easy to run locally (clear README, `npm install` + `npm start` or similar)
+- Actively maintained (recent commits, not archived)
+- Open-source license (MIT, Apache, etc.)
+
+For each repo, give me:
+1. Repo name and link
+2. What it does, in one sentence
+3. Stars, last update date, and license
+4. How to run it
+5. Any limitations or dependencies I should know about
+
+Return the top 10 results, ranked by quality and relevance.

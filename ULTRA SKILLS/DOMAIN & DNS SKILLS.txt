@@ -1,0 +1,64 @@
+//DOMAIN, DNS, HTTPS & EMAIL RECORDS (LAUNCH & DELIVERABILITY PLAYBOOK)
+ - Treat DNS and HTTPS as production infrastructure: one wrong record can take down your site, break SSL renewal, or send every customer receipt and password reset straight to spam. Never delete existing DNS records without backing them up or taking a screenshot first.
+
+ - **Core DNS Record Types & Safe Setup**
+   - **`A` Record**: Points a root domain (`@`, e.g., `example.com`) or subdomain directly to an IPv4 address.
+   - **`AAAA` Record**: Points a domain/subdomain to an IPv6 address.
+   - **`CNAME` Record**: Aliases a subdomain (e.g., `www`, `api`, `app`) to another hostname (e.g., `your-app.onrender.com` or `your-site.pages.dev`).
+     - **Root domain rule**: Standard DNS forbids a `CNAME` on the root (`@`) alongside `MX`/`TXT` records. Use your host's `A` record or a DNS provider that supports **CNAME flattening / ALIAS** (like Cloudflare).
+   - **`TXT` Record**: Stores plain-text verification tokens (domain ownership, Google Search Console, SSL challenges) and email authentication policies (`SPF`, `DKIM`, `DMARC`).
+   - **`MX` Record**: Routes incoming email to your mail provider's servers with priority numbers (lower number = higher priority). Never overwrite `MX` records when connecting a web host.
+   - **`CAA` Record** (optional hardening): Restricts which Certificate Authorities are allowed to issue SSL certificates for your domain (e.g., Let's Encrypt, Google Trust Services).
+
+ - **Connecting Custom Domains (Registrar -> Cloudflare / Render / Vercel / Workers)**
+   - **Choose your DNS authority cleanly**: Keep DNS either at your domain registrar (e.g., Hostinger) *or* delegate nameservers to **Cloudflare** (recommended for free DNS speed, CDN, SSL, DDoS protection, and easy CNAME flattening). Never half-configure two DNS zones at once.
+   - **Standard Web App Connection Flow**:
+     1. Add both the **root domain** (`example.com`) and **`www.example.com`** inside your hosting platform (Render, Vercel, Cloudflare Pages/Workers).
+     2. Copy the *exact* `A` / `CNAME` values the host gives you (never guess IPs).
+     3. Pick one **canonical domain** (either `https://example.com` or `https://www.example.com`) and force a `301` redirect from the other to avoid duplicate SEO content and split cookie/auth sessions.
+     4. Lower **TTL** (e.g., `300` seconds / 5 minutes) *before* making a big migration so mistakes revert quickly; raise it back once stable.
+   - **Cloudflare Proxy Trap (Orange Cloud vs. Gray Cloud)**:
+     - **Gray Cloud (`DNS only`)**: Often required temporarily when Render, Vercel, or Let's Encrypt tries to verify domain ownership and issue the initial SSL certificate.
+     - **Orange Cloud (`Proxied`)**: Turns on Cloudflare CDN/WAF/SSL. **Never** enable Orange Cloud on email-related records (`mail`, `smtp`, `imap`, `pop`, `MX` targets) — proxying breaks mail traffic.
+   - **Verify propagation cleanly**: Use `dig` / `nslookup` or an online DNS checker across global resolvers (`1.1.1.1`, `8.8.8.8`) before assuming a change failed.
+
+ - **HTTPS, SSL/TLS & Security Headers**
+   - **SSL/TLS Mode (Cloudflare)**: Always use **`Full (strict)`** once your origin host has a valid SSL certificate. Never leave production on **`Flexible`** (encrypts only visitor-to-Cloudflare while leaving Cloudflare-to-origin unencrypted, and frequently causes `ERR_TOO_MANY_REDIRECTS` loops).
+   - **Automatic HTTPS & Zero Mixed Content**:
+     - Force all `http://` traffic to redirect permanently (`301`) to `https://`.
+     - Ensure every image, font, script, API call, and WebSocket inside the app uses `https://` or `wss://` (or relative paths) so browsers never block mixed content or show "Not Secure".
+   - **HSTS (`Strict-Transport-Security`)**: Enable only *after* HTTPS is confirmed working on every subdomain you care about. Start with a short `max-age` before enabling `includeSubDomains` or preload.
+   - **CORS & Auth Cookie Alignment**:
+     - Update allowed CORS origins, OAuth redirect URLs (Supabase / Google / GitHub), payment webhook callback URLs, and `VITE_API_BASE_URL` immediately when switching from a temporary host (`*.onrender.com`) to a custom domain.
+     - Keep cookies scoped cleanly (`HttpOnly`, `Secure`, `SameSite=Lax` or `None` only when strictly required for cross-site flows).
+
+ - **Email DNS Records & Deliverability (`MX`, `SPF`, `DKIM`, `DMARC`)**
+   - **Sending Domain Best Practice**: If sending transactional emails (receipts, OTPs, password resets) from an API (e.g., Resend, Brevo, Postmark, SES), prefer a **dedicated subdomain** like `mail.example.com` or `send.example.com` so automated volume never damages the reputation of your primary corporate inbox.
+   - **`MX` (Receiving Mail)**: Point only to your active inbox provider's exact hostnames and priorities. Removing or duplicating conflicting `MX` records breaks incoming email immediately.
+   - **`SPF` (Sender Policy Framework — `TXT` on `@` or sending subdomain)**:
+     - Authorizes which servers are allowed to send email as your domain.
+     - **Critical rule**: A domain/subdomain may have **ONLY ONE `v=spf1` TXT record**. If you use two services (e.g., Google Workspace + Resend), *merge* their `include:` mechanisms into one record instead of creating two separate `SPF` records (two records = automatic SPF `PermError`).
+     - Keep DNS lookups under the hard **10-lookup limit** and end with `~all` (softfail during testing) or `-all` (hardfail once verified).
+   - **`DKIM` (DomainKeys Identified Mail — `TXT` or `CNAME`)**:
+     - Adds a cryptographic signature to outgoing emails proving they were not altered in transit.
+     - Add the exact selector records provided by your email provider (e.g., `selector._domainkey.example.com`). If using Cloudflare with `CNAME`-based DKIM, set them to **DNS only (Gray Cloud)**.
+   - **`DMARC` (`TXT` on `_dmarc.example.com`)**:
+     - Tells receiving servers (Gmail, Outlook, Yahoo) what to do when `SPF`/`DKIM` fail, and sends diagnostic reports back to you.
+     - Roll out safely in three stages:
+       1. Monitor first: `v=DMARC1; p=none; rua=mailto:dmarc@example.com`
+       2. Quarantine suspicious mail once verified: `v=DMARC1; p=quarantine; pct=100; rua=mailto:dmarc@example.com`
+       3. Enforce strict rejection: `v=DMARC1; p=reject; rua=mailto:dmarc@example.com`
+   - **Free/Gmail sender trap**: Never send automated app emails "From" a personal `@gmail.com` address through a third-party server — it will fail DMARC and land in spam. Always send from your verified custom domain.
+
+ - **Common Domain & DNS Gotchas**
+   - **Domain Renewal & Auto-Renew**: Turn on auto-renew and keep the registrar email accessible on an *external* recovery inbox (so a broken custom domain never locks you out of your own domain reset email).
+   - **Registrar Lock & Whois Privacy**: Keep Domain Transfer Lock enabled and Whois privacy turned on.
+   - **Subdomain Takeover Prevention**: Delete old `CNAME` / `A` records immediately when deleting a Render service, Vercel project, or Cloudflare Worker so nobody else can claim the dangling subdomain.
+   - **Do Not Break `/.well-known/` Paths**: Ensure DNS redirects, WAF rules, and SPA rewrites leave `/.well-known/acme-challenge/*` (SSL renewal) and `/.well-known/assetlinks.json` (Android TWA) publicly reachable with raw `200 OK`.
+
+ - **Pre-Launch Domain & Email Verification Checklist**
+   - Root (`@`) and `www` both resolve cleanly over HTTPS with a valid certificate and no redirect loops.
+   - Non-canonical domain (`http://` and secondary `www`/root) `301`-redirects cleanly to the single canonical URL.
+   - OAuth callbacks, payment webhooks, CORS allowlist, `robots.txt`, and `sitemap.xml` all use the new custom domain.
+   - Only **one** `v=spf1` record exists on the sending domain/subdomain, `DKIM` shows **Verified** in the mail provider dashboard, and `_dmarc` is present.
+   - Send a real test email (receipt/reset) to Gmail/Outlook and check **Show Original** to confirm `SPF: PASS`, `DKIM: PASS`, and `DMARC: PASS`.

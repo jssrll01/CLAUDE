@@ -1,0 +1,41 @@
+//example:
+SRC="/data/user/0/com.foxdebug.acodefree/files/public/PRODUCTION SYSTEM DATABASE FOLDER/Xmarket Prompt Package/Static Production/Modern Static Restaurant Menu Web Development - CLAUDE PROMPT.txt"
+
+
+//actual template:
+SRC=""
+if cp "$SRC" /sdcard/Download/; then
+  rm "$SRC"
+  echo "Copied and deleted from Acode"
+else
+  echo "Copy failed, original kept"
+fi
+
+
+//folder export
+DIR=""
+for SRC in "$DIR"/*.txt; do
+  if cp "$SRC" /sdcard/Download/; then
+    rm "$SRC"
+    echo "Copied and deleted: $SRC"
+  else
+    echo "Copy failed, original kept: $SRC"
+  fi
+done
+
+
+//loop export
+FILES=(
+""
+""
+""
+)
+
+for SRC in "${FILES[@]}"; do
+  if cp "$SRC" /sdcard/Download/; then
+    rm "$SRC"
+    echo "Copied and deleted: $SRC"
+  else
+    echo "Copy failed, original kept: $SRC"
+  fi
+done

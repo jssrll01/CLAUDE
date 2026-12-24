@@ -1,0 +1,67 @@
+//ACODE & ALPINE LINUX TROUBLESHOOTING (MOBILE TERMINAL PLAYBOOK)
+ - Treat every shell snippet as POSIX `sh` inside Acode's Alpine Linux container: no `bash`-only syntax, no `set -e`, no `exit` commands that close the terminal session, and always quote paths containing spaces (e.g., `cd "ULTRA SKILLS"`).
+
+ - **Package & `npm` Install Errors on Alpine (musl libc vs. glibc)**
+   - **Missing native build tools (`node-gyp`, `python3`, `make`, `g++`)**:
+     - If an npm package fails while compiling C/C++ addons, install build dependencies first via Alpine's package manager:
+       `apk update && apk add --no-cache python3 make g++`
+     - Verify `node -v`, `npm -v`, and `which python3` before retrying `npm install`.
+   - **Broken or missing binary packages (`esbuild`, `rollup`, `sharp`, `@swc/*`, `lightningcss`)**:
+     - Alpine uses `musl` libc while many prebuilt npm binaries target `glibc` (standard Linux) or fail on Android ARM64.
+     - If `esbuild` or `rollup` throws `Exec format error`, `Error: Cannot find module @rollup/rollup-linux-arm64-musl`, or `ERR_DLOPEN_FAILED`:
+       - Remove `node_modules` and `package-lock.json` cleanly, then reinstall with optional dependencies intact (`rm -rf node_modules package-lock.json && npm install --include=optional`).
+       - For `esbuild` binary mismatch, check architecture (`uname -m`) and either install the matching Alpine package (`apk add esbuild`) or rebuild (`npm rebuild esbuild`).
+       - Avoid heavy native image/PDF/browser packages (`sharp`, `canvas`, `puppeteer`, `playwright`) inside Acode Alpine — use pure-JS alternatives or offload those jobs to GitHub Actions CI / desktop.
+   - **Peer dependency conflicts (`ERESOLVE unable to resolve dependency tree`)**:
+     - Diagnose the exact conflicting versions first rather than blindly forcing upgrades.
+     - When safe for a locked stack, use `npm install --legacy-peer-deps` and document the reason.
+   - **Network, timeout & registry failures (`ECONNRESET`, `ETIMEDOUT`, `ENOTFOUND`)**:
+     - Mobile data drops and Wi-Fi switches stall long installs. Lower concurrency and increase retries:
+       `npm config set fetch-retries 5 && npm config set fetch-retry-mintimeout 20000 && npm install --no-audit --no-fund`
+     - Clear corrupted tarballs if checksums fail: `npm cache clean --force`.
+   - **Stuck `npm install` or slow disk I/O**:
+     - Prefer `npm install --prefer-offline --no-audit --no-fund` after the first install to avoid repeatedly hitting the registry and scanning thousands of files on mobile flash storage.
+
+ - **Storage, Permissions & Path Errors (Acode / Android FUSE)**
+   - **Spaces and special characters in folder names (`cd: too many arguments`, `No such file or directory`)**:
+     - Always double-quote every variable and path (`"$dir"`, `"CLAUDE × ACODE - MAIN.txt"`). Never use unquoted globs when filenames contain spaces or Unicode symbols (`×`, `—`, emojis).
+   - **Permission denied / `EACCES` / `EPERM` on Android shared storage**:
+     - Android shared storage (`Terminal Public`, `/sdcard`, `/storage/emulated/0`) often blocks POSIX `chmod +x`, symlinks, and hardlinks used heavily by `npm` inside `node_modules/.bin/`.
+     - When `npm install` throws `EPERM: operation not permitted, symlink` or `Permission denied` running `vite`/`tsc`:
+       - **Best fix**: keep active Node/Git project folders inside Alpine's internal Linux home directory (`~/projects/<app>`) where symlinks and executable bits work properly, and copy/export only final build outputs or text files back to shared storage if needed.
+       - **Fallback on shared storage**: invoke binaries directly via Node (`node node_modules/vite/bin/vite.js build`) or run `npm install --no-bin-links`.
+   - **Acode Storage Permission Revoked**:
+     - If files suddenly vanish or show `Permission denied` in the file browser, re-grant **All files access / Storage** permission in Android Settings -> Apps -> Acode -> Permissions, then restart Acode.
+   - **Disk Full / `ENOSPC` errors**:
+     - Check free space first (`df -h`).
+     - Reclaim space fast by clearing npm cache (`npm cache clean --force`), unused `node_modules` in old projects, Alpine apk cache (`apk cache clean`), and leftover `/tmp/*.bak` backups.
+
+ - **Memory Limits & Out-of-Memory (OOM) Crashes on Mobile**
+   - **Symptoms**: `JavaScript heap out of memory`, `FATAL ERROR: Reached heap limit`, terminal suddenly killed with `Killed` (SIGKILL / exit code 137), or Acode restarting mid-build.
+   - **Immediate fixes**:
+     - Cap Node heap size explicitly to match mobile RAM instead of letting V8 grow until Android kills the app:
+       `NODE_OPTIONS="--max-old-space-size=1024" npm run build` (drop to `768` or `512` on 4GB–6GB RAM devices).
+     - Turn off heavy source maps during production builds on mobile (`sourcemap: false` in `vite.config.*`) — source maps multiply peak RAM usage.
+     - Close background apps (browsers with many tabs, games, video editors) before running `npm run build` or `tsc --noEmit`.
+     - Run `typecheck` and `build` sequentially, never in parallel (`npx tsc --noEmit && npm run build`).
+   - **Avoid heavy watch processes**:
+     - Don't run `vite`, `tsc --watch`, and `vitest` simultaneously in split terminals on mobile. Stop unused dev servers cleanly with `Ctrl+C`.
+
+ - **Build, TypeScript & Bundler Errors (`vite`, `tsc`, `rollup`)**
+   - **Read the first real error, not the cascade**:
+     - Scroll to the top of the error output (or pipe to a file: `npm run build 2>&1 | tee /tmp/build.log` then `head -n 60 /tmp/build.log`).
+   - **Case-sensitivity mismatches (works on Windows/macOS, fails on Alpine Linux)**:
+     - Alpine Linux is strictly case-sensitive. `import Header from "./header"` fails if the file is `Header.tsx`. Always verify exact filename casing via `ls -la`.
+   - **Missing module / broken path alias (`Cannot find module '@/...'`)**:
+     - Confirm `tsconfig.json` `paths` and `vite.config.*` `resolve.alias` match identically and use `path.resolve(__dirname, "./src")`.
+   - **Environment variables undefined in Vite builds**:
+     - Only variables prefixed with `VITE_` are exposed to browser code (`import.meta.env.VITE_*`). Verify `.env` sits in the project root and restart the dev server after editing `.env`.
+   - **Stale build cache / ghost errors after deleting or renaming files**:
+     - Wipe bundler caches before debugging weird errors:
+       `rm -rf dist .vite node_modules/.vite && npm run build`
+   - **Port already in use (`EADDRINUSE`)**:
+     - Find and stop the leftover Node/Vite process (`ps aux | grep node`) or start Vite on another port (`npm run dev -- --port 5174`).
+
+ - **Quick Diagnostic One-Liner (Run First When Stuck)**
+   - Copy-paste this read-only snapshot before asking Claude to debug an Acode/Alpine failure:
+     `pwd && ls -la && uname -m && node -v && npm -v && df -h . && free -m`

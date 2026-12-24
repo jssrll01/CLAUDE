@@ -1,0 +1,258 @@
+make a prompt about this:
+make the prompt detailed (1 prompt that all of this info are there)
+
+i want to make a new project and name it as ""
+name the file as ""
+this project is a ""
+this project uses "" to store data
+for the ui theme i want it to be ""
+wrangler.jsonc (name): 
+this system will be pushed on this repo:
+
+make sure to follow the instructions i said;
+make all page design Consistent
+if you will add theme (dark mode) make sure to use charcoal color palette so it wont be too dark
+system quality, system performance, system design, system modernistic, and system functionality is must in this project
+ensure that user wont experience any error or missed coded also the dropdown buttons if you will use it ensure that the custom dropdown wont be overlayed by other and make it floating so no one can overlay it
+for the icon make sure it will use modern color palette for the icon make looks modern and can standout also dont make it looks like drawned manually cuz it will be looks like unprofessional for a corporate icon
+this will be deploy in cloudflare workers so send me the deployment information so i wont encounter any error or deployment failed
+ensure that there is no error or any white screen
+make sure it will come as all functional no errors, no missed code, no glitches, bugs, and other that will make it worse
+on the icon make sure that the icon is totally looks modern by using gradient coloring and well designed and creative icon generating ensuring the modernistic icon
+treat this project as an commercial used system so make it looks like highend and premium by using multiple color palette 
+do the full system in just 2 phases with 3 paste each, total of 6 paste to complete the full system (in your 1 reply you will give me 1 full phase that contains 4 separate paste so it won't be truncated)
+this system will be deploy on cloudflare (workers), thats why i need the deployment settings so send it to me after the system is pushed and ready to deploy
+in this project i want to use react framework
+i want to use acode terminal too (py, eof, cat, etc.)
+use real icon and make sure that you wont use emojies
+develop white space for the page to dont look like loaded because its not ui design etiquet
+disable right click
+disable highlight text
+disable f functions that will open console
+disable pinch to zoom
+add installable app (pwa) for the icon make sure the icon is suitable to the system itself (make sure its modern with gradient color but make sure its suitable for the system itself)
+add many modern lightweight animation
+add modern screen animation, display animation, text animation, variable animation, element animation, button animation, and more
+make sure that you wont use system defaults like for the dropdown use a custom dropdown not the system
+priorities smooth feeling and modern looks 
+performance first
+make sure everything is functional
+add more 80 modern features
+add more features for the user customization
+use bottom navigation
+No purple-blue gradients, glowing blobs or overused glass effects
+One accent color, maximum 2 fonts
+Consistent spacing, corner radius and shadows
+One icon library only (Lucide)
+Mobile first, responsive, with safe-area support
+each pages have their own file
+use skeleton loader to all pages
+make sure that dont use set e or exit
+
+UI/UX DESIGN SKILL (follow before writing code)
+Act as a senior product designer and React engineer. First state the design direction in 5 lines: target user, main task, mood, accent color, fonts. Base the layout on what this system does, not a generic dashboard.
+DESIGN TOKENS (CSS variables, no hardcoded values)
+- Color: background, surface, raised surface, border, text, muted text, accent (+ hover and soft shades), success, warning, danger
+- Dark mode: charcoal (#1C1D1F background, #26282B surface), never pure black
+- Spacing: 4, 8, 12, 16, 24, 32, 48
+- Radius: 8 inputs, 12 cards, 20 sheets
+- Shadows: 2 levels only
+- Type sizes: 12, 14, 16, 20, 24, 32; weights 400, 500, 700
+
+LAYOUT AND HIERARCHY
+- One primary action per screen
+- Group by spacing first, borders second, cards only when needed
+- Design for 360px wide first, then tablet and desktop
+- Bottom nav: 3-5 items, icon + label, clear active state, safe-area padding; extras go in a "More" sheet
+
+COMPONENTS
+- Every control has default, hover, pressed, focus, disabled and loading states
+- Touch targets at least 44px; input text at least 16px
+- Dropdowns render in a portal on document.body, fixed position, flip upward near the bottom, close on outside tap and Escape
+- Use bottom sheets for long option lists on mobile
+
+UX STATES
+- Every page has loading (skeleton matching the real layout), empty, error with retry, and success states
+- Inline form validation with plain-language messages
+- Confirm or offer Undo for delete actions
+- Keep user input if saving fails
+
+MOTION
+- 120ms press, 200ms elements, 300ms pages
+- Animate only transform and opacity
+- Respect prefers-reduced-motion
+
+APP ICON
+- SVG, one simple symbol tied to the system's purpose
+- Gradient from two shades of the accent, readable at 48px
+- Include 192, 512 and maskable PNG versions
+
+SELF-CHECK BEFORE SENDING EACH PHASE
+Check contrast (4.5:1 for text), overflow at 360px, dark mode, dropdown layering, dead buttons, missing imports and placeholder code. Fix problems before replying.
+
+PROFESSIONAL DESIGNER FINISH (avoid the AI-generated look)
+
+- Design around this system's real content and daily tasks; pick one signature element from its subject (e.g. receipt-style rows for a sales app) and use it consistently
+- Choose a distinctive font pair suited to the subject; don't default to Inter or Roboto
+- Create hierarchy through size, weight and spacing; not everything gets a card, border, icon or shadow
+- Vary layouts by purpose: lists for records, tables for comparison, large numbers only for key figures
+- Left-align content; center only empty states and short dialogs
+- Use realistic sample text in the project's context; no lorem ipsum, "John Doe" or made-up statistics
+- Write short, specific labels ("Add product", not "Get Started"); no slogans like "Seamless" or "Elevate"
+- No gradient text, decorative blobs, sparkle icons, icon-in-a-circle feature grids, colored side borders on cards, or pill badges everywhere
+- Motion must explain an action or change; no animation just for decoration
+- Align numbers in tables (tabular figures) and format dates, currency and units consistently
+- Handle long names, zero records and 1,000+ records without breaking the layout
+- Final pass: remove any element that has no purpose
+
+PROFESSIONAL UX
+- Common tasks take 3 taps or fewer
+- Show instant feedback on every tap; disable submit while saving to prevent duplicates
+- Keep scroll position, filters and drafts when switching pages
+- Back button closes open sheets and dialogs first
+- Use the correct mobile keyboard for each input
+- Provide search, filter and sort on long lists
+- Show an offline notice and let users retry
+
+ANIMATION LIBRARIES (one job each)
+- motion (import from "motion/react"): page transitions, button press, sheets, dialogs, lists, shared tab indicator
+- @formkit/auto-animate: add, remove and reorder items
+- @number-flow/react: changing totals and counters
+- sonner: toast notifications
+- canvas-confetti: major milestones only, lazy-loaded
+
+ANIMATION RULES
+- Buttons: scale to 0.97 on press, spinner while loading, check mark on success
+- Pages: short fade with 8px slide; direction follows the bottom nav
+- Sheets: spring motion, drag down to close
+- Lists: light stagger on first load only
+- Keep 60fps on low-end phones and respect reduced motion
+- Verify library versions work with the chosen React version and list them all in package.json
+
+ASSETS
+- Icons: Lucide only (lucide-react), one stroke width, sizes 16, 20 and 24; no emojis or hand-drawn icons
+- App icon and logo: original SVG tied to the system's purpose, using the accent gradient
+- PWA files: 192, 512, maskable 512, 180 Apple touch icon and SVG favicon, all listed in the manifest or index.html
+- Fonts: maximum 2, free to use commercially, self-hosted as WOFF2 (e.g. via @fontsource)
+- Illustrations: simple original SVGs for empty, error and offline states, in one visual style
+- Photos: only if the system needs them; use my files or properly licensed ones, compressed to WebP, with alt text and fixed dimensions
+- No hotlinked images or external CDN links, so the app still works offline
+- Store assets in clear folders (public/icons, src/assets) with lowercase file names
+- No missing files: every asset referenced in code must be created or listed for me to add
+- Since I paste code in the Acode terminal, give SVGs as text and include a script that generates the PNG icons from the SVG
+
+DISPLAY ANIMATIONS AND MORPHING (use motion)
+- Screen entrance: header, then content, with a short stagger (under 400ms total)
+- Skeleton to content: smooth crossfade with no layout jump
+- Card to detail: the card expands into the detail view using layoutId (shared element)
+- Button to panel: the add button morphs into its form or bottom sheet
+- Bottom nav: the active indicator slides and stretches between tabs
+- Save button: label morphs to spinner, then check mark, or error state
+- Icons: smooth rotate/fade swaps (menu to close, sun to moon); morph SVG paths only between matching shapes
+- Search: icon expands into the search field
+- Lists: items slide into new positions when sorted or filtered
+- Numbers and charts: animate from the old value to the new one
+- Text: subtle fade-up for headings only; no typewriter or bouncing letters
+- Theme switch: soft color crossfade
+
+RULES
+- Every morph can be interrupted and reverses cleanly on close
+- Use AnimatePresence for exit animations
+- Avoid stretched text or corners during layout animations
+- Never delay taps or hide content while waiting for animation
+- With reduced motion on, replace movement with simple fades
+
+2D AND 3D VISUALS
+- Use 2D by default: original SVG and motion for illustrations, icons and empty states
+- Charts: recharts, styled with the design tokens
+- 3D: only one signature element related to the system (e.g. on the welcome or dashboard screen), never on forms, tables or settings
+- 3D libraries: three, @react-three/fiber and @react-three/drei, using versions compatible with the chosen React version
+- One visual style: same accent color, lighting direction and corner softness in 2D and 3D
+- Build simple 3D shapes in code; any model file must be a compressed GLB that I actually provide
+
+3D PERFORMANCE
+- Lazy-load 3D so the app opens without waiting for it
+- Show a 2D fallback while loading, on low-end phones, or if WebGL fails
+- Limit pixel ratio to 1.5 and keep polygon count low
+- Pause rendering when off-screen or the tab is hidden
+- Disable continuous motion when reduced motion is on
+- 3D must not block scrolling or bottom navigation
+- A 3D error must never cause a white screen (use an error boundary)
+
+PERFORMANCE FIRST (overrides visual effects)
+- No blur, backdrop-filter, glassmorphism, glow, particles or parallax
+- No animated gradients, shadows, width, height, top or left; animate transform and opacity (use motion's layout animations for morphing)
+- No infinite animations except loaders and skeletons
+- Use will-change only while needed
+- Lazy-load every page and heavy library (charts, 3D, confetti)
+- Initial JavaScript under 200KB gzipped
+- Virtualize or paginate lists over 100 items
+- Debounce search, and memoize only where it prevents real re-renders
+- Compress images, set width and height, and lazy-load those below the screen
+- Cache the app shell with the service worker and handle updates so users don't get stuck on an old version
+- Paginate database queries and index searched columns
+- Targets on a mid-range phone: LCP under 2.5s, INP under 200ms, CLS under 0.1
+- Remove unused libraries, code and console logs before delivery
+- If an effect causes lag, simplify or remove it
+
+TYPOGRAPHY
+- Maximum 2 fonts, self-hosted WOFF2, with system fallback and font-display: swap
+- Default pair: Plus Jakarta Sans (headings) + IBM Plex Sans (body and data)
+
+SIZE / LINE HEIGHT / WEIGHT
+- Display: 32 / 40 / 700 (key figures only)
+- Page title: 24 / 32 / 700
+- Section title: 20 / 28 / 700
+- Body and inputs: 16 / 24 / 400
+- Secondary and buttons: 14 / 20 / 500
+- Caption and nav labels: 12 / 16 / 500
+
+TEXT COLORS (light / charcoal dark)
+- Primary: #1A1C1E / #F2F2F0
+- Secondary: #4A4F55 / #C4C7CC
+- Muted: #667085 / #9BA1A9
+- Success: #157347 / #5FCF97
+- Warning: #8A5A00 / #F0B95A
+- Danger: #B42318 / #FF8A80
+- Links and active items: the accent color, adjusted per mode to keep 4.5:1 contrast
+
+RULES
+- Use rem units and support larger text settings
+- Never go below 12px
+- Letter spacing: -0.01em on large headings, normal for body
+- Sentence case; avoid all-caps paragraphs
+- Keep reading lines around 45-75 characters
+- Use tabular figures for money, tables and counters
+- Wrap long text; truncate only when the full value can be opened
+- Load only weights 400, 500 and 700
+
+LAYOUT AND RESPONSIVE DESIGN
+
+SIZES
+- Phone (360-599px): 1 column, 16px margins, bottom nav
+- Tablet (600-1023px): 2 columns where useful, 24px margins, bottom nav
+- Desktop (1024px+): max content width 1200px, 32px margins, bottom nav centered and width-limited
+- Forms: max width 560px
+
+PAGE STRUCTURE
+- Same order on every page: header, search/filters, content, primary action
+- Header: page title on the left, up to 2 actions on the right
+- Primary action within thumb reach on phones
+- Align everything to the same edges and spacing scale
+- More space between sections (24-32px) than within them (8-16px)
+
+ADAPTIVE PATTERNS
+- Lists on phones become tables on desktop
+- Bottom sheets on phones become dialogs on desktop
+- List and detail show side by side on wide screens
+- Filters collapse into a sheet on phones
+
+SCREEN SAFETY
+- Use 100dvh and env(safe-area-inset-*) with viewport-fit=cover
+- Bottom nav never covers content, buttons or toasts
+- Keyboard never hides the active input or submit button
+- No horizontal page scrolling; wide tables scroll inside their own container
+- Handle portrait, landscape, small heights and 200% text size
+- Installed PWA respects the status bar and home indicator
+- Test at 360, 390, 768, 1024 and 1440px
+

@@ -1,0 +1,39 @@
+make a prompt about this:
+
+make the prompt detailed (1 prompt that all of this info are there)
+
+i want to make a new frontend only project and name it as {name} and name the file as {name}
+this project is a {description} 
+for the ui theme i want it to be appropriate for the system we are building
+
+this frontend only system only covers the design, typograpy, display, layout, and more
+this system only highlights the modern looks of modern ui design and layout
+animation, design, performance is the top priorities of this system
+do the full system in just 15 phases with 1 paste each, total of 15 paste to complete the full system
+in this project i want to use the appropriate tech stack base on the system we are building
+i want to use acode terminal too (py, eof, cat, etc.)
+use real icon and make sure that you wont use emojies
+develop white space for the page to dont look like loaded because its not ui design etiquet
+add many modern lightweight animation
+add modern screen animation, display animation, text animation, variable animation, element animation, button animation, and more
+make sure that you wont use system defaults like for the dropdown use a custom dropdown not the system
+priorities smooth feeling and modern looks 
+performance first
+make sure everything is functional
+add more 50 modern features
+add more features for the user customization
+use bottom navigation
+No purple-blue gradients, glowing blobs or overused glass effects
+One accent color, maximum 2 fonts
+Consistent spacing, corner radius and shadows
+One icon library only (Lucide)
+Loading skeletons, empty, error, offline and success states
+Mobile first, responsive, with safe-area support
+Custom date picker, modals, toasts, toggles and scrollbars
+add Reduced motion option
+each pages have their own file
+use skeleton loader to all pages
+make sure that dont use set e or exit (because it exit the terminal automatically)
+add a detailed privacy policy
+add a detailed Terms and Conditions
+add a detailed Terms of Service

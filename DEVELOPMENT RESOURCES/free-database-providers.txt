@@ -1,0 +1,107 @@
+FREE DATABASE PROVIDERS (checked December 13, 2026)
+Main free options found, not every provider in existence. Limits can change.
+"Not stated" means the sources did not give a limit.
+
+QUICK PICKS
+SQL:    Neon
+NoSQL:  MongoDB Atlas
+Redis:  Upstash
+
+
+POSTGRES
+--------
+
+1. Neon
+   Link:   https://neon.com
+   Limit:  100 projects
+   Others: 1 GB per project (20 GB total), 100 compute hours per project/month,
+           no card, never paused
+
+2. Supabase
+   Link:   https://supabase.com
+   Limit:  2 active projects
+   Others: 500 MB, login system and APIs, pauses after 7 idle days
+
+3. Prisma Postgres
+   Link:   https://www.prisma.io/postgres
+   Limit:  50 databases
+   Others: 2 GB, 200,000 operations/month
+
+4. Nile
+   Link:   https://www.thenile.dev
+   Limit:  Not stated
+   Others: 1 GB, no pausing
+
+5. Aiven
+   Link:   https://aiven.io
+   Limit:  1 VM per service
+   Others: 1 GB storage, 1 GB RAM, free Valkey (Redis-like) too
+
+6. Render
+   Link:   https://render.com
+   Limit:  1 database
+   Others: 1 GB, expires after 30 days, deleted 14 days later
+
+
+MYSQL AND OTHER SQL
+-------------------
+
+7. TiDB Cloud (MySQL-compatible)
+   Link:   https://www.pingcap.com
+   Limit:  5 instances
+   Others: 5 GiB row storage per instance
+
+8. Turso (SQLite)
+   Link:   https://turso.tech
+   Limit:  100 databases
+   Others: 5 GB, being acquired by Supabase
+
+9. Cloudflare D1 (SQLite)
+   Link:   https://developers.cloudflare.com/d1/
+   Limit:  10 databases
+   Others: 500 MB each, 5 GB total
+
+10. Azure SQL (SQL Server, Azure subscription required)
+    Link:   https://azure.microsoft.com/free/
+    Limit:  10 databases
+    Others: 32 GB each
+
+11. Oracle Cloud (card required)
+    Link:   https://www.oracle.com/cloud/free/
+    Limit:  2 Oracle databases + 1 MySQL system
+    Others: 20 GB per Oracle database, 50 GB MySQL
+
+
+NOSQL AND REDIS
+---------------
+
+12. MongoDB Atlas
+    Link:   https://www.mongodb.com/atlas
+    Limit:  1 free cluster per project
+    Others: 512 MB, 500 connections
+
+13. Firebase Firestore
+    Link:   https://firebase.google.com
+    Limit:  Not stated
+    Others: 1 GiB, 50,000 reads and 20,000 writes/day
+
+14. Amazon DynamoDB
+    Link:   https://aws.amazon.com/dynamodb/
+    Limit:  Not stated
+    Others: 25 GB. A free-plan AWS account closes after 6 months unless upgraded
+
+15. Upstash (Redis)
+    Link:   https://upstash.com
+    Limit:  Not stated
+    Others: 256 MB, 500,000 commands/month
+
+16. Redis Cloud
+    Link:   https://redis.io/cloud/
+    Limit:  1 database
+    Others: 30 MB, 30 connections
+
+
+NOT FREE ANYMORE
+----------------
+CockroachDB (30-day trial only), PlanetScale (no free plan),
+Aiven for MySQL (retired)

@@ -1,0 +1,65 @@
+FREE AI VIDEO GENERATORS (as of December 2026)
+================================================
+Note: "Free" usually means a free plan with limited credits, watermarks,
+or lower resolution. Limits change often - check each site's pricing page.
+
+
+A. TEXT / IMAGE TO VIDEO (AI-generated clips)
+---------------------------------------------
+Dreamina (CapCut)        https://dreamina.capcut.com
+PixVerse                 https://pixverse.ai
+Runway                   https://runwayml.com
+Kling AI                 https://klingai.com
+Hailuo AI (MiniMax)      https://hailuoai.video
+Luma Dream Machine       https://lumalabs.ai/dream-machine
+Pika                     https://pika.art
+Leonardo.Ai              https://leonardo.ai
+Google AI Studio (Veo)   https://aistudio.google.com
+ImagineArt               https://www.imagine.art
+Pollo AI                 https://pollo.ai
+Adobe Firefly            https://firefly.adobe.com
+Viggle                   https://viggle.ai
+Magic Hour               https://magichour.ai
+EaseMate AI              https://www.easemate.ai
+Clipfly                  https://www.clipfly.ai
+
+
+B. AI AVATAR / TALKING-HEAD / EXPLAINER VIDEOS
+----------------------------------------------
+HeyGen                   https://www.heygen.com
+Synthesia                https://www.synthesia.io
+Virbo (Wondershare)      https://virbo.wondershare.com
+
+
+C. SCRIPT / TEXT-TO-VIDEO + EDITORS WITH AI
+-------------------------------------------
+InVideo AI               https://invideo.io
+CapCut                   https://www.capcut.com
+Canva                    https://www.canva.com
+Kapwing                  https://www.kapwing.com
+VEED                     https://www.veed.io
+Fliki                    https://fliki.ai
+Lumen5                   https://lumen5.com
+FlexClip                 https://www.flexclip.com
+Clipchamp (Microsoft)    https://clipchamp.com
+Pictory                  https://pictory.ai
+Descript                 https://www.descript.com
+Renderforest             https://www.renderforest.com
+Designs.ai               https://designs.ai
+Fotor                    https://www.fotor.com
+Vadoo AI                 https://www.vadoo.tv
+
+
+D. OPEN SOURCE / RUN LOCALLY (100% free, needs a good GPU)
+----------------------------------------------------------
+Wan 2.2                  https://github.com/Wan-Video/Wan2.2
+LTX-Video (Lightricks)   https://github.com/Lightricks/LTX-Video
+CogVideoX                https://github.com/THUDM/CogVideo
+Open-Sora                https://github.com/hpcaitech/Open-Sora
+ComfyUI (workflow UI)    https://www.comfy.org
+MoneyPrinterTurbo        https://github.com/harry0703/MoneyPrinterTurbo
+Hugging Face Spaces      https://huggingface.co/spaces
+  (free online demos of many video models)
+
+
+Note: OpenAI's Sora was reported discontinued in March 2026, so it is not listed.

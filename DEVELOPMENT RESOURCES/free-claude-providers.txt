@@ -1,0 +1,65 @@
+FREE WAYS TO USE CLAUDE (checked December 13, 2026)
+Main legitimate options found. Models and limits change often.
+
+IMPORTANT: The Claude API has no free tier. "Free Claude" below means chat apps,
+a coding tool, or a service where the end user's account covers the usage.
+
+
+CHAT (no API)
+-------------
+
+1. Claude (official)
+   Link:   https://claude.ai
+   Models: Claude Sonnet and Haiku
+   Limit:  Usage limits apply
+   Others: No Opus, Fable or Claude Code on the free plan
+
+2. Duck.ai
+   Link:   https://duck.ai
+   Models: Claude Haiku 5.5
+   Limit:  Daily limit
+   Others: No account needed
+
+3. Brave Leo (inside the Brave browser)
+   Link:   https://brave.com/leo/
+   Models: Claude Haiku
+   Limit:  Free tier limits apply
+   Others: No account needed
+
+4. Poe
+   Link:   https://poe.com
+   Models: Claude among others (which ones are free can vary)
+   Limit:  Daily free allowance
+
+
+CODING
+------
+
+5. Kiro
+   Link:   https://kiro.dev
+   Models: Claude Sonnet 4.5 and open-weight models
+   Limit:  50 credits/month, rate limited
+   Others: Coding IDE, no card unless you upgrade
+
+
+FOR DEVELOPERS BUILDING AN APP
+------------------------------
+
+6. Puter.js
+   Link:   https://developer.puter.com
+   Models: Claude family
+   Limit:  Depends on each user's Puter account balance
+   Others: No Anthropic API key. Your users sign in and usage is charged to
+           them, so it is not unlimited. Third-party service
+
+
+NOT FREE CLAUDE ANYMORE OR LIMITED
+----------------------------------
+Google Antigravity:   Claude left the free plan on November 30, 2026
+GitHub Copilot Free:  picks the model for you, so you cannot choose Claude
+
+
+WARNING
+-------
+Avoid sites giving away "free Claude API keys". They may use stolen keys
+and can read what you send.

@@ -1,0 +1,56 @@
+//OFFLINE-FIRST DATA (INDEXEDDB, SYNC QUEUE & CONFLICT HANDLING)
+ - Treat offline-first as an architecture, not a patch: reads and writes always hit local storage first for instant UI feedback, while the network handles background synchronization whenever connectivity is actually reachable.
+
+ - **Local Storage Layer (IndexedDB, Cache API & Persistence)**
+   - **Choose the right browser store for each job**:
+     - **Cache API (via Service Worker)**: app shell and static assets (HTML, CSS, JS, fonts, icons) using a cache-first strategy.
+     - **IndexedDB** (via a lightweight Promise wrapper like `idb` or Dexie — never raw callback spaghetti): structured application records, user data, local drafts, binary blobs, and the durable sync queue.
+     - **`localStorage`**: tiny trivial preferences only (theme, sidebar collapsed state) — never large datasets or queryable records.
+   - **Scope local data tightly**: Sync and store only the records the current user actually needs offline (e.g., their own projects, recent orders, active catalog slice) instead of mirroring the entire database.
+   - **Protect against browser eviction & quotas**:
+     - Request persistent storage (`navigator.storage.persist()`) for critical offline data so browsers do not silently evict it under disk pressure.
+     - Handle `QuotaExceededError` gracefully with pruning policies for old/derived caches and a user-facing storage usage/clear-cache control in settings.
+   - **Use forward-only schema migrations**: Version your IndexedDB object stores cleanly and test `onupgradeneeded` against older seeded schemas so updates never wipe unsynced user data.
+
+ - **Durable Sync Queue (Outbox Pattern)**
+   - **Persist every offline mutation immediately**: Write the local record marked as `pending` **and** append a queue entry in the same IndexedDB transaction so changes survive tab closes, reloads, and app restarts.
+   - **Store versioned domain intents, not raw HTTP requests**: Record structured operations (e.g., `{ opId, entity, entityId, type, payload, baseVersion, createdAt, attempts, status }`) so you can deduplicate, batch, inspect, and resolve conflicts reliably.
+   - **Enforce strict idempotency on the server**: Every queued operation carries a unique client-generated `opId` (UUID); the backend stores processed `opId`s so retrying after a dropped response never creates duplicate orders, double payments, or repeated inventory deductions.
+   - **Prevent head-of-line blocking**:
+     - Isolate queues **per entity/aggregate** (or separate small JSON intents from large binary/file uploads) so a single stuck image upload never blocks unrelated text updates or orders.
+     - Within the same entity, preserve strict FIFO ordering; across independent entities, allow independent retry.
+   - **Use tombstones for deletions**: Never hard-delete a local record immediately while offline — record a soft-delete/tombstone mutation (`deleted_at`) so the deletion reliably propagates to the server and other devices.
+
+ - **Smart Sync Triggers & Connectivity Checks**
+   - **Never trust `navigator.onLine` alone**: Devices on Wi-Fi with captive portals, DNS blocks, or flaky mobile data often report "online" without real API access.
+   - **Run a lightweight health ping before draining the queue** (e.g., `GET /api/sync/ping` expecting JSON with server time) so HTML login portals or dead proxies trigger backoff instead of failing every queued item.
+   - **Trigger sync on multiple signals**:
+     - App startup and tab/window refocus (after being backgrounded)
+     - Offline-to-online network transition (debounced 2–3 seconds to avoid flapping)
+     - Manual **"Sync Now"** / pull-to-refresh user action
+     - Service Worker Background Sync API where supported (progressive enhancement — Chromium-based browsers support it, so always keep foreground sync working everywhere)
+   - **Incremental pull sync**: Use a server cursor, sequence number, or `updated_since` token (`GET /api/sync/changes?cursor=...`) instead of re-downloading the entire dataset on every reconnect.
+   - **Exponential backoff with jitter**: Retry transient network/5xx errors with increasing delays; pause/flag permanent 4xx errors (validation, auth, permission) for user action instead of infinite retry loops.
+   - **Cross-tab safety**: Use the Web Locks API (or leader flag) when draining the IndexedDB queue so two open tabs never push the exact same pending operation concurrently.
+
+ - **Conflict Detection & Resolution Strategy**
+   - **Never rely on client `Date.now()` clocks alone**: User devices can have skewed time zones, dead-battery resets, or manual clock changes. Use **server-assigned version numbers / ETags** (optimistic concurrency control via `baseVersion`) or server timestamps.
+   - **Choose conflict rules by data meaning (not one-size-fits-all)**:
+     - **Last-Write-Wins (LWW, server-authoritative version)**: acceptable only for low-stakes metadata or single-value status flags — never silently overwrite long-form text a user typed.
+     - **Field-level merge**: when Device A edits `phone` and Device B edits `city` from the same `baseVersion`, merge non-overlapping fields cleanly instead of overwriting the whole record.
+     - **CRDTs / append-only logs** (e.g., Yjs, Automerge, or append-only notes/checklists): only when true concurrent multi-user collaboration on the same document is required.
+     - **Manual user resolution**: mandatory for high-stakes records (contracts, invoices, orders, inventory counts) — save a conflict record with local version, server version, metadata, and clear **Keep Mine / Use Server / Merge** actions.
+   - **Never drop user work silently**: If a conflict rule overrides or rejects local input, keep the displaced version accessible and show a plain-language notice.
+
+ - **UI Honesty & User Control (Never Hide the Queue)**
+   - Hidden sync queues feel like bugs; visible queues feel like reliable features. Always expose:
+     - **Non-intrusive global status indicator**: `Online · Synced`, `Offline · Working locally`, `Syncing…`, or `3 changes waiting to sync`.
+     - **Per-record sync badges**: `synced`, `pending`, `failed`, or `conflict`.
+     - **Sync queue inspector / recovery screen**: list failed or pending items with clear **Retry** and **Discard** buttons.
+     - **Reactivity**: update every mounted view automatically when background sync commits or pulls remote changes.
+
+ - **Offline & Sync QA Checklist (Test Before Push)**
+   - Cold-load the app with DevTools **Offline** mode enabled (app shell + cached data must render cleanly).
+   - Create, edit, and delete records while offline, **hard-reload the page**, and verify pending records and queue entries persist intact.
+   - Reconnect on a **slow/flaky throttled network** and drop the connection mid-request to verify safe retry without duplicate server records.
+   - Simulate **two-device concurrent edits** on both different fields and the same field to confirm deterministic conflict detection and user-visible resolution.

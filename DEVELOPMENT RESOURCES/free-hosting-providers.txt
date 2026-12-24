@@ -1,0 +1,121 @@
+FREE HOSTING PROVIDERS (checked December 13, 2026)
+Main free options found, not every host in existence. Limits can change.
+"No cap found" means I found no stated project limit, not that it is unlimited.
+
+QUICK PICKS
+Static site:      Cloudflare Pages
+Backend app:      Render
+PHP and MySQL:    InfinityFree
+
+
+STATIC SITES AND FRONTEND
+-------------------------
+
+1. Cloudflare Pages
+   Link:          https://pages.cloudflare.com
+   Project limit: 100
+   Others:        500 builds/month, 20,000 files per site, free static requests,
+                  100,000 function requests/day
+
+2. Vercel
+   Link:          https://vercel.com
+   Project limit: 200
+   Others:        100 GB transfer and 1M function calls/month.
+                  Non-commercial use only
+
+3. Netlify
+   Link:          https://www.netlify.com
+   Project limit: No cap found
+   Others:        300 credits/month (production deploy = 15, 1 GB bandwidth = 20)
+
+4. GitHub Pages
+   Link:          https://pages.github.com
+   Project limit: Unlimited public repositories
+   Others:        1 GB site size, 100 GB bandwidth/month (soft limit).
+                  Not for online businesses
+
+5. GitLab Pages
+   Link:          https://docs.gitlab.com/user/project/pages/
+   Project limit: No cap found
+   Others:        1 GB site size, 400 build minutes/month
+
+6. Firebase Hosting
+   Link:          https://firebase.google.com
+   Project limit: No cap found
+   Others:        10 GB storage, 360 MB transfer/day
+
+7. Surge
+   Link:          https://surge.sh
+   Project limit: Unlimited
+   Others:        450 MB per project, custom domains
+
+
+APPS AND BACKENDS
+-----------------
+
+8. Render
+   Link:          https://render.com
+   Project limit: 25 services
+   Others:        512 MB RAM, 750 hours and 5 GB bandwidth/month, sleeps after
+                  15 idle minutes. Free 1 GB Postgres expires after 30 days
+
+9. AWS Amplify
+   Link:          https://aws.amazon.com/amplify/
+   Project limit: 25 apps
+   Others:        100 GB transfer, 2 Postgres backends (1 GB each), login system
+
+10. Deno Deploy
+    Link:          https://deno.com/deploy
+    Project limit: 10 apps
+    Others:        1M requests, 20 GiB egress, 1 GiB key-value database
+
+11. PythonAnywhere (Python only)
+    Link:          https://www.pythonanywhere.com
+    Project limit: 1 web app
+    Others:        512 MB storage, 100 CPU seconds/day
+
+12. Google Cloud Run (card required)
+    Link:          https://cloud.google.com/run
+    Project limit: No cap found
+    Others:        2M requests/month
+
+13. Azure (card required)
+    Link:          https://azure.microsoft.com/free/
+    Project limit: No cap found
+    Others:        App Service free tier (60 CPU minutes/day), free static web apps
+
+14. Fly.io (card required for the monthly allowance)
+    Link:          https://fly.io
+    Project limit: Up to 3 machines
+    Others:        $5 usage/month, volumes up to 5 GB each.
+                   Going over $5 bills the whole month
+
+15. Railway
+    Link:          https://railway.com
+    Project limit: No cap found
+    Others:        $5 trial for 30 days, then $1 of usage/month
+
+16. DigitalOcean App Platform (static only)
+    Link:          https://www.digitalocean.com/products/app-platform
+    Project limit: 3 apps
+    Others:        1 GiB transfer each
+
+
+PHP AND MYSQL
+-------------
+
+17. InfinityFree
+    Link:          https://www.infinityfree.com
+    Project limit: Multiple sites
+    Others:        5 GB storage, 50,000 hits/day, 400 MySQL databases
+
+18. ByetHost
+    Link:          https://byet.host
+    Project limit: No cap found
+    Others:        5 GB storage, unlimited bandwidth and MySQL databases,
+                   5 email accounts
+
+19. AwardSpace
+    Link:          https://www.awardspace.com
+    Project limit: 1 domain + 3 subdomains
+    Others:        1 GB storage, 5 GB bandwidth/month, 1 MySQL database

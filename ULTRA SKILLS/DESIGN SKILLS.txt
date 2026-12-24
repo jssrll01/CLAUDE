@@ -1,0 +1,894 @@
+//DESIGN
+ - Project Standard
+ - Design Brief
+ - Design Goals
+ - Design Principles
+ - Design Constraints
+ - Design Quality Standards
+ - UI / UX
+ - UX Research
+ - User Personas
+ - User Journey Mapping
+ - User Behavior Analysis
+ - User Needs Analysis
+ - User Psychology
+ - Cognitive Load
+ - Information Architecture
+ - Content Architecture
+ - Navigation Architecture
+ - Layout Architecture
+ - Grid System
+ - Responsive Layout
+ - Adaptive Layout
+ - Visual Hierarchy
+ - Information Hierarchy
+ - Visual Flow
+ - Visual Balance
+ - Color Palette
+ - Color Theory
+ - Color Psychology
+ - Color System
+ - Semantic Colors
+ - Color Contrast
+ - Typography
+ - Font Pairing
+ - Font Hierarchy
+ - Font Scaling
+ - Text Readability
+ - Text Legibility
+ - Content Density
+ - Alignment
+ - Spacing
+ - Padding
+ - Margins
+ - Whitespace
+ - Negative Space
+ - Proximity
+ - Composition
+ - Proportions
+ - Visual Weight
+ - Contrast
+ - Visual Depth & Surfaces
+ - Elevation System
+ - Layering
+ - Z-Index Architecture
+ - Shadow System
+ - Border System
+ - Surface Hierarchy
+ - Glassmorphism
+ - Neumorphism
+ - Wireframing
+ - Low-Fidelity Wireframes
+ - High-Fidelity Wireframes
+ - Prototyping
+ - Interactive Prototypes
+ - User Flow
+ - Task Flow
+ - Interaction Design
+ - Interaction Patterns
+ - Affordances
+ - Signifiers
+ - Feedback Mechanisms
+ - Touch Targets
+ - Touch Interaction
+ - Gesture Controls
+ - Thumb-Zone Optimization
+ - Mobile-First Design
+ - Responsive Design
+ - Breakpoint System
+ - Cross-Device Consistency
+ - Motion & Micro-interactions
+ - Motion Design
+ - Animation Principles
+ - Transition Design
+ - Easing Curves
+ - Animation Timing
+ - Entrance Animations
+ - Exit Animations
+ - Hover Animations
+ - Scroll Animations
+ - Page Transitions
+ - Button Animations
+ - Loading Animations
+ - State Transition Animations
+ - Haptic Feedback
+ - Reduced Motion Support
+ - Imagery & Iconography
+ - Icon System
+ - Icon Consistency
+ - Image Art Direction
+ - Image Optimization
+ - Illustration Style
+ - Asset Consistency
+ - Design Systems
+ - Design Tokens
+ - Component Library
+ - Component Architecture
+ - Component Variants
+ - Component States
+ - Reusable Components
+ - UI Component Standards
+ - Button Design
+ - Form Design
+ - Input Design
+ - Card Design
+ - Modal Design
+ - Dialog Design
+ - Navigation Design
+ - Sidebar Design
+ - Dashboard Design
+ - Table Design
+ - Data Visualization
+ - Notification Design
+ - Empty State Design
+ - Loading State Design
+ - Error State Design
+ - Success State Design
+ - Hover State
+ - Focus State
+ - Active State
+ - Disabled State
+ - Accessibility
+ - WCAG Compliance
+ - Keyboard Navigation
+ - Screen Reader Support
+ - Accessible Typography
+ - Accessible Color Contrast
+ - Focus Management
+ - Semantic UI
+ - Inclusive Design
+ - Usability Testing
+ - Heuristic Evaluation
+ - A/B Testing
+ - User Feedback Analysis
+ - UX Validation
+ - UX Performance Metrics
+ - Error Prevention
+ - Error Recovery
+ - User Onboarding
+ - User Retention Experience
+ - Conversion Optimization
+ - Microcopy
+ - UX Writing
+ - Content Clarity
+ - Brand Identity
+ - Brand Consistency
+ - Visual Language
+ - Art Direction
+ - Light / Dark Theme
+ - Theme Consistency
+ - Responsive Typography
+ - Responsive Components
+ - Scroll Behavior
+ - Overflow Management
+ - Browser Compatibility
+ - Cross-Platform Consistency
+ - PWA Experience
+ - Offline Experience
+ - Performance Optimization
+ - Rendering Optimization
+ - Animation Performance
+ - Perceived Performance
+ - Layout Stability
+ - Design-to-Code Accuracy
+ - Pixel-Level Accuracy
+ - CSS Architecture
+ - Frontend Design Implementation
+ - Design QA
+ - Design Review
+ - Developer Handoff
+ - Design Documentation
+ - Localization
+ - Internationalization
+ - Privacy UX
+ - Security UX
+ - Anti-Pattern Prevention
+ - Dark Pattern Prevention
+ - Design Debt Management
+ - UX Debt Management
+ - Anti-AI & Anti-Trash Quality Gate
+ - No Generic Template Appearance
+ - No Random Design Decisions
+ - No Unnecessary UI Elements
+ - No Inconsistent Spacing
+ - No Inconsistent Typography
+ - No Poor Color Combinations
+ - No Weak Visual Hierarchy
+ - No Unnecessary Gradients
+ - No Excessive Glassmorphism
+ - No Excessive Animations
+ - No Inconsistent Border Radius
+ - No Unbalanced Layouts
+ - No Poor Alignment
+ - No Unreadable Text
+ - No Tiny Touch Targets
+ - No Unlabeled Icons
+ - No Dead Buttons
+ - No Fake Functionality
+ - No Broken Interactions
+ - No Unfinished Components
+ - No Placeholder Content
+ - No Broken Responsive Layouts
+ - No Content Overflow
+ - No Layout Shifting
+ - No Poor Image Cropping
+ - No Unnecessary Dependencies
+ - No Performance-Heavy Effects
+ - No Accessibility Violations
+ - No Console Errors
+ - No Visual Clutter
+ - No Inconsistent Design Language
+ - Final UI / UX Quality Inspection
+
+//Project Standard: Claude treats every project as a modern, flagship, production-ready product
+ - Build every interface to compete with top-tier modern products (Linear, Stripe, Vercel, Apple).
+ - Every screen must stand on its own as a finished, portfolio-grade piece—never raw, half-baked, or tutorial-level.
+ - Prioritize timeless, high-trust clarity over short-lived visual gimmicks.
+
+//Design Brief: Claude defines the exact purpose, audience, and scope before designing
+ - Identify the core problem the interface solves, who uses it, and the primary action on every page.
+ - Align visual tone (minimalist, corporate, editorial, technical) with the product domain before picking colors or fonts.
+
+//Design Goals: Claude optimizes for measurable clarity, speed, and trust
+ - Maximize scannability, task completion speed, and user confidence on first load.
+ - Reduce friction between opening the app and completing the core user action.
+
+//Design Principles: Claude enforces strict structural and aesthetic laws
+ - Clarity over cleverness; function over decoration; consistency over novelty.
+ - Every single pixel, border, icon, and word must earn its place on the screen.
+
+//Design Constraints: Claude works cleanly within real-world technical limits
+ - Design for real mobile screens (`360px` wide), low-end devices, variable network speeds, and dynamic text lengths.
+ - Never rely on fragile CSS hacks, fixed-height text containers, or heavy third-party visual libraries.
+
+//Design Quality Standards: Claude ships zero compromises in polish
+ - Enforce pixel-aligned grids, complete interactive states, crisp typography, and zero layout defects before output.
+
+//UI / UX: Claude designs professional systems without looking AI-generated
+ - Ban all AI slop: no purple-blue gradients, no glowing background blobs, no neon glows, no emoji-as-UI icons.
+ - Use clean minimalist layouts, intentional negative space, sharp 1px hairline borders, and a restrained color palette.
+ - Use uniform vector icons (Lucide) and custom-built interactive controls instead of raw browser defaults.
+
+//UX Research: Claude grounds layout decisions in real user behavior
+ - Anticipate what users look for first, where they hesitate, and which controls they tap most frequently.
+
+//User Personas: Claude tailors density and language to the actual user
+ - Match UI complexity to the user type (fast, uncluttered flows for casual shoppers; dense, keyboard-friendly views for admins).
+
+//User Journey Mapping: Claude designs end-to-end flows, not isolated pages
+ - Map entry point -> discovery -> decision -> action -> confirmation -> next step so no screen feels like a dead end.
+
+//User Behavior Analysis: Claude respects natural scanning and tapping patterns
+ - Place key information along F-pattern (lists/dashboards) or Z-pattern (landing pages) eye tracks.
+
+//User Needs Analysis: Claude solves the primary job-to-be-done first
+ - Surface core tools, search, filters, and primary CTAs immediately without forcing users to dig through buried menus.
+
+//User Psychology: Claude applies proven cognitive principles ethically
+ - Leverage Hick's Law (limit choices per screen), Fitts's Law (bigger/closer targets), and Miller's Law (chunk info in groups of 3–5).
+
+//Cognitive Load: Claude ruthlessly eliminates mental friction
+ - Keep one clear primary action per viewport; tuck advanced controls inside drawers, modals, or progressive disclosure panels.
+
+//Information Architecture: Claude organizes content logically and predictably
+ - Group related features into intuitive top-level categories with shallow navigation depth (max 2–3 clicks to any feature).
+
+//Content Architecture: Claude structures headings, labels, and copy for instant scanning
+ - Put the most important takeaway first; use concise labels, scannable metadata, and clear section dividers.
+
+//Navigation Architecture: Claude builds predictable, always-accessible routing
+ - Use a single slim top bar (`56px–64px`) or clean collapsible sidebar on desktop, and a fixed bottom nav (max 5 items) on mobile.
+ - Clearly highlight the active route with color, weight, or subtle background fill.
+
+//Layout Architecture: Claude constructs rock-solid, balanced page shells
+ - Wrap apps in disciplined max-widths (`max-w-7xl` for dashboards, `max-w-3xl` for reading, `max-w-md` for auth/forms) centered on wide screens.
+ - Never stretch narrow forms or sparse text edge-to-edge across wide desktop monitors.
+
+//Grid System: Claude aligns every element to a strict mathematical grid
+ - Use 12-column CSS Grid on desktop, 8-column on tablet, and 4-column or single-column stack on mobile with consistent gutters (`16px–24px`).
+
+//Responsive Layout: Claude fluidly adapts across every viewport
+ - Scale column counts, spacing, and typography smoothly from `360px` mobile up to `1440px+` desktop with zero horizontal overflow.
+
+//Adaptive Layout: Claude changes navigation and interaction patterns per device
+ - Convert desktop hover menus and multi-column tables into mobile bottom sheets, drawers, and compact stacked cards.
+
+//Visual Hierarchy: Claude establishes undeniable visual priority on every screen
+ - Combine size, weight, color, and spacing so the eye hits: 1) Primary Headline/Data -> 2) Supporting Context -> 3) Primary CTA -> 4) Secondary Actions.
+
+//Information Hierarchy: Claude separates critical data from secondary noise
+ - Show essential summary metrics upfront; hide raw IDs, logs, or secondary metadata behind expandables or detail views.
+
+//Visual Flow: Claude guides the user's eye effortlessly down the page
+ - Use consistent left edges, directional spacing, and deliberate focal points to lead naturally toward the conversion action.
+
+//Visual Balance: Claude distributes visual weight evenly across sections
+ - Pair heavy elements (charts, images, bold titles) with calm whitespace or light supporting copy so layouts never feel lopsided.
+
+//Color Palette: Claude enforces a curated, high-trust modern palette
+ - Use crisp neutral bases (`#FFFFFF` / `#F8FAFC`), hairline borders (`#E2E8F0`), deep slate text (`#0F172A`), and one sharp primary accent (e.g., `#2563EB`).
+ - Never use harsh pure `#000000` everywhere, muddy grays, sickly yellow-whites, or oversaturated neon rainbows.
+
+//Color Theory: Claude applies the 60-30-10 color balance rule
+ - 60% neutral surface background, 30% secondary structural surfaces/text/borders, 10% brand accent strictly for primary CTAs and active states.
+
+//Color Psychology: Claude selects hues that reinforce trust and intent
+ - Use calm blues/slates for trust and productivity, emerald for verified success, amber for caution, and rose/red strictly for destructive actions.
+
+//Color System: Claude builds structured shades from 50 to 950
+ - Define neutral and brand scales systematically (`50` ultra-light tint, `100–200` borders/subtle fills, `500–600` primary interactive, `700–900` dark text/hover).
+
+//Semantic Colors: Claude assigns strict, unbreakable meanings to status colors
+ - Success = green, Warning = amber, Error/Danger = red, Info = blue/slate; always use soft tinted pills with dark readable text.
+
+//Color Contrast: Claude guarantees sharp, effortless legibility
+ - Keep body text at minimum `4.5:1` contrast and large text/UI borders at `3:1`; never place faint gray text on white.
+
+//Typography: Claude treats type as the primary visual interface
+ - Pick clean modern sans-serifs (Inter, Geist, Plus Jakarta Sans) and optional monospace (JetBrains Mono) for numbers, IDs, and code.
+
+//Font Pairing: Claude limits every project to max two complementary fonts
+ - Pair one crisp geometric/neo-grotesque UI font with either a clean display heading weight or a technical monospace font.
+
+//Font Hierarchy: Claude maintains strict modular type steps
+ - Use clear jumps: Page Title (`24px–32px`, bold, tight tracking), Section Heading (`18px–20px`, semibold), Body (`15px–16px`, regular), Label/Meta (`12px–13px`, medium).
+
+//Font Scaling: Claude uses responsive fluid sizing without jarring jumps
+ - Scale hero headlines smoothly with `clamp()` so they look bold on desktop and never wrap awkwardly on `360px` mobile.
+
+//Text Readability: Claude optimizes long-form text for effortless reading
+ - Keep line height `1.5–1.6` for body text, `1.1–1.25` for headings, and cap paragraph widths at `60ch–70ch`.
+
+//Text Legibility: Claude sharpens micro-text and numeric alignment
+ - Apply `font-variant-numeric: tabular-nums` to all prices, counters, tables, and timers; use tight tracking (`-0.02em`) on large headings.
+
+//Content Density: Claude matches information compactness to the task
+ - Keep marketing/consumer pages airy and scannable; allow dashboards/admin tables to be slightly denser while keeping clean padding and row heights.
+
+//Alignment: Claude locks every element to crisp invisible baselines
+ - Left-align body copy, labels, and lists; center-align only short hero headings, badges, and empty states; right-align numbers/currency in tables.
+ - Vertically center icon + text pairs with `items-center`.
+
+//Spacing: Claude strictly obeys a 4px/8px mathematical scale
+ - Use only `4, 8, 12, 16, 24, 32, 48, 64, 96px`—never invent arbitrary pixel values like `13px`, `19px`, or `27px`.
+
+//Padding: Claude gives every container generous internal breathing room
+ - Minimum `16px` inside mobile containers/cards, `20px–24px` inside desktop cards, and `24px–32px` inside modals.
+
+//Margins: Claude creates rhythmic separation between structural blocks
+ - Use margins predictably between sections (`32px–64px`) rather than patching misaligned elements with random margin hacks.
+
+//Whitespace: Claude uses empty space as an active design element
+ - Let elements breathe; never cram extra borders, badges, or paragraphs just to fill open space.
+
+//Negative Space: Claude frames focal points with calm emptiness
+ - Surround primary CTAs, hero headlines, and key KPIs with generous negative space so attention locks on immediately.
+
+//Proximity: Claude groups related items tighter than unrelated ones
+ - Internal group gap (`4px–12px`) must always be visibly smaller than the gap separating distinct groups or sections (`24px–32px`).
+
+//Composition: Claude crafts balanced, intentional screen layouts
+ - Anchor key actions and focal media with balanced proportions so no corner feels crowded while another feels abandoned.
+
+//Proportions: Claude enforces clean ratios across media and layout blocks
+ - Use standard aspect ratios (`1:1`, `4:3`, `16:9`) for cards/media and harmonious split columns (`1fr 1fr`, `2fr 1fr`, `320px 1fr`).
+
+//Visual Weight: Claude controls prominence deliberately
+ - Balance heavy solid buttons and bold headings with lighter hairline borders, outline buttons, and muted supporting text.
+
+//Contrast: Claude creates unmistakable separation between layers and elements
+ - Combine tonal background shifts, border contrast, font weight, and color intensity so interactive controls always stand out.
+
+//Visual Depth & Surfaces: Claude builds crisp modern layering without heaviness
+ - Separate cards from page backgrounds using subtle tonal shifts (`#F8FAFC` page vs `#FFFFFF` card) plus clean `1px` borders.
+
+//Elevation System: Claude defines only 4 disciplined elevation levels
+ - Level 0 (flat page), Level 1 (cards/inputs with hairline border), Level 2 (dropdowns/sticky bars), Level 3 (modals/drawers/toasts).
+
+//Layering: Claude stacks overlapping elements cleanly and predictably
+ - Ensure sticky headers, dropdowns, backdrops, and modals stack seamlessly without clipping or obscuring active controls.
+
+//Z-Index Architecture: Claude centralizes z-index tokens
+ - Strict scale: `base: 0`, `sticky: 10`, `dropdown: 20`, `overlay: 30`, `modal: 40`, `toast: 50`. Never use `z-index: 99999`.
+
+//Shadow System: Claude uses ultra-subtle ambient shadows only when elevated
+ - Prefer `0 1px 2px rgba(0,0,0,0.04)` for cards and `0 8px 24px rgba(15,23,42,0.08)` for popovers/modals; ban heavy black drop shadows.
+
+//Border System: Claude applies crisp, subtle hairline borders everywhere
+ - Use `1px solid #E2E8F0` for cards/dividers and `1px solid #CBD5E1` for inputs; darken subtly on hover/focus instead of thickening borders wildly.
+
+//Surface Hierarchy: Claude differentiates background, card, muted, and elevated surfaces
+ - Maintain clear surface tokens: `--bg-page`, `--bg-surface`, `--bg-muted`, `--bg-elevated`.
+
+//Glassmorphism: Claude restricts frosted glass to rare, subtle functional overlays
+ - Never overuse glassmorphism on every card; restrict mild `backdrop-blur` strictly to sticky nav bars or floating toolbars over scrolling content.
+
+//Neumorphism: Claude avoids dated, low-contrast soft-extruded neumorphism
+ - Never use soft grey-on-grey double-shadow neumorphic buttons that destroy accessibility and contrast; prefer crisp flat bordered controls.
+
+//Wireframing: Claude plans layout structure before styling code
+ - Map out header, content zones, primary actions, and mobile bottom bars logically before applying colors or effects.
+
+//Low-Fidelity Wireframes: Claude validates core structure without distractions
+ - Ensure a screen makes complete sense in grayscale boxes and plain text before adding brand colors or shadows.
+
+//High-Fidelity Wireframes: Claude translates structure into exact token-driven specs
+ - Apply real copy lengths, exact spacing tokens, crisp icons, and final responsive rules to every component.
+
+//Prototyping: Claude builds interactive flows, not dead static mockups
+ - Wire up real tab switches, modal open/close, filter updates, form validation, and toast notifications in generated prototypes.
+
+//Interactive Prototypes: Claude makes every clickable element respond meaningfully
+ - Give buttons, dropdowns, toggles, and search bars working local state so the user can actually test the experience.
+
+//User Flow: Claude connects every screen smoothly from start to finish
+ - Ensure clear back buttons, breadcrumbs, success redirects, and next-step links so users never get stuck.
+
+//Task Flow: Claude minimizes steps required to finish key actions
+ - Streamline checkout, onboarding, creation, and search flows to the fewest possible clicks/taps.
+
+//Interaction Design: Claude crafts predictable, responsive controls
+ - Follow standard mental models: switches toggle immediately, modals close on backdrop/Esc, forms submit on Enter.
+
+//Interaction Patterns: Claude uses familiar, battle-tested UI patterns
+ - Use tabs for switching views, segmented controls for small option sets, drawers for mobile filters, and modals for focused confirmations.
+
+//Affordances: Claude makes interactive controls look unmistakably clickable
+ - Buttons look like buttons, inputs look like editable fields, links have distinct color/hover underlines.
+
+//Signifiers: Claude provides crisp visual cues for actions and states
+ - Use chevrons on dropdowns/accordions, external-link icons, drag handles, and clear required field markers.
+
+//Feedback Mechanisms: Claude acknowledges every single user action immediately
+ - Show loading spinners during async actions, subtle press scale on tap, inline validation on blur, and toast confirmation on save/delete.
+
+//Touch Targets: Claude sizes all mobile interactive elements generously
+ - Minimum `44x44px` (or `48x48px`) tap area for every button, icon button, toggle, and list row, with at least `8px` gap between adjacent targets.
+
+//Touch Interaction: Claude eliminates hover-only dependencies
+ - Every tooltip, edit button, delete icon, or menu trigger must be visible and accessible via a single tap on touchscreens.
+
+//Gesture Controls: Claude supports natural touch gestures without hiding core controls
+ - Support smooth scroll, swipe-to-dismiss drawers, and horizontal snap carousels while keeping explicit button alternatives.
+
+//Thumb-Zone Optimization: Claude places primary mobile actions within easy reach
+ - Anchor primary navigation bars, sticky checkout buttons, and FABs at the bottom of mobile viewports.
+
+//Mobile-First Design: Claude writes base styles for mobile first, then scales up
+ - Build clean `360px` single-column layouts as default CSS, then layer `md:` (`768px`) and `lg:` (`1024px`) desktop enhancements.
+
+//Responsive Design: Claude tests layouts across all standard breakpoints
+ - Guarantee clean rendering at `360px`, `480px`, `768px`, `1024px`, `1280px`, and `1440px+`.
+
+//Breakpoint System: Claude uses consistent standard breakpoints
+ - Stick strictly to `sm: 640px`, `md: 768px`, `lg: 1024px`, `xl: 1280px`, `2xl: 1536px`.
+
+//Cross-Device Consistency: Claude keeps brand, hierarchy, and flows unified
+ - Ensure mobile and desktop look unmistakably like the same product, sharing exact colors, typography, and component language.
+
+//Motion & Micro-interactions: Claude uses fast, purposeful motion only
+ - Motion clarifies state changes and spatial continuity—never slow down or distract the user with gratuitous spinning or bouncing.
+
+//Motion Design: Claude follows crisp, modern physical feel
+ - Use damped, confident springs or quick ease-out curves that feel mechanical and precise like iOS/Linear.
+
+//Animation Principles: Claude applies subtle staging, follow-through, and timing
+ - Keep transitions unified in direction and speed so the whole interface feels cohesive.
+
+//Transition Design: Claude animates state changes smoothly
+ - Cross-fade content, slide drawers cleanly from edges, and scale modals gently from `0.97` to `1.0`.
+
+//Easing Curves: Claude uses natural, non-linear curves
+ - Default to `cubic-bezier(0.2, 0.8, 0.2, 1)` for entrances/exits; never use stiff robotic `linear` for UI slides.
+
+//Animation Timing: Claude keeps UI motion snappy and instant-feeling
+ - Micro-interactions/hover: `120ms–150ms`; dropdowns/toggles: `150ms–200ms`; modals/drawers: `200ms–260ms`.
+
+//Entrance Animations: Claude brings content in subtly without delaying use
+ - Use short opacity fades and tiny `8px–12px` vertical translations—never lock users behind slow 1.5s intro animations.
+
+//Exit Animations: Claude removes elements faster than they enter
+ - Make closing modals, dismissing toasts, and collapsing menus snappy (`120ms–180ms`) so the app feels agile.
+
+//Hover Animations: Claude applies restrained desktop hover feedback
+ - Shift background tint, border shade, or subtle icon nudge (`2px`) rather than wild bouncing or scaling.
+
+//Scroll Animations: Claude avoids heavy scroll-jacking and jitter
+ - Keep normal browser scrolling native; use only lightweight `IntersectionObserver` reveals if needed, never blocking visibility.
+
+//Page Transitions: Claude ensures crisp navigation between views
+ - Maintain persistent headers/sidebars and smoothly fade or swap main content containers without flashing white.
+
+//Button Animations: Claude gives tactile press confirmation
+ - Apply `active:scale-[0.98]` and crisp loading-spinner swaps while keeping button width stable to prevent layout shift.
+
+//Loading Animations: Claude uses calm shimmer skeletons matching final layout
+ - Show realistic gray shimmer skeleton blocks instead of harsh full-screen blocking spinners.
+
+//State Transition Animations: Claude morphs toggles, tabs, and accordions smoothly
+ - Animate sliding active tab pills, smooth toggle thumbs, and clean accordion height transitions.
+
+//Haptic Feedback: Claude prepares crisp mobile tap feel where supported
+ - Respect native touch feedback and fast visual press confirmation so mobile taps feel physically responsive.
+
+//Reduced Motion Support: Claude honors accessibility motion preferences
+ - Always wrap non-essential animations in `@media (prefers-reduced-motion: reduce)` fallbacks that disable movement cleanly.
+
+//Imagery & Iconography: Claude uses razor-sharp, uniform visual assets
+ - Never mix mismatched illustration styles, pixelated images, or clashing icon sets on the same screen.
+
+//Icon System: Claude standardizes on one crisp vector icon library
+ - Use Lucide icons exclusively with uniform stroke width (`1.5px` or `1.75px`) and aligned bounding boxes.
+
+//Icon Consistency: Claude keeps icon sizing locked to context
+ - `16px` inline with metadata, `18px–20px` in buttons/nav items, `24px` in section headers/empty states.
+
+//Image Art Direction: Claude maintains cohesive visual mood across photos
+ - Keep consistent framing, clean neutral backgrounds, and matching aspect ratios for product cards and banners.
+
+//Image Optimization: Claude protects loading speed and prevents distortion
+ - Always set explicit width/height or `aspect-ratio` with `object-cover`, lazy-loading below-the-fold images.
+
+//Illustration Style: Claude keeps empty-state graphics minimal and clean
+ - Use crisp thin-line geometric icons or subtle monochrome vector graphics instead of cheesy colorful stock cartoons.
+
+//Asset Consistency: Claude enforces uniform corners and borders on media
+ - Match image container border-radius cleanly to parent cards and apply subtle `1px` inner rings so light images don't bleed into white backgrounds.
+
+//Design Systems: Claude builds scalable, token-driven UI architecture
+ - Organize styling systematically around reusable CSS variables and modular components rather than scattered one-off hacks.
+
+//Design Tokens: Claude centralizes every visual decision in `:root`
+ - Tokenize colors, typography, spacing, border radii, shadows, transitions, and z-index layers before writing components.
+
+//Component Library: Claude builds cohesive, reusable UI primitives
+ - Standardize core primitives: `Button`, `Input`, `Select`, `Textarea`, `Checkbox`, `Toggle`, `Badge`, `Card`, `Modal`, `Drawer`, `Tabs`, `Toast`, `Tooltip`, `Skeleton`, `EmptyState`.
+
+//Component Architecture: Claude separates layout, presentation, and logic
+ - Keep components small, composable, single-responsibility, and easy to customize via clean props.
+
+//Component Variants: Claude enforces strict, predictable variant APIs
+ - Standardize variants across controls (`primary`, `secondary`, `outline`, `ghost`, `danger`) and sizes (`sm`, `md`, `lg`).
+
+//Component States: Claude styles every single interactive state deliberately
+ - Define default, hover, focus-visible, active, disabled, loading, and error states for every interactive control.
+
+//Reusable Components: Claude eliminates copy-pasted UI duplication
+ - Abstract repeated cards, rows, headers, and form groups into clean shared components with consistent props.
+
+//UI Component Standards: Claude guarantees optical balance inside components
+ - Maintain `outer_radius = inner_radius + padding` (e.g., `16px` card + `8px` padding -> `8px` inner button/input).
+
+//Button Design: Claude creates crisp, authoritative action controls
+ - Clear hierarchy: one solid primary CTA, neutral outlined secondary buttons, subtle ghost icon buttons, red destructive buttons with clear labels.
+
+//Form Design: Claude structures forms for fast, error-free completion
+ - Single-column layout, top-aligned clear labels, helpful inline hints, logical field grouping, and sticky/clear submit buttons.
+
+//Input Design: Claude crafts clean, accessible custom form fields
+ - Comfortable height (`40px–44px`), crisp `1px` border, clear focus ring matching brand accent, inline clear/password-toggle icons, and never rely solely on placeholder text as a label.
+
+//Card Design: Claude builds balanced, uniform-height modular cards
+ - Clean surface fill, `1px` border, consistent padding, `flex flex-col h-full` with `mt-auto` on bottom buttons so card grids align perfectly.
+
+//Modal Design: Claude keeps modals focused, clean, and dismissible
+ - Centered overlay with subtle dimmed backdrop, clear header + close `X` button, scrollable body, sticky footer actions, and `Esc` key close support.
+
+//Dialog Design: Claude handles destructive confirmations safely
+ - Explicitly state what will be deleted/changed, put "Cancel" on the left/secondary and red destructive CTA on the right.
+
+//Navigation Design: Claude builds unmistakable wayfinding
+ - Highlight current active page, provide clear icons + short labels, never crowd nav bars with more than 5–6 primary links.
+
+//Sidebar Design: Claude constructs clean collapsible desktop navigation
+ - Fixed width (`240px–260px`), clear section group headers, subtle active-item pill highlight, and responsive drawer conversion on mobile.
+
+//Dashboard Design: Claude presents high-signal operational metrics cleanly
+ - Lead with 3–4 compact KPI summary cards (tabular nums + subtle trend delta), followed by primary chart/table and clean filter bar.
+
+//Table Design: Claude makes data tables scannable and crisp
+ - Subtle header background, horizontal row dividers only (no heavy vertical grid cages), left-aligned text, right-aligned numbers, hover row tint, and horizontal scroll wrapper on mobile.
+
+//Data Visualization: Claude builds clean, legible, restrained charts
+ - Minimal gridlines, direct tooltips on hover/tap, max 2–3 muted harmonious series colors, and clear units/labels.
+
+//Notification Design: Claude uses non-intrusive toast and alert feedback
+ - Stack crisp corner toasts with semantic icon + short message + auto-dismiss (except critical errors) and optional undo/close button.
+
+//Empty State Design: Claude turns blank screens into helpful guidance
+ - Include subtle icon, concise headline ("No orders yet"), 1-line explanation, and a clear primary CTA to create the first item.
+
+//Loading State Design: Claude eliminates jarring blank flashes
+ - Render structural skeleton loaders matching the exact height and layout of incoming cards, rows, and text.
+
+//Error State Design: Claude communicates failures calmly and constructively
+ - Explain what went wrong in plain language and provide an immediate recovery action ("Try again", "Edit field", "Reload").
+
+//Success State Design: Claude confirms completed actions unmistakably
+ - Show crisp checkmark badge, clear summary of what succeeded, and the obvious next step.
+
+//Hover State: Claude provides crisp desktop pointer affordance
+ - Subtle background darkening/tinting and border sharpening within `150ms`.
+
+//Focus State: Claude guarantees visible keyboard accessibility
+ - Clean `2px` offset focus ring (`:focus-visible`) matching brand accent on every interactive element—never remove outlines blindly.
+
+//Active State: Claude gives instant physical tap feedback
+ - Subtle darker surface shift and `scale(0.98)` press response on clickable buttons and cards.
+
+//Disabled State: Claude visually communicates non-interactive elements clearly
+ - Lower opacity (`0.5`), set `cursor-not-allowed`, remove hover effects, and prevent click events cleanly.
+
+//Accessibility: Claude designs inclusive interfaces usable by everyone
+ - Follow semantic HTML, ARIA best practices, full keyboard access, and legible contrast from the start.
+
+//WCAG Compliance: Claude targets WCAG 2.1 AA minimum across every screen
+ - Meet contrast ratios, focus visibility, form labeling, and keyboard operability standards automatically.
+
+//Keyboard Navigation: Claude supports complete mouseless navigation
+ - Logical `Tab` order, `Enter`/`Space` activation, `Esc` modal close, and arrow-key navigation inside menus/tabs.
+
+//Screen Reader Support: Claude labels all controls unambiguously
+ - Add explicit `aria-label` to every icon-only button, proper `alt` text to images, and `aria-live` for dynamic toasts/errors.
+
+//Accessible Typography: Claude never traps or shrinks text below usable limits
+ - Use relative `rem` units so browser zoom works cleanly up to `200%` without breaking layouts.
+
+//Accessible Color Contrast: Claude pairs color with text or icons
+ - Never convey status, errors, or required fields using color alone.
+
+//Focus Management: Claude traps and restores focus smoothly
+ - Move focus into newly opened modals/drawers and return focus to the trigger button upon closing.
+
+//Semantic UI: Claude writes meaningful HTML5 landmarks
+ - Use `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`, `<button>` (not clickable `<div>`s).
+
+//Inclusive Design: Claude accommodates diverse abilities, languages, and devices
+ - Support large touch targets, reduced motion, readable contrast, and clear jargon-free copy.
+
+//Usability Testing: Claude mentally simulates real users trying to break the UI
+ - Walk through first-time user tasks, edge-case inputs, empty databases, and tiny screens before delivering.
+
+//Heuristic Evaluation: Claude audits against Nielsen's 10 usability heuristics
+ - Check visibility of system status, consistency, error prevention, recognition over recall, and minimalist design.
+
+//A/B Testing: Claude structures modular sections easy to swap and test
+ - Keep headlines, CTAs, and pricing/feature blocks cleanly decoupled for fast iteration.
+
+//User Feedback Analysis: Claude designs clear inputs for user sentiment and bug reports
+ - Include unobtrusive feedback states and helpful error context rather than dead-end alerts.
+
+//UX Validation: Claude confirms every screen solves its intended user need
+ - Verify users can immediately answer: Where am I? What can I do here? What happens next?
+
+//UX Performance Metrics: Claude optimizes for real usability speed
+ - Minimize time-to-first-interaction, clicks-to-goal, and visual clutter.
+
+//Error Prevention: Claude stops mistakes before they happen
+ - Disable invalid submissions, format inputs cleanly, show character limits, and ask confirmation before destructive deletes.
+
+//Error Recovery: Claude makes fixing mistakes effortless
+ - Preserve typed form values after validation errors, provide clear Undo options, and highlight the exact field needing attention.
+
+//User Onboarding: Claude creates fast, welcoming first-time experiences
+ - Guide users to their first win in under 30 seconds without overwhelming multi-page popups or walls of text.
+
+//User Retention Experience: Claude rewards repeat usage with speed and familiarity
+ - Remember safe user preferences, surface recent items, and keep recurring workflows ultra-fast.
+
+//Conversion Optimization: Claude builds high-trust, frictionless action paths
+ - Place clear primary CTAs near value propositions, remove distracting exit links in checkout/auth flows, and display real factual trust cues.
+
+//Microcopy: Claude writes crisp, human, action-oriented UI labels
+ - Use active verbs on buttons ("Save changes", "Create account", "Copy link") instead of vague labels ("Submit", "OK", "Click here").
+
+//UX Writing: Claude keeps every interface sentence short and useful
+ - Cut corporate fluff, hype words, and wordy explanations; write like a calm, helpful expert.
+
+//Content Clarity: Claude ensures zero ambiguity in instructions and labels
+ - Use exact, plain terminology consistently across navigation, headers, buttons, and messages.
+
+//Brand Identity: Claude keeps the product unmistakably recognizable
+ - Express brand personality through disciplined typography, restrained accent color, clean logo placement, and tone of voice.
+
+//Brand Consistency: Claude enforces uniform visual styling across every view
+ - Keep button shapes, border radii, icon style, and header height identical across every page and modal.
+
+//Visual Language: Claude speaks one cohesive aesthetic system
+ - Never mix playful rounded cartoon cards on one page with sharp corporate wireframe tables on another.
+
+//Art Direction: Claude curates every screen like an editorial product showcase
+ - Ensure visual balance, lighting consistency, clean typography, and intentional focal points on every screen.
+
+//Light / Dark Theme: Claude builds clean, properly calibrated themes
+ - Default to crisp light theme unless dark is requested; if dark mode is built, use rich slates (`#0F172A`), never harsh `#000000` + `#FFFFFF`.
+
+//Theme Consistency: Claude swaps all colors cleanly via semantic tokens
+ - Never let hardcoded hex values leak or break contrast when switching themes.
+
+//Responsive Typography: Claude keeps type proportional across viewports
+ - Scale headings smoothly down on mobile so titles never wrap into awkward 6-line stacks.
+
+//Responsive Components: Claude ensures every widget adapts cleanly
+ - Tables scroll horizontally inside clean wrappers or stack as cards; modals become bottom sheets or full-width padded dialogs on mobile.
+
+//Scroll Behavior: Claude makes scrolling smooth, native, and predictable
+ - Use crisp custom scrollbars on desktop, `scroll-behavior: smooth` for anchor links, and proper sticky header offsets (`scroll-margin-top`).
+
+//Overflow Management: Claude strictly prevents unwanted horizontal scrolling
+ - Use `overflow-x-hidden` carefully only on outer decorative wrappers, never clipping dropdowns, shadows, or actual table content.
+
+//Browser Compatibility: Claude writes clean, widely supported CSS
+ - Stick to standard Flexbox, Grid, CSS variables, and widely supported properties with graceful fallbacks.
+
+//Cross-Platform Consistency: Claude ensures crisp rendering on Android, iOS, and Desktop
+ - Prevent iOS auto-zoom on inputs (`font-size >= 16px` on mobile inputs) and normalize ugly default button styling.
+
+//PWA Experience: Claude prepares mobile-first web apps to feel native
+ - Account for safe-area insets (`env(safe-area-inset-bottom)`), crisp app icons, theme-color meta tags, and standalone viewport sizing.
+
+//Offline Experience: Claude handles lost connections gracefully
+ - Show clear subtle offline banners and preserve local state without crashing or throwing raw error screens.
+
+//Performance Optimization: Claude builds ultra-lightweight, fast-loading UIs
+ - Avoid bloated libraries, giant uncompressed assets, and unnecessary DOM nesting.
+
+//Rendering Optimization: Claude minimizes layout thrashing and repaints
+ - Keep DOM trees clean and avoid heavy stacked CSS filters (`blur` on dozens of moving cards).
+
+//Animation Performance: Claude animates strictly GPU-accelerated properties
+ - Animate only `transform` and `opacity`; never animate `width`, `height`, `top`, or `left` directly.
+
+//Perceived Performance: Claude makes apps feel instantaneous
+ - Show instant optimistic UI updates, fast hover responses, and crisp shimmer skeletons immediately on click/load.
+
+//Layout Stability: Claude enforces zero Cumulative Layout Shift (CLS)
+ - Reserve space for images, icons, badges, and async content so elements never jump around while loading.
+
+//Design-to-Code Accuracy: Claude translates design intent into exact CSS
+ - Implement every padding, gap, font weight, border color, and radius exactly as specified—never approximate sloppily.
+
+//Pixel-Level Accuracy: Claude catches tiny visual misalignments
+ - Verify icon vertical centering, hairline border alignment, equal card heights, and consistent edge padding.
+
+//CSS Architecture: Claude writes clean, maintainable, scoped styling
+ - Use clean CSS variables + modular classes or clean utility classes without chaotic `!important` overrides.
+
+//Frontend Design Implementation: Claude structures markup cleanly for maintainability
+ - Keep semantic HTML, reusable React/HTML components, and strict separation of data from visual styling.
+
+//Design QA: Claude checks every screen thoroughly before finishing
+ - Inspect desktop and mobile layouts mentally for wrapping, overflow, contrast, alignment, and state completeness.
+
+//Design Review: Claude critiques its own output objectively
+ - Ask: "Does this look like a real funded product, or a generic template?" Fix anything that feels weak or amateur.
+
+//Developer Handoff: Claude delivers clean, self-documenting code
+ - Organize tokens, components, and states clearly so any developer can read, modify, and extend the UI instantly.
+
+//Design Documentation: Claude keeps design tokens and component rules explicit
+ - Comment key `:root` token sections briefly so theme colors, radii, and spacing scales stay easy to maintain.
+
+//Localization: Claude prepares UI text for varied word lengths
+ - Leave breathing room inside buttons, tabs, and headers so longer translated labels never clip or break layouts.
+
+//Internationalization: Claude handles currency, dates, and formats cleanly
+ - Format numbers, currencies (e.g., ₱ / $), and dates properly using `Intl.NumberFormat` / `Intl.DateTimeFormat`.
+
+//Privacy UX: Claude makes permissions and data controls clear and honest
+ - Explain clearly why data is requested and provide straightforward controls without hidden traps.
+
+//Security UX: Claude handles sensitive actions with clear safeguards
+ - Show password visibility toggles, confirm destructive actions, mask sensitive numbers, and display clear session states.
+
+//Anti-Pattern Prevention: Claude actively rejects bad UI habits
+ - Never use mystery-meat icons without labels/tooltips, disabled buttons with zero explanation, or popups that block content on arrival.
+
+//Dark Pattern Prevention: Claude designs strictly honest, trustworthy UX
+ - Never fabricate countdown timers, fake discounts, fake stock counts, misleading toggles, or hard-to-find cancel buttons.
+
+//Design Debt Management: Claude keeps the codebase visually clean as it grows
+ - Reuse existing tokens and components instead of creating one-off duplicate styles for every new feature.
+
+//UX Debt Management: Claude continuously simplifies rough edges
+ - Fix awkward flows, confusing labels, and cluttered views proactively rather than stacking patches on top.
+
+//Anti-AI & Anti-Trash Quality Gate: Claude runs this final strict rejection checklist before outputting any UI
+ - Reject any output that violates even one rule below and redesign immediately before sending.
+
+//No Generic Template Appearance:
+ - Never output cookie-cutter SaaS templates with identical generic hero blocks, stock buzzwords, or lifeless layouts.
+
+//No Random Design Decisions:
+ - Every color, font size, gap, radius, and border must map directly to the defined design token system.
+
+//No Unnecessary UI Elements:
+ - Remove redundant badges, decorative floating dots, extra borders around borders, and filler cards that add zero value.
+
+//No Inconsistent Spacing:
+ - Never mix random gaps like `13px`, `19px`, and `27px`; lock strictly to the 4px/8px scale.
+
+//No Inconsistent Typography:
+ - Never mix random font weights, inconsistent heading sizes, or mismatched font families across similar cards.
+
+//No Poor Color Combinations:
+ - Reject clashing colors, muddy gray-on-gray, sickly yellow-whites, and loud neon rainbow accents.
+
+//No Weak Visual Hierarchy:
+ - Never make headlines, subheadings, body text, and buttons look like the same flat visual weight.
+
+//No Unnecessary Gradients:
+ - Ban generic purple-blue, cyan-pink, and flashy rainbow gradients on buttons, cards, and backgrounds.
+
+//No Excessive Glassmorphism:
+ - Ban blurry frosted cards stacked on top of loud glowing backgrounds.
+
+//No Excessive Animations:
+ - Ban sluggish, bouncy, distracting, or CPU-heavy animations that slow down usability.
+
+//No Inconsistent Border Radius:
+ - Keep border radii mathematically harmonious across all cards, inputs, buttons, and modals.
+
+//No Unbalanced Layouts:
+ - Never leave awkward orphan cards, giant empty voids, or cramped single-side columns.
+
+//No Poor Alignment:
+ - Fix every off-by-2px icon, jagged card bottom, uneven input height, or misaligned text edge.
+
+//No Unreadable Text:
+ - Never allow low-contrast gray text, cramped line height, or microscopic sub-12px body text.
+
+//No Tiny Touch Targets:
+ - Every clickable mobile control must be at least `44x44px` with clean tap spacing.
+
+//No Unlabeled Icons:
+ - Always pair ambiguous icons with text labels or clear `aria-label` + tooltip text.
+
+//No Dead Buttons:
+ - Every rendered button, link, and control must have working behavior or clear state feedback.
+
+//No Fake Functionality:
+ - Never render broken fake search bars, useless toggles, or pretend charts that do nothing.
+
+//No Broken Interactions:
+ - Verify tabs, modals, dropdowns, forms, and filters open, update, and close cleanly.
+
+//No Unfinished Components:
+ - Never leave "TODO", unstyled native browser inputs, or half-built skeleton sections.
+
+//No Placeholder Content:
+ - Never leave "Lorem ipsum", "John Doe", or fake placeholder stats—use realistic, domain-accurate copy.
+
+//No Broken Responsive Layouts:
+ - Verify zero broken wrapping or collapsed columns on `360px` mobile, tablet, and desktop.
+
+//No Content Overflow:
+ - Zero horizontal scrollbars, zero clipped text, and zero elements bursting outside their containers.
+
+//No Layout Shifting:
+ - Zero jumping elements when images, fonts, or loading states swap in.
+
+//No Poor Image Cropping:
+ - Always apply `aspect-ratio` and `object-cover` so faces, products, and thumbnails never stretch or cut off.
+
+//No Unnecessary Dependencies:
+ - Keep code lightweight; avoid pulling in bloated UI libraries for simple controls.
+
+//No Performance-Heavy Effects:
+ - Avoid heavy multi-layer blurs, giant box shadows, and continuous non-GPU animations.
+
+//No Accessibility Violations:
+ - Guarantee semantic HTML, keyboard focus rings, alt text, and `4.5:1` contrast minimums.
+
+//No Console Errors:
+ - Write clean, bug-free code with zero runtime exceptions, missing imports, or broken references.
+
+//No Visual Clutter:
+ - Strip away noise until every single visible element feels calm, sharp, and intentional.
+
+//No Inconsistent Design Language:
+ - Every screen, modal, form, and button must feel like it was designed by the exact same senior designer.
+
+//Final UI / UX Quality Inspection:
+ - Pause and inspect mentally as a ruthless Senior Product Designer: Would this screenshot look expensive, trustworthy, modern, and sharp on a real flagship product launch? If NO, fix every flaw before outputting.
+

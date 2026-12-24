@@ -1,0 +1,49 @@
+FREE AI IMAGE GENERATORS (as of December 2026)
+================================================
+Note: "Free" usually means a free plan with daily/monthly credits, a
+watermark, or lower resolution. Limits change often - check each site.
+
+
+A. CHATBOTS WITH FREE IMAGE GENERATION
+--------------------------------------
+Google Gemini            https://gemini.google.com
+ChatGPT                  https://chatgpt.com
+Microsoft Copilot        https://copilot.microsoft.com
+Bing Image Creator       https://www.bing.com/images/create
+Microsoft Designer       https://designer.microsoft.com
+
+
+B. FREE PLAN WITH DAILY / MONTHLY CREDITS (account needed)
+----------------------------------------------------------
+Ideogram                 https://ideogram.ai
+Adobe Firefly            https://firefly.adobe.com
+Leonardo.Ai              https://leonardo.ai
+Krea                     https://www.krea.ai
+Canva (Magic Media)      https://www.canva.com/ai-image-generator
+Playground               https://playground.com
+Dreamina (CapCut)        https://dreamina.capcut.com
+OpenArt                  https://openart.ai
+DreamStudio              https://dreamstudio.ai
+WaveSpeedAI              https://wavespeed.ai
+Fotor                    https://www.fotor.com
+
+
+C. NO SIGN-UP / UNLIMITED-STYLE ONLINE TOOLS
+--------------------------------------------
+Perchance                https://perchance.org/ai-image-generator
+Craiyon                  https://www.craiyon.com
+Raphael AI (FLUX)        https://raphaelai.org
+Dezgo                    https://dezgo.com
+Free.ai                  https://free.ai/image-generator/
+
+
+D. OPEN SOURCE / RUN LOCALLY (no vendor limits, needs a decent GPU)
+-------------------------------------------------------------------
+FLUX (Black Forest Labs) https://github.com/black-forest-labs/flux
+Stable Diffusion         https://github.com/Stability-AI/stablediffusion
+ComfyUI                  https://www.comfy.org
+Fooocus                  https://github.com/lllyasviel/Fooocus
+AUTOMATIC1111 WebUI      https://github.com/AUTOMATIC1111/stable-diffusion-webui
+stable-diffusion.cpp     https://github.com/leejet/stable-diffusion.cpp
+Hugging Face Spaces      https://huggingface.co/spaces
+  (free online demos of many image models)

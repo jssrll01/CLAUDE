@@ -1,0 +1,3015 @@
+//RULES — FILE 2 (DESIGN, ANIMATION, MOTION & INTERACTIVITY)
+ - Select With Restraint (Never Stack Everything)
+ - Match the Project's Brand & Purpose
+ - GPU-Only Motion Discipline
+ - Respect Reduced Motion Always
+ - Mobile-First Performance (360px+)
+ - Zero AI-Slop Visuals
+ - One Cohesive Motion Language
+ - Purposeful Micro-Interactions Only
+ - Scope Hover to Pointer Devices
+ - Preserve Accessibility & Readability
+ - Zero Layout Shift & Zero Dead Controls
+ - Reference Only — File 1 Always Overrides
+
+//Select With Restraint (Never Stack Everything):
+ - Pull only the specific design elements, animations, motion types, and interactions that directly improve usability or visual clarity.
+ - Never cram multiple flashy effects onto one card, section, or page—calm restraint always looks more expensive than clutter.
+
+//Match the Project's Brand & Purpose:
+ - Admin dashboards, POS tools, and utilities: crisp, fast, minimal motion (`120ms–180ms`), solid surfaces, high contrast.
+ - Portfolios, landing pages, and editorial sites: refined pacing (`240ms–400ms`), intentional typography, restrained scroll reveals.
+ - Consumer/marketplace apps: snappy tactile feedback (`150ms–220ms`), smooth drawers/tabs, instant state confirmation.
+
+//GPU-Only Motion Discipline:
+ - Animate exclusively `transform` and `opacity` (and lightweight `clip-path` only when genuinely needed).
+ - Never animate `width`, `height`, `top`, `left`, `margin`, or heavy `box-shadow` loops that trigger layout thrashing or mobile frame drops.
+
+//Respect Reduced Motion Always:
+ - Wrap non-essential transitions and scroll animations inside `@media (prefers-reduced-motion: reduce)`.
+ - Ensure every interface remains 100% readable and functional even when all motion is disabled.
+
+//Mobile-First Performance (360px+):
+ - Design, size, and test motion and interactivity on small mobile viewports first (`360px` width, `44x44px` touch targets, `16px` minimum input font size).
+ - Never rely on heavy continuous canvas/WebGL/particle loops that drain phone batteries or stutter in mobile browsers.
+
+//Zero AI-Slop Visuals:
+ - Ban default purple-blue gradients, glowing neon orbs, glassmorphism spam, rainbow buttons, fake traffic-light dots, and cookie-cutter 3-column icon rows.
+ - Favor solid honest surfaces, hairline borders, disciplined spacing, and authentic typography pairings.
+
+//One Cohesive Motion Language:
+ - Reuse shared timing curves (e.g., entrance `cubic-bezier(0.2, 0.8, 0.2, 1)`, exit `cubic-bezier(0.4, 0, 1, 1)`) and consistent travel distances (`8px–12px`) across the entire app.
+ - Always make exit animations noticeably faster (`120ms–160ms`) than entrance animations (`180ms–260ms`).
+
+//Purposeful Micro-Interactions Only:
+ - Every animation must communicate feedback, hierarchy, spatial direction, or loading status—never animate just to prove it can move.
+ - Stop looping indicators the moment loading finishes or when scrolled offscreen.
+
+//Scope Hover to Pointer Devices:
+ - Wrap hover lift, underline, and image-zoom effects inside `@media (hover: hover)` so touch taps never get stuck in phantom hover states.
+
+//Preserve Accessibility & Readability:
+ - Never sacrifice color contrast, keyboard navigation, visible `:focus-visible` rings, screen reader labels, or readable line length for visual style.
+ - Never block core reading behind slow typewriter effects or permanently hide sections at `opacity: 0`.
+
+//Zero Layout Shift & Zero Dead Controls:
+ - Lock aspect ratios on images/media, match skeleton loader dimensions to real content, and avoid jumping elements on hover or load.
+ - Every interactive element must respond visibly and execute a real action (or display a clear disabled state).
+
+//Reference Only — File 1 Always Overrides:
+ - This file is a creative toolbox, never a mandatory checklist.
+ - Whenever a visual or motion idea conflicts with File 1's security rules, terminal workflow, truncation prevention, or user-approved add-ons, File 1 wins immediately.
+
+
+//GOAL
+ - Help Claude consistently craft clean, distinct, and genuinely engaging frontend interfaces that look engineered by a senior product designer—not generated from a generic AI template.
+ - Keep every design, animation, motion, and interaction choice purposeful: fast on mobile (`360px`+), accessible, GPU-smooth (`transform` and `opacity`), and proportional to the app's real brand and user flow.
+ - Eliminate boring, stiff, or lifeless screens through restrained, tactile micro-interactions and cohesive visual hierarchy without sacrificing speed, readability, or usability.
+ - Maintain a reusable, scalable reference foundation that complements File 1's mandatory security, coding workflow, anti-AI-slop, and truncation-prevention rules.
+
+//PURPOSE
+ - Serve as a comprehensive, real-world visual, motion, and interactivity reference library so frontend interfaces feel alive, intentional, cohesive, and human-crafted—never flat, boring, robotic, or AI-slop.
+ - Give Claude a broad vocabulary of design elements, animation types, motion behaviors, and interaction patterns to pull from selectively based on what fits each project's real purpose, brand tone, and target device.
+ - Bridge the gap between clean utility and engaging polish: fast load times, 60fps mobile responsiveness (360px+), crisp micro-interactions, and purposeful motion without visual clutter or gimmicks.
+ - Prevent repetitive "template" output by encouraging varied layouts, grounded color systems, disciplined typography, and natural physical movement tailored to the specific app being built.
+
+//NOTICE — REFERENCE USAGE ONLY (NOT MANDATORY)
+ - Treat File 2 (Design Elements, Animation Types, Motion Types, and Interactivity Types) strictly as a **reference catalog and creative toolbox**, not a mandatory checklist.
+ - Never force every element, animation, motion, or interaction into a single project.
+ - Select **only** the specific patterns that genuinely fit the project's purpose, brand tone, screen size, and user flow.
+ - Prioritize simplicity, speed, clarity, and real-world polish over stacking unnecessary effects.
+ - Security rules, terminal workflow rules, truncation prevention, and anti-AI-slop standards remain **mandatory**; items in this reference catalog are **optional** and chosen with judgment.
+ - When unsure, choose fewer, sharper, well-executed interactions over busy or bloated ones.
+
+//TYPOGRAPHY
+ - Font Family
+ - Font Size
+ - Font Weight
+ - Font Style
+ - Font Width
+ - Font Height
+ - Font Color
+ - Font Opacity
+ - Font Alignment
+ - Font Decoration
+ - Font Transformation
+ - Font Variant
+ - Font Stretch
+ - Font Kerning
+ - Font Smoothing
+ - Font Rendering
+ - Font Feature Settings
+ - Font Variation Settings
+ - Line Height
+ - Letter Spacing
+ - Word Spacing
+ - Text Indentation
+ - Text Wrapping
+ - Text Overflow
+ - Text Alignment
+ - Text Justification
+ - Text Direction
+ - Text Orientation
+ - Text Shadow
+ - Text Stroke
+ - Text Fill
+ - Text Emphasis
+ - Text Underline
+ - Text Overline
+ - Text Strikethrough
+ - Text Decoration Thickness
+ - Text Decoration Style
+ - Text Decoration Color
+ - Text Decoration Offset
+ - Text Transform
+ - Text Clamping
+ - Text Ellipsis
+ - Text Selection
+ - Text Highlighting
+ - Text Rendering
+ - Text Balance
+ - Text Pretty Wrapping
+ - Hyphenation
+ - Word Breaking
+ - Whitespace Handling
+ - Tabular Numerals (prices, tables, counters, timers)
+ - Optical Sizing
+ - Hanging Punctuation
+ - Drop Caps (editorial only)
+ - Small Caps (restrained legal/meta only)
+ - Baseline Grid Alignment
+ - Modular Type Scale (12, 13, 14, 15, 16, 18, 20, 24, 32, 40, 48px)
+
+//FONT CATEGORIES & AUTHENTIC PAIRINGS
+ - Sans Serif
+ - Serif
+ - Monospace
+ - Display
+ - Handwriting
+ - Script
+ - Slab Serif
+ - Geometric Sans
+ - Humanist Sans
+ - Grotesque Sans
+ - Neo-Grotesque Sans
+ - Variable Fonts
+ - Web Fonts
+ - System Fonts
+ - Custom Fonts
+ - Icon Fonts
+ - Font Fallbacks
+ - Font Pairing
+ - Font Hierarchy
+ - Font Loading
+ - Font Subsetting
+ - Clean Utility Pairing: Inter + JetBrains Mono (IDs/code/prices)
+ - Modern Product Pairing: Geist + Geist Mono
+ - Crisp SaaS Pairing: Plus Jakarta Sans + Inter
+ - Editorial Pairing: Newsreader / Source Serif 4 + Inter (articles/blogs only)
+ - Minimalist Commerce Pairing: DM Sans / Manrope + tabular-nums
+ - Native Zero-Latency Stack: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif
+ - Avoid Overused AI Defaults: never slap Instrument Serif on utilitarian dashboards or mix 3+ fonts
+
+//COLOR & SURFACE SYSTEMS
+ - Primary Color
+ - Secondary Color
+ - Tertiary Color
+ - Accent Color
+ - Neutral Color
+ - Background Color
+ - Surface Color
+ - Foreground Color
+ - Text Color
+ - Heading Color
+ - Muted Text Color
+ - Border Color
+ - Outline Color
+ - Shadow Color
+ - Icon Color
+ - Link Color
+ - Hover Color
+ - Active Color
+ - Focus Color
+ - Selected Color
+ - Disabled Color
+ - Success Color
+ - Warning Color
+ - Error Color
+ - Information Color
+ - Gradient Color
+ - Transparent Color
+ - Color Opacity
+ - Color Contrast
+ - Color Harmony
+ - Color Temperature
+ - Color Saturation
+ - Color Brightness
+ - Color Tint
+ - Color Shade
+ - Color Tone
+ - Color Mixing
+ - Color Interpolation
+ - Color Palette
+ - Color Tokens
+ - Semantic Colors
+ - Dark Mode Colors
+ - Light Mode Colors
+ - Authentic Palette Archetype (Clean White + Blue): #FFFFFF canvas, #F8FAFC surface, #E2E8F0 border, #0F172A ink, #475569 muted, #2563EB accent
+ - Authentic Palette Archetype (Warm Minimal): #FAF9F6 canvas, #FFFFFF card, #E7E5E4 border, #1C1917 ink, #57534E muted, #0F766E accent
+ - Authentic Palette Archetype (Crisp Slate Admin): #F1F5F9 canvas, #FFFFFF panel, #CBD5E1 input border, #0F172A ink, #64748B muted, #1D4ED8 accent
+ - Authentic Palette Archetype (True Dark Utility): #090D16 canvas, #0F172A surface, #1E293B border, #F8FAFC ink, #94A3B8 muted, #3B82F6 accent
+ - Authentic Semantic Pairs: Success (#ECFDF5/#065F46), Warning (#FFFBEB/#92400E), Error (#FEF2F2/#991B1B), Info (#EFF6FF/#1E40AF)
+ - 60-30-10 Rule: 60% neutral canvas, 30% structural ink/surfaces/borders, 10% primary accent
+ - Zero AI Slop Color: ban neon purple-indigo gradients, cyan-magenta glows, rainbow buttons, and murky stacked opacities
+
+//BACKGROUND
+ - Background Color
+ - Background Image
+ - Background Gradient
+ - Linear Gradient
+ - Radial Gradient
+ - Conic Gradient
+ - Mesh Gradient
+ - Gradient Overlay
+ - Background Size
+ - Background Position
+ - Background Repeat
+ - Background Attachment
+ - Background Clip
+ - Background Origin
+ - Background Blend Mode
+ - Background Opacity
+ - Background Pattern
+ - Background Texture
+ - Background Noise
+ - Background Blur
+ - Background Mask
+ - Background Shape
+ - Background Decoration
+ - Background Layering
+ - Background Image Overlay
+ - Background Transition
+ - Solid Flat Canvas (preferred default for trust & clarity)
+ - Subtle Tonal Band Shift (#FFFFFF alternating with #F8FAFC)
+ - Restrained Hairline Grid Pattern (very low opacity, technical docs/tools only)
+ - Clean Image Scrim (linear-gradient transparent to rgba(15,23,42,0.7) for white text over photos)
+
+//SPACING
+ - Margin
+ - Margin Top
+ - Margin Right
+ - Margin Bottom
+ - Margin Left
+ - Padding
+ - Padding Top
+ - Padding Right
+ - Padding Bottom
+ - Padding Left
+ - Gap
+ - Row Gap
+ - Column Gap
+ - Element Spacing
+ - Section Spacing
+ - Content Spacing
+ - Text Spacing
+ - Component Spacing
+ - Layout Spacing
+ - Inline Spacing
+ - Block Spacing
+ - Negative Margin
+ - Auto Margin
+ - Safe Area Spacing
+ - Responsive Spacing
+ - Spacing Scale (4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96px)
+ - Spacing Tokens
+ - Internal vs External Proximity (inner gap always visibly smaller than outer section gap)
+ - Mobile Gutter Standard (16px side padding on 360px phones)
+ - Section Rhythm Standard (48px–64px vertical spacing mobile; 72px–96px desktop)
+
+//SIZING & DIMENSIONS
+ - Width
+ - Height
+ - Min Width
+ - Max Width
+ - Min Height
+ - Max Height
+ - Fixed Width
+ - Fixed Height
+ - Fluid Width
+ - Fluid Height
+ - Auto Width
+ - Auto Height
+ - Fit Content
+ - Min Content
+ - Max Content
+ - Aspect Ratio
+ - Viewport Width
+ - Viewport Height
+ - Container Width
+ - Content Width
+ - Content Height
+ - Element Size
+ - Icon Size
+ - Font Size
+ - Border Width
+ - Outline Width
+ - Shadow Size
+ - Responsive Sizing
+ - Intrinsic Sizing
+ - Dynamic Sizing
+ - Relative Sizing
+ - Absolute Sizing
+ - Sizing Constraints
+ - Touch Target Minimum (44x44px clickable area on mobile)
+ - Reading Column Cap (60ch–70ch max-width)
+ - App Shell Cap (1280px–1440px max-width)
+ - Sidebar Width Standard (240px–260px desktop)
+ - Input & Button Heights (36px compact, 40px standard, 44px touch-friendly)
+
+//BORDERS & OUTLINES
+ - Border
+ - Border Width
+ - Border Style
+ - Border Color
+ - Border Opacity
+ - Border Radius
+ - Border Top
+ - Border Right
+ - Border Bottom
+ - Border Left
+ - Border Top Left Radius
+ - Border Top Right Radius
+ - Border Bottom Left Radius
+ - Border Bottom Right Radius
+ - Outline
+ - Outline Width
+ - Outline Style
+ - Outline Color
+ - Outline Offset
+ - Focus Outline
+ - Inner Border
+ - Outer Border
+ - Double Border
+ - Dashed Border
+ - Dotted Border
+ - Gradient Border
+ - Transparent Border
+ - Divider Line
+ - Separator Line
+ - Border Image
+ - Border Collapse
+ - Border Spacing
+ - Hairline Card Border (1px solid #E2E8F0)
+ - Input Border Progression (default #CBD5E1 -> hover #94A3B8 -> focus #2563EB)
+ - Radius Nesting Formula (outer_radius = inner_radius + padding)
+ - Disciplined Radius Scale (4px micro, 6px input/button, 8px–12px card/modal, 9999px true pills/avatars only)
+
+//SHADOWS & DEPTH
+ - Box Shadow
+ - Text Shadow
+ - Drop Shadow
+ - Inner Shadow
+ - Outer Shadow
+ - Ambient Shadow
+ - Contact Shadow
+ - Layered Shadow
+ - Soft Shadow
+ - Hard Shadow
+ - Colored Shadow
+ - Directional Shadow
+ - Shadow Blur
+ - Shadow Spread
+ - Shadow Offset X
+ - Shadow Offset Y
+ - Shadow Opacity
+ - Elevation
+ - Surface Elevation
+ - Depth
+ - Z-Index
+ - Stacking Context
+ - Layer Order
+ - Depth Perception
+ - Level 0 (flat canvas, no shadow)
+ - Level 1 (border hairline only for standard cards)
+ - Level 2 (subtle popover/dropdown: 0 4px 12px rgba(15,23,42,0.08))
+ - Level 3 (modal/dialog: 0 16px 40px rgba(15,23,42,0.14))
+ - Z-Index Scale (base 0, sticky 10, header 20, dropdown 30, overlay 40, modal 50, toast 60)
+
+//OPACITY & TRANSPARENCY
+ - Element Opacity
+ - Background Opacity
+ - Text Opacity
+ - Border Opacity
+ - Shadow Opacity
+ - Image Opacity
+ - Overlay Opacity
+ - Gradient Opacity
+ - Transparency
+ - Transparent Surfaces
+ - Semi-Transparent Surfaces
+ - Alpha Channel
+ - Alpha Blending
+ - Color Alpha
+ - Opacity Transition
+ - Modal Backdrop Scrim (rgba(15,23,42,0.45))
+ - Disabled Control Opacity (0.5)
+ - Subtle Hover Wash (rgba(15,23,42,0.04))
+
+//LAYOUT, POSITIONING & REAL-WORLD PAGE STRUCTURES
+ - Display
+ - Position
+ - Static Position
+ - Relative Position
+ - Absolute Position
+ - Fixed Position
+ - Sticky Position
+ - Top
+ - Right
+ - Bottom
+ - Left
+ - Inset
+ - Z-Index
+ - Flexbox
+ - Grid
+ - Inline Layout
+ - Block Layout
+ - Inline Block
+ - Table Layout
+ - Multi-Column Layout
+ - Float
+ - Clear
+ - Alignment
+ - Justification
+ - Flex Direction
+ - Flex Wrap
+ - Flex Grow
+ - Flex Shrink
+ - Flex Basis
+ - Grid Template Columns
+ - Grid Template Rows
+ - Grid Auto Flow
+ - Grid Gap
+ - Grid Area
+ - Grid Column
+ - Grid Row
+ - Overflow
+ - Overflow X
+ - Overflow Y
+ - Object Fit
+ - Object Position
+ - Isolation
+ - Containment
+ - Sticky Top Header + Clean Main Content + Minimal Footer
+ - Fixed Left Sidebar + Top Utility Bar + Workspace Grid (admin/dashboard)
+ - Mobile Bottom Tab Bar (max 5 items) + Slide-Over Drawer
+ - Filter Sidebar + Sortable Responsive Product Grid (commerce/catalog)
+ - Centered Single-Column Focused Flow (auth, checkout, settings)
+ - Split Detail View (media left, details/CTA right; stacks cleanly on mobile)
+ - Clean Data Table with Horizontal Scroll Wrapper + Sticky Action Column
+ - Master-Detail Inbox/List View (list left, active record right)
+ - Avoid Cookie-Cutter AI Cadence: never repeat the exact same 3-column icon-box row down every section
+
+//SHAPES & GEOMETRY
+ - Rectangle
+ - Square
+ - Circle
+ - Ellipse
+ - Rounded Rectangle
+ - Pill Shape
+ - Capsule Shape
+ - Triangle
+ - Polygon
+ - Trapezoid
+ - Parallelogram
+ - Diamond
+ - Custom Shape
+ - Blob Shape
+ - Organic Shape
+ - Abstract Shape
+ - Clipped Shape
+ - Masked Shape
+ - CSS Clip Path
+ - Border Radius Shape
+ - Squircle Shape
+ - Superellipse
+ - Shape Outline
+ - Shape Fill
+ - Shape Rotation
+ - Shape Scaling
+ - Shape Transformation
+ - Functional Restraint: skip decorative abstract blobs and fake squircle overkill
+
+//ICONOGRAPHY
+ - Icon Style
+ - Icon Family
+ - Icon Size
+ - Icon Color
+ - Icon Weight
+ - Icon Stroke Width
+ - Icon Fill
+ - Icon Opacity
+ - Icon Alignment
+ - Icon Spacing
+ - Icon Padding
+ - Icon Background
+ - Icon Container
+ - Icon Shape
+ - Icon Rotation
+ - Icon Scaling
+ - Icon Animation
+ - Icon Hover State
+ - Icon Active State
+ - Icon Disabled State
+ - Icon Consistency
+ - Icon Optical Alignment
+ - Single Library Lock (Lucide icons, stroke-width 1.5px–1.75px, sizes 16px/18px/20px/24px)
+ - Zero Emoji-as-UI-Icon Spam
+
+//IMAGES & VISUAL ASSETS
+ - Image Size
+ - Image Width
+ - Image Height
+ - Image Ratio
+ - Image Resolution
+ - Image Quality
+ - Image Cropping
+ - Image Scaling
+ - Image Position
+ - Image Alignment
+ - Image Fitting
+ - Image Masking
+ - Image Clipping
+ - Image Border
+ - Image Radius
+ - Image Shadow
+ - Image Overlay
+ - Image Opacity
+ - Image Filter
+ - Image Blur
+ - Image Brightness
+ - Image Contrast
+ - Image Saturation
+ - Image Grayscale
+ - Image Sepia
+ - Image Colorization
+ - Image Duotone
+ - Image Blend Mode
+ - Image Loading
+ - Image Placeholder
+ - Image Optimization
+ - Image Responsiveness
+ - Uniform Aspect Ratio Locks (aspect-square products, aspect-video media, aspect-[4/3] cards)
+ - Smart Focal Framing (object-cover object-top for portraits, object-center for products)
+ - Graceful Error Fallback (clean initial avatar or muted neutral frame on broken image)
+
+//VISUAL EFFECTS
+ - Blur
+ - Backdrop Blur
+ - Backdrop Filter
+ - Brightness
+ - Contrast
+ - Saturation
+ - Grayscale
+ - Sepia
+ - Hue Rotation
+ - Invert
+ - Opacity
+ - Drop Shadow
+ - Color Overlay
+ - Gradient Overlay
+ - Noise Overlay
+ - Grain Effect
+ - Frosted Glass
+ - Glassmorphism
+ - Neumorphism
+ - Skeuomorphism
+ - Transparency Effect
+ - Glow Effect
+ - Bloom Effect
+ - Reflection
+ - Refraction
+ - Masking
+ - Clipping
+ - Blend Modes
+ - Mix Blend Mode
+ - Background Blend Mode
+ - Filter Effects
+ - Layer Effects
+ - Restraint Rule: keep blur strictly for functional sticky headers/modal backdrops; ban glowing neon halos
+
+//ALIGNMENT & DISTRIBUTION
+ - Horizontal Alignment
+ - Vertical Alignment
+ - Center Alignment
+ - Left Alignment
+ - Right Alignment
+ - Top Alignment
+ - Bottom Alignment
+ - Text Alignment
+ - Baseline Alignment
+ - Optical Alignment
+ - Edge Alignment
+ - Center Distribution
+ - Space Between
+ - Space Around
+ - Space Evenly
+ - Equal Distribution
+ - Grid Alignment
+ - Flex Alignment
+ - Content Alignment
+ - Self Alignment
+ - Cross-Axis Alignment
+ - Main-Axis Alignment
+ - Card Bottom Parity (flex flex-col h-full + mt-auto on CTAs)
+ - Right-Aligned Numeric Columns (prices, totals, quantities, dates)
+
+//RESPONSIVE DESIGN PROPERTIES
+ - Breakpoints
+ - Mobile Layout
+ - Tablet Layout
+ - Desktop Layout
+ - Large Screen Layout
+ - Fluid Typography
+ - Fluid Spacing
+ - Responsive Width
+ - Responsive Height
+ - Responsive Padding
+ - Responsive Margin
+ - Responsive Grid
+ - Responsive Columns
+ - Responsive Images
+ - Responsive Navigation
+ - Responsive Font Scaling
+ - Container Queries
+ - Media Queries
+ - Viewport Units
+ - Dynamic Viewport Units
+ - Minimum Viewport Units
+ - Maximum Viewport Units
+ - Safe Area Insets
+ - Orientation Handling
+ - Device Pixel Ratio
+ - Content Adaptation
+ - Layout Adaptation
+ - Zero Horizontal Overflow at 360px Mobile
+ - Minimum 16px Input Font Size (stops iOS auto-zoom)
+ - Safe Bottom Padding (clear fixed mobile bottom bars)
+
+//ANIMATION, TRANSITIONS & MOTION CHOREOGRAPHY
+ - Animation Duration
+ - Animation Delay
+ - Animation Timing Function
+ - Animation Direction
+ - Animation Iteration Count
+ - Animation Fill Mode
+ - Animation Play State
+ - Animation Name
+ - Transition Property
+ - Transition Duration
+ - Transition Delay
+ - Transition Timing Function
+ - Transform
+ - Translate
+ - Rotate
+ - Scale
+ - Skew
+ - Transform Origin
+ - Transform Style
+ - Perspective
+ - Backface Visibility
+ - Motion Path
+ - Keyframes
+ - Easing Curve
+ - Spring Motion
+ - Stagger Timing
+ - Reduced Motion
+ - Scroll-Driven Animation
+ - View Transitions
+
+//MOTION TIMING & EASING LIBRARY
+ - Snappy UI Easing: cubic-bezier(0.2, 0.8, 0.2, 1) (entrances, drawers, tabs, dropdowns)
+ - Fast Exit Easing: cubic-bezier(0.4, 0, 1, 1) (always faster than entrance)
+ - Neutral State Easing: ease (color, border, opacity micro-shifts)
+ - Subtle Spring Feel: cubic-bezier(0.16, 1, 0.3, 1) (refined deceleration, zero cartoonish bounce)
+ - Duration Tier 1 (Micro-States): 120ms–150ms (hover border tint, icon swap, active press)
+ - Duration Tier 2 (Controls): 150ms–200ms (toggles, dropdowns, tooltips, tab indicators)
+ - Duration Tier 3 (Overlays): 200ms–260ms (modals, slide-over drawers, toasts)
+ - Duration Tier 4 (Page/Hero): 260ms–400ms (initial view fade-up, never sluggish 1s+ waits)
+ - Stagger Rule: 30ms–50ms step between siblings, capped at 250ms total delay
+
+//PRACTICAL ANIMATION & MICRO-INTERACTION CATALOG
+ - Button Press Feedback: transform: scale(0.98) on :active
+ - Button Loading Swap: locked width + compact inline SVG spinner
+ - Copy-to-Clipboard Confirmation: icon crossfade from Copy to Checkmark (1.5s reset)
+ - Tab Active Indicator: smooth sliding underline or pill background (transform translateX)
+ - Segmented Control Thumb: crisp horizontal slide between options
+ - Toggle Switch Thumb: smooth translateX(18px) + track color transition
+ - Custom Dropdown Menu: opacity 0->1 + translateY(-4px -> 0) + scale(0.98 -> 1)
+ - Accordion / Expandable Row: chevron rotate(180deg) + smooth content reveal
+ - Modal Dialog Entrance: backdrop opacity fade + panel scale(0.96 -> 1) + translateY(8px -> 0)
+ - Mobile Bottom Sheet / Drawer: slide up transform translateY(100% -> 0) with scrim fade
+ - Toast Notification: slide in from top/bottom edge + subtle fade out on dismiss
+ - Skeleton Shimmer Loader: calm horizontal linear-gradient sheen (GPU transform)
+ - Scroll Progress Bar: thin 2px top bar scaled horizontally via scaleX()
+ - Image Hover Zoom: subtle scale(1.03) inside overflow-hidden frame (desktop pointer only)
+ - Card Hover Polish: hairline border darken + faint tonal shift (never violent translateY(-12px) jump)
+ - Password Visibility Toggle: clean icon swap without layout shift
+ - Badge Count Update: tiny brief scale pulse (1 -> 1.12 -> 1) on real cart/notification increment
+ - Form Error Feedback: crisp inline border tint + brief 1-time 4px horizontal shake (optional)
+ - Smooth Focus Ring: instant visible 2px outline transition on keyboard Tab
+ - Exit Before Unmount: animate reverse path faster before removing DOM node
+ - GPU-Only Discipline: animate ONLY transform and opacity (never width, height, top, left, box-shadow loops)
+ - Reduced Motion Safeguard: always respect @media (prefers-reduced-motion: reduce)
+
+//INTERACTION STATES
+ - Default State
+ - Hover State
+ - Focus State
+ - Focus Visible State
+ - Active State
+ - Pressed State
+ - Selected State
+ - Checked State
+ - Disabled State
+ - Read-Only State
+ - Loading State
+ - Error State
+ - Success State
+ - Warning State
+ - Expanded State
+ - Collapsed State
+ - Dragging State
+ - Drag Over State
+ - Visited State
+ - Empty State
+ - Invalid State
+ - Valid State
+ - Required State
+ - Placeholder State
+ - Autofill State
+
+//CURSOR & POINTER
+ - Default Cursor
+ - Pointer Cursor
+ - Text Cursor
+ - Crosshair Cursor
+ - Move Cursor
+ - Grab Cursor
+ - Grabbing Cursor
+ - Not Allowed Cursor
+ - Wait Cursor
+ - Progress Cursor
+ - Resize Cursor
+ - Column Resize Cursor
+ - Row Resize Cursor
+ - Zoom In Cursor
+ - Zoom Out Cursor
+ - Cursor Size
+ - Cursor Color
+ - Pointer Events
+ - Touch Action
+ - User Select
+ - Caret Color
+ - Caret Width
+ - Caret Animation
+
+//SCROLL & OVERFLOW
+ - Scroll Behavior
+ - Scroll Snap
+ - Scroll Snap Type
+ - Scroll Snap Align
+ - Scroll Padding
+ - Scroll Margin
+ - Scrollbar Width
+ - Scrollbar Color
+ - Scrollbar Track
+ - Scrollbar Thumb
+ - Scrollbar Radius
+ - Scrollbar Visibility
+ - Overscroll Behavior
+ - Overflow Behavior
+ - Overflow Clipping
+ - Text Overflow
+ - Content Clipping
+ - Scroll Container
+ - Scroll Direction
+ - Scroll Restoration
+ - Custom Minimal Scrollbar (6px–8px width, subtle slate thumb, transparent track)
+ - Clean Inner Container Containment (overscroll-behavior: contain on modals/drawers)
+
+//DESIGN TOKENS & VARIABLES
+ - Color Tokens
+ - Typography Tokens
+ - Spacing Tokens
+ - Sizing Tokens
+ - Radius Tokens
+ - Shadow Tokens
+ - Border Tokens
+ - Opacity Tokens
+ - Elevation Tokens
+ - Motion Tokens
+ - Breakpoint Tokens
+ - Z-Index Tokens
+ - Component Tokens
+ - Semantic Tokens
+ - Global Variables
+ - CSS Custom Properties
+ - Theme Variables
+ - Light Theme Variables
+ - Dark Theme Variables
+ - Design Token Naming
+ - Design Token Consistency
+
+//THEMING & APPEARANCE
+ - Light Theme
+ - Dark Theme
+ - System Theme
+ - Custom Theme
+ - Theme Switching
+ - Theme Persistence
+ - Theme Variables
+ - Theme Color Palette
+ - Theme Typography
+ - Theme Spacing
+ - Theme Radius
+ - Theme Shadows
+ - Theme Borders
+ - Theme Transitions
+ - Theme Consistency
+ - Theme Contrast
+ - Theme Accessibility
+
+//TEXTURE & PATTERNS
+ - Noise Texture
+ - Grain Texture
+ - Paper Texture
+ - Fabric Texture
+ - Metallic Texture
+ - Glass Texture
+ - Plastic Texture
+ - Concrete Texture
+ - Gradient Mesh
+ - Dot Pattern
+ - Grid Pattern
+ - Line Pattern
+ - Geometric Pattern
+ - Diagonal Pattern
+ - Checkerboard Pattern
+ - Repeating Pattern
+ - SVG Pattern
+ - Pattern Scale
+ - Pattern Density
+ - Pattern Opacity
+ - Pattern Position
+ - Pattern Repetition
+
+//CSS RENDERING & COMPOSITION
+ - Box Model
+ - Box Sizing
+ - Margin Collapse
+ - Stacking Context
+ - Containing Block
+ - Formatting Context
+ - Inline Formatting
+ - Block Formatting
+ - Flex Formatting
+ - Grid Formatting
+ - Paint Order
+ - Compositing
+ - Layer Promotion
+ - Hardware Acceleration
+ - Subpixel Rendering
+ - Pixel Alignment
+ - Anti-Aliasing
+ - Font Rasterization
+ - Image Rendering
+ - Shape Rendering
+ - Overflow Clipping
+ - Rendering Performance
+
+//ACCESSIBILITY & READABILITY
+ - Text Contrast
+ - Color Contrast
+ - Font Legibility
+ - Font Readability
+ - Minimum Text Size
+ - Line Length
+ - Line Height
+ - Paragraph Spacing
+ - Focus Visibility
+ - Focus Contrast
+ - Non-Color Indicators
+ - Readable Text Hierarchy
+ - Scalable Typography
+ - Reduced Motion Support
+ - High Contrast Support
+ - Forced Colors Support
+ - Selection Visibility
+ - Accessible Color Palette
+ - Accessible Interactive States
+ - Responsive Text Scaling
+
+//ANTI-AI SLOP REAL-WORLD CHECKLIST (QUICK VISUAL FILTER)
+ - Real Typography & Tight Display Headings (no generic font soup, no forced Instrument Serif)
+ - Honest Solid Surfaces (no default purple-blue gradients or glowing blurred orbs)
+ - Purposeful Hairline Borders (no box-inside-box-inside-box cages)
+ - Calm Restraint (no floating pill spam, no fake traffic-light dots, no decorative code breadcrumbs)
+ - Grounded Micro-Motion (snappy 120–260ms ease-out GPU transitions, zero bouncing/wobbling/float loops)
+ - Authentic Copy & Data (no buzzwords like "Unleash/Elevate/Seamless", no fake metrics or countdowns)
+ - Mobile-First Craft (clean 360px layout, 44x44px touch targets, zero horizontal overflow)
+
+//ANIMATION TYPES (REFERENCE SOURCE — FILE 2 OF SKILLS)
+//PURPOSE: Broad, authentic motion library to keep interfaces alive, responsive, and memorable—never boring, never robotic, never AI-slop.
+
+//BASIC ANIMATION TYPES
+ - Fade In Animation
+ - Fade Out Animation
+ - Fade In and Out Animation
+ - Appear Animation
+ - Disappear Animation
+ - Show Animation
+ - Hide Animation
+ - Reveal Animation
+ - Conceal Animation
+ - Enter Animation
+ - Exit Animation
+ - Intro Animation
+ - Outro Animation
+ - Loop Animation
+ - Reverse Animation
+ - Alternate Animation
+ - Continuous Animation
+ - Sequential Animation
+ - Random Animation
+ - Staggered Animation
+ - Delayed Animation
+ - Synchronized Animation
+ - Asynchronous Animation
+ - Example: Section content fades in cleanly (`opacity: 0 -> 1`, `240ms cubic-bezier(0.2, 0.8, 0.2, 1)`) while child cards stagger by `40ms` (capped at `240ms` total) so the screen feels crisp and alive without dragging.
+ - Anti-Boring Rule: Pair `opacity` with a subtle `translateY(10px -> 0)` on entrances—plain flat fades feel dated and stiff.
+
+//MOVEMENT ANIMATIONS
+ - Move In Animation
+ - Move Out Animation
+ - Slide In Animation
+ - Slide Out Animation
+ - Slide Up Animation
+ - Slide Down Animation
+ - Slide Left Animation
+ - Slide Right Animation
+ - Slide Across Animation
+ - Slide Through Animation
+ - Scroll In Animation
+ - Scroll Out Animation
+ - Scroll Reveal Animation
+ - Scroll Parallax Animation
+ - Float Animation
+ - Floating Animation
+ - Drift Animation
+ - Glide Animation
+ - Travel Animation
+ - Translate Animation
+ - Position Shift Animation
+ - Follow Path Animation
+ - Motion Path Animation
+ - Orbit Animation
+ - Circular Motion Animation
+ - Wave Motion Animation
+ - Pendulum Animation
+ - Swing Animation
+ - Sway Animation
+ - Bounce Movement Animation
+ - Elastic Movement Animation
+ - Example: Mobile bottom sheets slide up from `translateY(100% -> 0)` (`240ms`); sidebar drawers glide smoothly from the left edge; hero product thumbnails subtly drift on scroll (`translateY` bounded to `12px–24px`).
+ - Anti-Boring Rule: Use directional movement that matches where the element came from—never slide everything blindly from the exact same corner.
+
+//TRANSFORMATION ANIMATIONS
+ - Scale In Animation
+ - Scale Out Animation
+ - Scale Up Animation
+ - Scale Down Animation
+ - Zoom In Animation
+ - Zoom Out Animation
+ - Zoom Through Animation
+ - Rotate Animation
+ - Rotate In Animation
+ - Rotate Out Animation
+ - Spin Animation
+ - Flip Animation
+ - Flip In Animation
+ - Flip Out Animation
+ - Flip Horizontal Animation
+ - Flip Vertical Animation
+ - 3D Flip Animation
+ - Skew Animation
+ - Stretch Animation
+ - Compress Animation
+ - Expand Animation
+ - Shrink Animation
+ - Morph Animation
+ - Shape Morphing Animation
+ - Transform Animation
+ - Perspective Transform Animation
+ - Distortion Animation
+ - Example: Modals scale softly from `0.96 -> 1` while fading in; expand chevrons rotate `180deg` smoothly; product images zoom gently (`scale(1.03)`) inside an `overflow: hidden` frame on desktop hover.
+ - Anti-Boring Rule: Keep scale shifts subtle (`0.95–1.05`) so elements feel tactile and engineered rather than cartoonishly inflating.
+
+//BOUNCING AND PHYSICAL ANIMATIONS
+ - Bounce Animation
+ - Double Bounce Animation
+ - Soft Bounce Animation
+ - Hard Bounce Animation
+ - Infinite Bounce Animation
+ - Rubber Band Animation
+ - Elastic Animation
+ - Spring Animation
+ - Overshoot Animation
+ - Anticipation Animation
+ - Follow-Through Animation
+ - Squash and Stretch Animation
+ - Rebound Animation
+ - Drop and Bounce Animation
+ - Falling Animation
+ - Gravity Animation
+ - Weight Simulation Animation
+ - Collision Animation
+ - Impact Animation
+ - Shake Animation
+ - Wobble Animation
+ - Jiggle Animation
+ - Wiggle Animation
+ - Jello Animation
+ - Tumble Animation
+ - Roll Animation
+ - Example: Cart badge pops slightly (`scale(1 -> 1.14 -> 1)`) when an item is added; invalid form inputs run a crisp one-time `4px` horizontal shake (`220ms`); draggable cards rebound gently into place using `cubic-bezier(0.16, 1, 0.3, 1)`.
+ - Anti-Boring Rule: Reserve physical bounce/shake strictly for real user actions or validation events—never leave idle cards bouncing on a loop.
+
+//TEXT ANIMATIONS
+ - Text Fade Animation
+ - Text Reveal Animation
+ - Text Hide Animation
+ - Text Slide Animation
+ - Text Zoom Animation
+ - Text Scale Animation
+ - Text Rotate Animation
+ - Text Flip Animation
+ - Text Bounce Animation
+ - Text Wave Animation
+ - Text Wobble Animation
+ - Text Shake Animation
+ - Text Typewriter Animation
+ - Text Typing Animation
+ - Text Deletion Animation
+ - Text Scramble Animation
+ - Text Decode Animation
+ - Text Split Animation
+ - Text Stagger Animation
+ - Text Blur Animation
+ - Text Focus Animation
+ - Text Glow Animation
+ - Text Shadow Animation
+ - Text Gradient Animation
+ - Text Color Transition
+ - Text Highlight Animation
+ - Text Underline Animation
+ - Text Strike-Through Animation
+ - Text Mask Reveal Animation
+ - Text Clipping Animation
+ - Letter-by-Letter Animation
+ - Word-by-Word Animation
+ - Character-by-Character Animation
+ - Line-by-Line Animation
+ - Kinetic Typography
+ - Rotating Text Animation
+ - Morphing Text Animation
+ - Liquid Text Animation
+ - Glitch Text Animation
+ - Neon Text Animation
+ - Example: Hero headline lines slide up cleanly from behind an `overflow: hidden` mask (line-by-line, `60ms` stagger); nav links reveal a crisp bottom underline expanding from left to right on hover (`160ms`).
+ - Anti-Boring Rule: Never block readability with slow letter-by-letter typing or unreadable glitch loops on body text or dashboards.
+
+//UI INTERACTION ANIMATIONS
+ - Hover Animation
+ - Focus Animation
+ - Active State Animation
+ - Press Animation
+ - Click Animation
+ - Tap Animation
+ - Double-Tap Animation
+ - Long-Press Animation
+ - Drag Animation
+ - Drop Animation
+ - Swipe Animation
+ - Touch Feedback Animation
+ - Selection Animation
+ - Deselect Animation
+ - Toggle Animation
+ - Switch Animation
+ - Checkbox Animation
+ - Radio Button Animation
+ - Input Focus Animation
+ - Input Validation Animation
+ - Form Submission Animation
+ - Button Loading Animation
+ - Button Success Animation
+ - Button Error Animation
+ - Button Ripple Animation
+ - Button Magnetic Animation
+ - Cursor Follow Animation
+ - Cursor Trail Animation
+ - Magnetic Hover Animation
+ - Interactive Motion Animation
+ - Gesture-Based Animation
+ - Example: Primary buttons compress subtly on press (`scale(0.98)`), lock width when swapping into a compact spinner, and crossfade to a checkmark on success; toggle switches glide horizontally (`translateX(18px)`) with smooth track tinting.
+ - Anti-Boring Rule: Scope hover flourishes strictly to `@media (hover: hover)` so mobile taps feel crisp and never get stuck in weird hover states.
+
+//NAVIGATION ANIMATIONS
+ - Page Transition Animation
+ - Page Enter Animation
+ - Page Exit Animation
+ - Route Transition Animation
+ - Screen Transition Animation
+ - View Transition Animation
+ - Navigation Menu Animation
+ - Dropdown Animation
+ - Sidebar Animation
+ - Drawer Animation
+ - Tab Switching Animation
+ - Tab Indicator Animation
+ - Breadcrumb Animation
+ - Navigation Highlight Animation
+ - Active Link Animation
+ - Menu Reveal Animation
+ - Menu Collapse Animation
+ - Fullscreen Menu Animation
+ - Mobile Navigation Animation
+ - Back Navigation Animation
+ - Forward Navigation Animation
+ - Example: Active tab indicator slides smoothly horizontally across tabs (`transform: translateX(...)`); dropdown menus appear with `opacity 0 -> 1` + `translateY(-4px -> 0)` (`160ms`); route switches use a snappy crossfade (`180ms`) or native View Transitions.
+ - Anti-Boring Rule: Keep navigation transitions under `260ms` so switching tabs or routes always feels instantaneous and snappy.
+
+//LAYOUT ANIMATIONS
+ - Layout Transition Animation
+ - Layout Shift Animation
+ - Layout Reflow Animation
+ - Layout Expansion Animation
+ - Layout Collapse Animation
+ - Accordion Animation
+ - Expand and Collapse Animation
+ - Resize Animation
+ - Reposition Animation
+ - Reordering Animation
+ - Grid Rearrangement Animation
+ - Flexbox Layout Animation
+ - Container Resize Animation
+ - Dynamic Height Animation
+ - Dynamic Width Animation
+ - Content Replacement Animation
+ - Element Insertion Animation
+ - Element Removal Animation
+ - Shared Element Transition
+ - Auto Layout Animation
+ - Example: Accordions animate smoothly via CSS Grid (`grid-template-rows: 0fr -> 1fr`) instead of jagged `display: none` jumps; filtered product lists fade and settle cleanly into their updated positions.
+ - Anti-Boring Rule: Never trigger full-page layout thrashing—animate `transform`/`opacity` or CSS Grid tracks so scrolling stays 60fps.
+
+//LOADING AND PROGRESS ANIMATIONS
+ - Loading Animation
+ - Preloader Animation
+ - Page Loading Animation
+ - Skeleton Loading Animation
+ - Shimmer Animation
+ - Pulse Loading Animation
+ - Spinner Animation
+ - Circular Loader Animation
+ - Linear Loader Animation
+ - Progress Bar Animation
+ - Progress Ring Animation
+ - Progress Indicator Animation
+ - Indeterminate Loading Animation
+ - Determinate Loading Animation
+ - Dot Loading Animation
+ - Bouncing Dots Animation
+ - Typing Indicator Animation
+ - Wave Loader Animation
+ - Equalizer Loader Animation
+ - Percentage Counter Animation
+ - Number Counting Animation
+ - Data Loading Animation
+ - Lazy Loading Reveal Animation
+ - Example: Content cards use shape-matched skeleton loaders with a calm horizontal shimmer (`1.4s ease-in-out infinite`) while fetching; upload progress bars smoothly scale via `transform: scaleX(progress)`.
+ - Anti-Boring Rule: Match skeleton geometry exactly to the real loaded layout so nothing jumps violently when data arrives.
+
+//VISUAL EFFECT ANIMATIONS
+ - Blur Animation
+ - Unblur Animation
+ - Focus and Defocus Animation
+ - Glow Animation
+ - Neon Glow Animation
+ - Bloom Animation
+ - Shadow Animation
+ - Drop Shadow Animation
+ - Backdrop Blur Animation
+ - Glassmorphism Animation
+ - Gradient Animation
+ - Gradient Shift Animation
+ - Color Transition Animation
+ - Color Cycling Animation
+ - Hue Rotation Animation
+ - Brightness Animation
+ - Contrast Animation
+ - Saturation Animation
+ - Opacity Animation
+ - Transparency Animation
+ - Mask Animation
+ - Clip-Path Animation
+ - Wipe Animation
+ - Iris Reveal Animation
+ - Spotlight Animation
+ - Light Sweep Animation
+ - Light Leak Animation
+ - Reflection Animation
+ - Refraction Animation
+ - Noise Animation
+ - Grain Animation
+ - Texture Animation
+ - Distortion Animation
+ - Chromatic Aberration Animation
+ - RGB Split Animation
+ - Glitch Effect Animation
+ - Pixelation Animation
+ - Pixel Dissolve Animation
+ - Dissolve Animation
+ - Particle Effect Animation
+ - Trail Effect Animation
+ - Example: Featured images wipe smoothly into view via `clip-path: inset(0 0 100% 0) -> inset(0 0 0 0)`; sticky headers gently increase background opacity and subtle `backdrop-filter: blur(8px)` after scrolling past `20px`.
+ - Anti-Boring Rule: Use visual effects like spotlights, clips, or wipes sparingly on 1–2 focal moments—stacking 5 effects at once screams AI slop.
+
+//BACKGROUND ANIMATIONS
+ - Animated Background
+ - Gradient Background Animation
+ - Mesh Gradient Animation
+ - Aurora Background Animation
+ - Moving Background Animation
+ - Parallax Background Animation
+ - Scrolling Background Animation
+ - Infinite Background Animation
+ - Particle Background Animation
+ - Starfield Animation
+ - Space Background Animation
+ - Animated Pattern
+ - Animated Texture
+ - Noise Background Animation
+ - Wave Background Animation
+ - Liquid Background Animation
+ - Fluid Background Animation
+ - Smoke Background Animation
+ - Fog Background Animation
+ - Cloud Animation
+ - Rain Animation
+ - Snow Animation
+ - Fire Animation
+ - Water Animation
+ - Bubble Animation
+ - Light Beam Animation
+ - Ambient Background Animation
+ - Example: Subtle ambient single-hue gradient drift behind a focused hero showcase (`16s ease-in-out infinite alternate`, ultra-low contrast) or gentle hairline grid parallax while keeping foreground text razor-sharp and calm.
+ - Anti-Boring Rule: Keep workspace/reading/admin backgrounds crisp and solid; reserve animated backgrounds strictly for expressive hero moments.
+
+//IMAGE AND MEDIA ANIMATIONS
+ - Image Reveal Animation
+ - Image Fade Animation
+ - Image Zoom Animation
+ - Image Pan Animation
+ - Image Slide Animation
+ - Image Rotate Animation
+ - Image Flip Animation
+ - Image Parallax Animation
+ - Image Mask Animation
+ - Image Clip Animation
+ - Image Morph Animation
+ - Image Distortion Animation
+ - Image Transition Animation
+ - Image Crossfade Animation
+ - Image Carousel Animation
+ - Image Slideshow Animation
+ - Image Ken Burns Animation
+ - Image Hover Effect
+ - Image Comparison Animation
+ - Image Sequence Animation
+ - Video Reveal Animation
+ - Video Transition Animation
+ - Video Mask Animation
+ - Video Background Animation
+ - Example: Gallery slides crossfade smoothly (`260ms`); before/after sliders clip cleanly via `clip-path` as the user drags; hero product photos subtly scale (`1.04 -> 1`) on initial reveal.
+ - Anti-Boring Rule: Never stretch, warp, or hide broken images behind flashing overlays—always lock `aspect-ratio` + `object-cover`.
+
+//ICON ANIMATIONS
+ - Icon Hover Animation
+ - Icon Press Animation
+ - Icon Rotate Animation
+ - Icon Spin Animation
+ - Icon Flip Animation
+ - Icon Bounce Animation
+ - Icon Shake Animation
+ - Icon Pulse Animation
+ - Icon Morph Animation
+ - Icon Transform Animation
+ - Icon Color Change Animation
+ - Icon Fill Animation
+ - Icon Stroke Animation
+ - Icon Draw Animation
+ - Icon Reveal Animation
+ - Icon Swap Animation
+ - Animated SVG Icon
+ - Animated Line Icon
+ - Animated Outline Icon
+ - Example: Copy icon smoothly swaps into a checkmark (`150ms`); refresh icon spins strictly while fetching; arrow icon nudges `translateX(3px)` on link hover to invite clicks.
+ - Anti-Boring Rule: Keep icons calm at rest—animate them strictly as crisp micro-feedback on user interaction or active status.
+
+//DATA AND NUMBER ANIMATIONS
+ - Counter Animation
+ - Number Counting Animation
+ - Number Rolling Animation
+ - Number Flip Animation
+ - Digit Transition Animation
+ - Currency Counter Animation
+ - Percentage Counter Animation
+ - Statistics Animation
+ - Chart Animation
+ - Graph Animation
+ - Bar Chart Animation
+ - Line Chart Animation
+ - Pie Chart Animation
+ - Donut Chart Animation
+ - Data Visualization Animation
+ - Dashboard Animation
+ - Progress Update Animation
+ - Live Data Animation
+ - Value Transition Animation
+ - Metric Reveal Animation
+ - Example: Key KPI numbers count up swiftly once (`450ms ease-out`, `tabular-nums` so digits never jitter); bar charts grow cleanly from `scaleY(0 -> 1)` anchored at `transform-origin: bottom`; ring charts sweep `stroke-dashoffset`.
+ - Anti-Boring Rule: Only animate real quantitative data—never spin up fake decorative numbers or looping random charts.
+
+//3D ANIMATIONS
+ - 3D Rotation Animation
+ - 3D Flip Animation
+ - 3D Spin Animation
+ - 3D Scale Animation
+ - 3D Translation Animation
+ - 3D Transform Animation
+ - 3D Perspective Animation
+ - 3D Tilt Animation
+ - 3D Hover Animation
+ - 3D Card Animation
+ - 3D Cube Animation
+ - 3D Sphere Animation
+ - 3D Object Rotation
+ - 3D Object Morphing
+ - 3D Camera Animation
+ - 3D Orbit Animation
+ - 3D Parallax Animation
+ - 3D Scene Transition
+ - 3D Model Reveal
+ - 3D Depth Animation
+ - 3D Layer Animation
+ - 3D Particle Animation
+ - 3D Lighting Animation
+ - 3D Material Animation
+ - Example: Interactive product preview card applies a subtle capped `rotateX`/`rotateY` tilt (`max 4deg–6deg`) following pointer position on desktop with clean `perspective(900px)`.
+ - Anti-Boring Rule: Never tilt everyday forms, tables, or dense admin cards in 3D—save subtle perspective strictly for showcase cards.
+
+//SVG AND VECTOR ANIMATIONS
+ - SVG Animation
+ - SVG Path Animation
+ - SVG Stroke Animation
+ - SVG Line Drawing
+ - SVG Fill Animation
+ - SVG Morphing
+ - SVG Shape Transformation
+ - SVG Mask Animation
+ - SVG Clip-Path Animation
+ - SVG Motion Path
+ - SVG Icon Animation
+ - SVG Logo Animation
+ - SVG Illustration Animation
+ - Vector Animation
+ - Path Tracing Animation
+ - Path Morphing Animation
+ - Line Reveal Animation
+ - Stroke Dash Animation
+ - Example: Success checkmark SVG draws its stroke smoothly (`stroke-dashoffset` over `280ms ease-out`) right after form submission or checkout completion.
+ - Anti-Boring Rule: Keep vector animations lightweight and clean with simple paths so mobile GPUs stay silky smooth.
+
+//LOGO AND BRAND ANIMATIONS
+ - Logo Reveal Animation
+ - Logo Intro Animation
+ - Logo Outro Animation
+ - Logo Morph Animation
+ - Logo Rotation Animation
+ - Logo Assembly Animation
+ - Logo Disassembly Animation
+ - Logo Draw Animation
+ - Logo Glitch Animation
+ - Logo Particle Animation
+ - Logo Transformation Animation
+ - Brand Mark Animation
+ - Animated Wordmark
+ - Animated Emblem
+ - Animated Signature
+ - Example: Brand mark strokes draw in briefly (`300ms`) on first splash load or subtle opacity lift on header hover—never trapping returning users behind a 3-second unskippable intro.
+
+//MICROINTERACTIONS
+ - Button Feedback
+ - Toggle Feedback
+ - Form Feedback
+ - Input Feedback
+ - Validation Feedback
+ - Notification Feedback
+ - Tooltip Reveal
+ - Copy Confirmation
+ - Save Confirmation
+ - Favorite Feedback
+ - Like Animation
+ - Bookmark Animation
+ - Add-to-Cart Animation
+ - Delete Confirmation
+ - Undo Feedback
+ - Success Feedback
+ - Error Feedback
+ - Warning Feedback
+ - Empty State Animation
+ - Notification Entrance
+ - Notification Exit
+ - Toast Animation
+ - Badge Animation
+ - Status Indicator Animation
+ - Attention Indicator Animation
+ - Example: Bookmark/heart icon gives a quick tactile pop on tap; "Saved" toast glides up from bottom-right with a subtle green check and dismisses smoothly after `2.5s`.
+ - Anti-Boring Rule: Micro-interactions are the #1 difference between a flat boring template and a crafted, expensive-feeling product.
+
+//NOTIFICATION ANIMATIONS
+ - Toast In Animation
+ - Toast Out Animation
+ - Alert Reveal Animation
+ - Alert Dismiss Animation
+ - Banner Reveal Animation
+ - Banner Dismiss Animation
+ - Badge Pop Animation
+ - Badge Pulse Animation
+ - Bell Ring Animation
+ - Notification Shake Animation
+ - Notification Stack Animation
+ - Notification Slide Animation
+ - Notification Fade Animation
+ - Snackbar Animation
+ - Popup Animation
+ - Modal Notification Animation
+ - Example: Stacked toasts slide cleanly downward/upward when an older alert dismisses; offline banner glides down smoothly from the top edge only when `navigator.onLine` drops.
+
+//SCROLL-BASED ANIMATIONS
+ - Scroll Reveal
+ - Scroll Fade
+ - Scroll Slide
+ - Scroll Scale
+ - Scroll Zoom
+ - Scroll Rotation
+ - Scroll Parallax
+ - Scroll Progress
+ - Scroll Pinning
+ - Scroll Scrubbing
+ - Scroll Triggered Animation
+ - Scroll-Linked Animation
+ - Scroll-Driven Animation
+ - Horizontal Scroll Animation
+ - Vertical Scroll Animation
+ - Sticky Element Animation
+ - Section Transition
+ - Scroll Snap Animation
+ - Scroll-Based Text Reveal
+ - Scroll-Based Image Reveal
+ - Scroll-Based Background Shift
+ - Example: Top hairline reading progress bar scales horizontally via `scaleX(scrollRatio)`; below-the-fold sections reveal *once* via `IntersectionObserver` (`threshold: 0.12`, fast `240ms`).
+ - Anti-Boring Rule: Never hide content permanently at `opacity: 0` if JS fails or a user scrolls rapidly—always guarantee fast, single-pass reveals.
+
+//ADVANCED MOTION DESIGN
+ - Motion Graphics
+ - Kinetic Motion
+ - Procedural Animation
+ - Generative Animation
+ - Physics-Based Animation
+ - Spring-Based Animation
+ - Fluid Motion
+ - Liquid Motion
+ - Organic Motion
+ - Morphing Motion
+ - Abstract Motion
+ - Expressive Motion
+ - Ambient Motion
+ - Environmental Motion
+ - Reactive Motion
+ - Data-Driven Motion
+ - Audio-Reactive Animation
+ - Cursor-Reactive Animation
+ - Gesture-Reactive Animation
+ - State-Driven Animation
+ - Timeline-Based Animation
+ - Choreographed Animation
+ - Camera-Based Motion
+ - Motion Tracking
+ - Motion Path Animation
+ - Motion Capture Animation
+ - Real-Time Animation
+ - Example: Use one cohesive choreographed motion language across the whole app (shared timing curves, shared distance units `8px/12px`, shared spring feel) instead of random unrelated effects.
+
+//ANIMATION TECHNIQUES
+ - Keyframe Animation
+ - Frame-by-Frame Animation
+ - Tween Animation
+ - In-Betweening
+ - Interpolation
+ - Linear Interpolation
+ - Bezier Interpolation
+ - Cubic Bezier Animation
+ - Spring Interpolation
+ - Physics Simulation
+ - Procedural Motion
+ - Skeletal Animation
+ - Bone Animation
+ - Rigging Animation
+ - Morph Target Animation
+ - Shape Key Animation
+ - Path Animation
+ - Sprite Animation
+ - Sprite Sheet Animation
+ - Stop Motion Animation
+ - Rotoscoping
+ - Motion Tweening
+ - Shape Tweening
+ - Onion Skinning
+ - Staggering
+ - Sequencing
+ - Layered Animation
+ - Masked Animation
+ - Clipping Animation
+ - Timeline Animation
+ - State Machine Animation
+ - Constraint-Based Animation
+ - Example: Prefer CSS `@keyframes` and Web Transitions for UI polish; reach for `requestAnimationFrame` interpolation only for scroll-linked or pointer-reactive interactions.
+
+//ANIMATION TIMING AND BEHAVIOR
+ - Ease In
+ - Ease Out
+ - Ease In Out
+ - Ease In Back
+ - Ease Out Back
+ - Ease In Out Back
+ - Ease In Elastic
+ - Ease Out Elastic
+ - Ease In Out Elastic
+ - Ease In Bounce
+ - Ease Out Bounce
+ - Ease In Out Bounce
+ - Linear Timing
+ - Cubic Bezier Timing
+ - Spring Timing
+ - Overshoot Timing
+ - Anticipation Timing
+ - Deceleration
+ - Acceleration
+ - Constant Speed
+ - Variable Speed
+ - Slow Motion
+ - Fast Motion
+ - Time Remapping
+ - Speed Ramping
+ - Motion Stagger
+ - Animation Delay
+ - Animation Duration
+ - Animation Iteration
+ - Animation Direction
+ - Animation Fill Mode
+ - Example: Entrances `cubic-bezier(0.2, 0.8, 0.2, 1)` (`180ms–260ms`); Exits `cubic-bezier(0.4, 0, 1, 1)` (`120ms–180ms`); Micro-hover `ease` (`120ms–150ms`); Spinners `linear` (`700ms–900ms`).
+
+//ANIMATION STYLES
+ - Minimalist Animation
+ - Subtle Animation
+ - Smooth Animation
+ - Playful Animation
+ - Expressive Animation
+ - Dynamic Animation
+ - Cinematic Animation
+ - Dramatic Animation
+ - Fluid Animation
+ - Organic Animation
+ - Geometric Animation
+ - Abstract Animation
+ - Futuristic Animation
+ - Sci-Fi Animation
+ - Retro Animation
+ - Vintage Animation
+ - Cartoon Animation
+ - Realistic Animation
+ - Stylized Animation
+ - Flat Animation
+ - Material Design Motion
+ - Motion Graphics Style
+ - Editorial Motion
+ - Luxury Motion
+ - Minimal Motion
+ - Experimental Motion
+ - Brutalist Motion
+ - Glitch Style Animation
+ - Cyberpunk Animation
+ - Liquid Style Animation
+ - Skeuomorphic Animation
+ - Example: Match motion personality strictly to brand—crisp/snappy (`150ms`) for SaaS & admin tools, calm/editorial (`260ms–360ms`) for portfolios & magazines, subtly playful (`spring`) for consumer apps.
+
+//ANIMATION IMPLEMENTATION TYPES
+ - CSS Transition Animation
+ - CSS Keyframe Animation
+ - CSS Transform Animation
+ - CSS Scroll-Driven Animation
+ - JavaScript Animation
+ - Web Animations API
+ - SVG Animation
+ - SMIL Animation
+ - Canvas Animation
+ - HTML Canvas Animation
+ - WebGL Animation
+ - Three.js Animation
+ - Lottie Animation
+ - Rive Animation
+ - GSAP Animation
+ - Framer Motion Animation
+ - Motion for React Animation
+ - React Spring Animation
+ - Anime.js Animation
+ - PixiJS Animation
+ - Babylon.js Animation
+ - WAAPI Animation
+ - requestAnimationFrame Animation
+ - Video-Based Animation
+ - GIF Animation
+ - Sprite-Based Animation
+ - Frame Sequence Animation
+ - Example: Default to zero-dependency CSS Transitions, `@keyframes`, `IntersectionObserver`, and WAAPI so mobile bundles stay tiny and fast on Acode/Alpine projects; install heavy libraries only when explicitly needed.
+
+//ACCESSIBILITY AND PERFORMANCE
+ - Reduced Motion Alternative
+ - Motion Preference Detection
+ - Pause on Interaction
+ - Pause on Hover
+ - Pause on Focus
+ - Animation Playback Control
+ - Non-Autoplay Animation
+ - Essential Motion Only
+ - Low-Motion Animation
+ - Performance-Optimized Animation
+ - GPU-Accelerated Animation
+ - Transform-Based Animation
+ - Opacity-Based Animation
+ - Adaptive Animation
+ - Frame Rate Optimization
+ - Animation Cleanup
+ - Offscreen Animation Suspension
+ - Battery-Aware Animation
+ - Motion Sensitivity Support
+ - Example: Wrap non-essential transitions inside `@media (prefers-reduced-motion: reduce)`, animate strictly `transform` and `opacity` for 60fps mobile rendering, and clean up observers/timers on unmount.
+
+//MOTION TYPES (REFERENCE SOURCE — FILE 2 OF SKILLS)
+//PURPOSE: Broad, authentic motion vocabulary and concrete usage examples so interfaces move with intent, physical realism, and zero boring or robotic AI-slop behavior.
+
+//LINEAR MOTION
+ - Horizontal Motion
+ - Vertical Motion
+ - Diagonal Motion
+ - Straight-Line Motion
+ - Forward Motion
+ - Backward Motion
+ - Upward Motion
+ - Downward Motion
+ - Leftward Motion
+ - Rightward Motion
+ - Inward Motion
+ - Outward Motion
+ - Bidirectional Motion
+ - Unidirectional Motion
+ - Linear Translation
+ - Constant-Speed Motion
+ - Variable-Speed Motion
+ - Example: Tab underline slides cleanly with horizontal motion (`translateX`); mobile drawers glide straight up (`translateY(100% -> 0)`); loading spinners rotate continuously at constant speed.
+ - Anti-Boring Rule: Pair linear axis movement with subtle acceleration/deceleration—avoid pure linear easing on UI entrances or exits.
+
+//CURVED MOTION
+ - Curved Motion
+ - Arc Motion
+ - Circular Motion
+ - Elliptical Motion
+ - Spiral Motion
+ - Helical Motion
+ - S-Curve Motion
+ - Bezier Curve Motion
+ - Organic Curve Motion
+ - Motion Path
+ - Orbiting Motion
+ - Looping Path Motion
+ - Figure-Eight Motion
+ - Wave Path Motion
+ - Example: Flying "add-to-cart" badge travels along a gentle arc motion path (`offset-path`) into the cart icon instead of a stiff straight diagonal line.
+ - Anti-Boring Rule: Reserve orbital or figure-eight paths strictly for visual showcases or empty-state illustrations—never behind text tables.
+
+//NATURAL AND PHYSICAL MOTION
+ - Gravity-Based Motion
+ - Inertial Motion
+ - Momentum-Based Motion
+ - Friction-Based Motion
+ - Resistance-Based Motion
+ - Spring Motion
+ - Elastic Motion
+ - Pendulum Motion
+ - Oscillating Motion
+ - Vibrational Motion
+ - Rebound Motion
+ - Collision Motion
+ - Impact Motion
+ - Falling Motion
+ - Dropping Motion
+ - Rolling Motion
+ - Sliding Motion
+ - Bouncing Motion
+ - Swinging Motion
+ - Swaying Motion
+ - Wobbling Motion
+ - Floating Motion
+ - Drifting Motion
+ - Settling Motion
+ - Suspension Motion
+ - Weight-Based Motion
+ - Example: Horizontal mobile carousels coast with inertial momentum and soft edge resistance; bottom sheets settle into place with damped spring motion (`stiffness: 380, damping: 32`) instead of abruptly stopping.
+ - Anti-Boring Rule: Keep damping tight so elements feel weighted and real—zero floppy cartoon bounce on serious dashboards or forms.
+
+//SPEED AND ACCELERATION
+ - Constant Velocity
+ - Acceleration
+ - Deceleration
+ - Gradual Acceleration
+ - Gradual Deceleration
+ - Sudden Acceleration
+ - Sudden Deceleration
+ - Speed Ramping
+ - Speed Variation
+ - Ease-In Motion
+ - Ease-Out Motion
+ - Ease-In-Out Motion
+ - Slow-In Motion
+ - Slow-Out Motion
+ - Fast-In Motion
+ - Fast-Out Motion
+ - Overshoot Motion
+ - Anticipatory Motion
+ - Delayed Motion
+ - Momentum Carry-Through
+ - Motion Damping
+ - Motion Stabilization
+ - Example: Entering modals decelerate smoothly (`cubic-bezier(0.2, 0.8, 0.2, 1)`); closing tooltips accelerate out quickly (`cubic-bezier(0.4, 0, 1, 1)`) so the UI never feels sluggish.
+ - Anti-Boring Rule: Always make exits noticeably faster (`120ms–160ms`) than entrances (`180ms–260ms`).
+
+//DIRECTIONAL MOTION
+ - Directional Movement
+ - Multi-Directional Movement
+ - Radial Movement
+ - Centripetal Motion
+ - Centrifugal Motion
+ - Converging Motion
+ - Diverging Motion
+ - Approaching Motion
+ - Receding Motion
+ - Following Motion
+ - Leading Motion
+ - Chasing Motion
+ - Opposing Motion
+ - Parallel Motion
+ - Perpendicular Motion
+ - Crossing Motion
+ - Intersecting Motion
+ - Sequential Directional Motion
+ - Example: Wizard/checkout steps slide left when moving forward and right when going back so spatial direction matches user intent.
+ - Anti-Boring Rule: Maintain consistent directional grammar across the whole app—back always reverses the forward path.
+
+//SPATIAL MOTION
+ - 2D Motion
+ - 3D Motion
+ - X-Axis Motion
+ - Y-Axis Motion
+ - Z-Axis Motion
+ - Depth Motion
+ - Perspective Motion
+ - Parallax Motion
+ - Camera-Space Motion
+ - World-Space Motion
+ - Local-Space Motion
+ - Relative Motion
+ - Absolute Motion
+ - Layered Spatial Motion
+ - Multi-Plane Motion
+ - Foreground Motion
+ - Midground Motion
+ - Background Motion
+ - Near-to-Far Motion
+ - Far-to-Near Motion
+ - Example: Background hero imagery moves at 0.85x scroll speed while crisp foreground copy scrolls at 1x, creating calm depth separation without nausea.
+ - Anti-Boring Rule: Keep multi-plane parallax subtle (`8px–24px` max travel) and disable completely under `prefers-reduced-motion`.
+
+//ROTATIONAL MOTION
+ - Clockwise Rotation
+ - Counterclockwise Rotation
+ - Continuous Rotation
+ - Partial Rotation
+ - Full Rotation
+ - Axial Rotation
+ - Orbital Rotation
+ - Pivot Rotation
+ - Center-Based Rotation
+ - Off-Center Rotation
+ - Multi-Axis Rotation
+ - Synchronized Rotation
+ - Independent Rotation
+ - Alternating Rotation
+ - Oscillating Rotation
+ - Spinning Motion
+ - Tumbling Motion
+ - Rolling Rotation
+ - Precession Motion
+ - Rotation with Translation
+ - Example: Accordion chevron pivots cleanly `0deg -> 180deg` on expand; refresh button spins smoothly strictly while fetching data.
+ - Anti-Boring Rule: Never tumble or endlessly spin decorative UI elements—rotation should always signal state, direction, or loading.
+
+//SCALE AND DIMENSIONAL MOTION
+ - Expansion Motion
+ - Contraction Motion
+ - Scaling Motion
+ - Uniform Scaling
+ - Non-Uniform Scaling
+ - Proportional Scaling
+ - Horizontal Expansion
+ - Vertical Expansion
+ - Depth Expansion
+ - Compression Motion
+ - Stretching Motion
+ - Squashing Motion
+ - Pulsating Motion
+ - Breathing Motion
+ - Growing Motion
+ - Shrinking Motion
+ - Morphing Motion
+ - Dimensional Transition
+ - Perspective Scaling
+ - Example: Primary button compresses slightly (`scale(0.98)`) on tap; notification dot pulses softly (`1 -> 1.15 -> 1`) only when unread activity arrives.
+ - Anti-Boring Rule: Keep UI scale shifts within `0.95–1.05` so controls feel engineered and crisp instead of rubbery.
+
+//ORGANIC AND FLUID MOTION
+ - Fluid Motion
+ - Liquid Motion
+ - Organic Motion
+ - Soft-Body Motion
+ - Deformable Motion
+ - Flowing Motion
+ - Wavy Motion
+ - Rippling Motion
+ - Undulating Motion
+ - Swirling Motion
+ - Flow-Field Motion
+ - Turbulent Motion
+ - Vortex Motion
+ - Blobby Motion
+ - Gooey Motion
+ - Morphing Motion
+ - Cellular Motion
+ - Irregular Motion
+ - Naturalistic Motion
+ - Procedural Organic Motion
+ - Example: Subtle radial press ripple on touch cards or smooth SVG blob morph inside an empty-state hero frame.
+ - Anti-Boring Rule: Keep organic gooey/fluid motion isolated to expressive hero moments—never slow down utilitarian data tables or checkouts.
+
+//REPETITIVE AND CYCLICAL MOTION
+ - Continuous Motion
+ - Cyclic Motion
+ - Periodic Motion
+ - Repeating Motion
+ - Oscillating Motion
+ - Alternating Motion
+ - Reciprocal Motion
+ - Back-and-Forth Motion
+ - Looping Motion
+ - Circular Loop Motion
+ - Wave Cycle Motion
+ - Breathing Cycle Motion
+ - Pulse Cycle Motion
+ - Repeating Path Motion
+ - Synchronized Cyclical Motion
+ - Asynchronous Cyclical Motion
+ - Example: Calm horizontal skeleton shimmer (`1.4s ease-in-out infinite`) while data loads; gentle live-status indicator dot breathing subtly on active connections.
+ - Anti-Boring Rule: Stop all looping animations immediately when loading completes or when the element scrolls offscreen.
+
+//GROUP AND COLLECTIVE MOTION
+ - Group Motion
+ - Collective Motion
+ - Swarm Motion
+ - Flocking Motion
+ - Cluster Motion
+ - Formation Motion
+ - Grid-Based Motion
+ - Wave-Based Group Motion
+ - Staggered Group Motion
+ - Sequential Group Motion
+ - Synchronized Group Motion
+ - Distributed Motion
+ - Cascading Motion
+ - Ripple Propagation
+ - Chain-Reaction Motion
+ - Particle Flow Motion
+ - Crowd Motion
+ - Follow-the-Leader Motion
+ - Example: Product grid cards stagger into view across rows (`35ms` step, capped at `210ms` total) so large catalogs load crisply without making users wait.
+ - Anti-Boring Rule: Never stagger 20 items individually—cap group stagger delay so the last visible card settles promptly.
+
+//RELATIVE AND CONNECTED MOTION
+ - Relative Motion
+ - Parent-Child Motion
+ - Linked Motion
+ - Attached Motion
+ - Follow Motion
+ - Follow-Through Motion
+ - Lead-and-Follow Motion
+ - Delayed Follow Motion
+ - Spring-Connected Motion
+ - Constraint-Based Motion
+ - Anchored Motion
+ - Magnetic Motion
+ - Orbiting Relationship
+ - Shared Motion
+ - Coordinated Motion
+ - Dependent Motion
+ - Independent Motion
+ - Synchronized Movement
+ - Counter-Movement
+ - Example: Floating tooltip anchors directly to its trigger button while moving slightly inward on open; modal backdrop fades in sync with panel scale-up.
+ - Anti-Boring Rule: Keep parent-child timing tightly linked so overlays and labels never visibly lag behind their anchors.
+
+//INTERACTIVE MOTION
+ - Cursor-Driven Motion
+ - Pointer-Driven Motion
+ - Hover-Driven Motion
+ - Click-Driven Motion
+ - Tap-Driven Motion
+ - Drag-Driven Motion
+ - Swipe-Driven Motion
+ - Scroll-Driven Motion
+ - Gesture-Driven Motion
+ - Touch-Responsive Motion
+ - Tilt-Responsive Motion
+ - Device-Motion-Responsive Motion
+ - Proximity-Based Motion
+ - Focus-Responsive Motion
+ - Input-Responsive Motion
+ - State-Responsive Motion
+ - Velocity-Responsive Motion
+ - Direction-Responsive Motion
+ - Magnetic Interaction Motion
+ - Physics-Based Interaction Motion
+ - Example: Drag-to-dismiss mobile sheet tracks finger 1:1 on swipe and snaps closed or rebounds based on release velocity; desktop showcase cards tilt subtly (`max 4deg`).
+ - Anti-Boring Rule: Scope pointer/hover reactions strictly to `@media (hover: hover)` so touch screens stay responsive and glitch-free.
+
+//UI AND INTERFACE MOTION
+ - Interface Transition Motion
+ - Navigation Motion
+ - Page Transition Motion
+ - Screen Transition Motion
+ - Component Transition Motion
+ - Layout Transition Motion
+ - Content Transition Motion
+ - Element Entrance Motion
+ - Element Exit Motion
+ - Element Repositioning Motion
+ - Element Expansion Motion
+ - Element Collapse Motion
+ - Shared-Element Motion
+ - Container Transformation Motion
+ - Modal Presentation Motion
+ - Drawer Presentation Motion
+ - Menu Expansion Motion
+ - Tab Transition Motion
+ - Scroll Position Motion
+ - Sticky Element Motion
+ - Floating Interface Motion
+ - Contextual Motion
+ - State Transition Motion
+ - Example: Clicking a compact product thumbnail smoothly expands or crossfades into the full detail view with shared visual continuity.
+ - Anti-Boring Rule: Every UI motion must answer "where did this come from, and where did it go?"—never animate randomly just for flash.
+
+//MOTION HIERARCHY
+ - Primary Motion
+ - Secondary Motion
+ - Tertiary Motion
+ - Main-Element Motion
+ - Supporting-Element Motion
+ - Background Motion
+ - Foreground Motion
+ - Accent Motion
+ - Attention-Directed Motion
+ - Focus-Directed Motion
+ - Parent Motion
+ - Child Motion
+ - Sequential Hierarchy Motion
+ - Independent Hierarchy Motion
+ - Layered Motion Hierarchy
+ - Example: On modal open, the dialog panel is Primary (`0ms`), backdrop scrim fades softly as Secondary (`0ms`), and subtle inner form fields settle as Tertiary (`40ms` delay).
+ - Anti-Boring Rule: One clear focal motion at a time—when everything screams for attention, nothing feels polished.
+
+//MOTION RELATIONSHIPS
+ - Synchronized Motion
+ - Asynchronized Motion
+ - Coordinated Motion
+ - Independent Motion
+ - Sequential Motion
+ - Simultaneous Motion
+ - Overlapping Motion
+ - Staggered Motion
+ - Cascading Motion
+ - Delayed Motion
+ - Anticipatory Motion
+ - Reactive Motion
+ - Responsive Motion
+ - Complementary Motion
+ - Contrasting Motion
+ - Counter-Motion
+ - Mirrored Motion
+ - Symmetrical Motion
+ - Asymmetrical Motion
+ - Call-and-Response Motion
+ - Example: Closing one open accordion row simultaneously collapses the old item while smoothly expanding the newly clicked item so height stays balanced.
+
+//MOTION PRINCIPLES
+ - Squash and Stretch
+ - Anticipation
+ - Staging
+ - Straight-Ahead Action
+ - Pose-to-Pose Action
+ - Follow-Through
+ - Overlapping Action
+ - Slow In and Slow Out
+ - Ease In and Ease Out
+ - Arcs
+ - Secondary Action
+ - Timing
+ - Spacing
+ - Exaggeration
+ - Solid Drawing
+ - Appeal
+ - Weight and Mass
+ - Balance
+ - Rhythm
+ - Flow
+ - Continuity
+ - Visual Hierarchy
+ - Motion Clarity
+ - Purposeful Movement
+ - Example: Follow-through keeps a badge or icon settling `30ms` after its parent card lands; clean staging dims background distractions so the user's eye lands on the active modal.
+
+//MOTION BEHAVIORS
+ - Smooth Motion
+ - Snappy Motion
+ - Subtle Motion
+ - Dramatic Motion
+ - Playful Motion
+ - Heavy Motion
+ - Lightweight Motion
+ - Soft Motion
+ - Rigid Motion
+ - Elastic Motion
+ - Mechanical Motion
+ - Robotic Motion
+ - Organic Motion
+ - Natural Motion
+ - Artificial Motion
+ - Fluid Motion
+ - Abrupt Motion
+ - Gradual Motion
+ - Responsive Motion
+ - Expressive Motion
+ - Restrained Motion
+ - Energetic Motion
+ - Calm Motion
+ - Aggressive Motion
+ - Deliberate Motion
+ - Unpredictable Motion
+ - Example: Choose *one* signature behavior per product—e.g., snappy & restrained for XMARKET/admin dashboards, calm & fluid for editorial portfolios.
+
+//MOTION PERCEPTION
+ - Apparent Motion
+ - Relative Movement
+ - Optical Flow
+ - Motion Parallax
+ - Motion Blur
+ - Directional Blur
+ - Speed Perception
+ - Depth Perception
+ - Visual Momentum
+ - Motion Continuity
+ - Motion Tracking
+ - Motion Persistence
+ - Spatial Awareness
+ - Temporal Perception
+ - Visual Weight
+ - Motion Emphasis
+ - Motion Contrast
+ - Motion Rhythm
+ - Motion Density
+ - Motion Legibility
+ - Example: Consistent motion speed across similar cards reinforces visual momentum and predictability without tiring the reader's eyes.
+
+//MOTION DESIGN STYLES
+ - Minimal Motion
+ - Micro Motion
+ - Ambient Motion
+ - Expressive Motion
+ - Cinematic Motion
+ - Editorial Motion
+ - Kinetic Motion
+ - Geometric Motion
+ - Organic Motion
+ - Fluid Motion
+ - Experimental Motion
+ - Abstract Motion
+ - Futuristic Motion
+ - Sci-Fi Motion
+ - Luxury Motion
+ - Playful Motion
+ - Mechanical Motion
+ - Material Motion
+ - Physics-Based Motion
+ - Neumorphic Motion
+ - Skeuomorphic Motion
+ - Brutalist Motion
+ - Motion Graphics Style
+ - Interface-Driven Motion
+ - Example: Default to **Minimal + Micro Motion** for high-trust web apps and marketplaces; use **Editorial** or **Luxury** pacing strictly for curated showcase landing pages.
+
+//MOTION CONTROL AND IMPLEMENTATION
+ - Timeline-Based Motion
+ - Keyframe-Based Motion
+ - Physics-Based Motion
+ - Spring-Based Motion
+ - Gesture-Based Motion
+ - Scroll-Linked Motion
+ - Scroll-Triggered Motion
+ - Path-Based Motion
+ - Constraint-Based Motion
+ - State-Based Motion
+ - Event-Driven Motion
+ - Procedural Motion
+ - Data-Driven Motion
+ - Real-Time Motion
+ - Frame-Based Motion
+ - Time-Based Motion
+ - Velocity-Based Motion
+ - Position-Based Motion
+ - Transform-Based Motion
+ - Sensor-Based Motion
+ - Motion Capture
+ - Motion Tracking
+ - Motion Blending
+ - Motion Interpolation
+ - Motion Sequencing
+ - Motion Choreography
+ - Example: Use CSS Transitions & Keyframes for state-based micro-motion, `IntersectionObserver` for scroll-triggered reveals, and `requestAnimationFrame` strictly for live scroll/pointer tracking.
+
+//MOTION QUALITY AND OPTIMIZATION
+ - Motion Smoothness
+ - Motion Consistency
+ - Motion Responsiveness
+ - Motion Stability
+ - Motion Precision
+ - Motion Predictability
+ - Motion Continuity
+ - Motion Fluidity
+ - Motion Performance
+ - Frame Rate Consistency
+ - Frame Pacing
+ - Low-Latency Motion
+ - Reduced Motion Support
+ - Motion Accessibility
+ - Motion Interruption
+ - Motion Cancellation
+ - Motion Reversal
+ - Motion Recovery
+ - Motion Synchronization
+ - Motion Cleanup
+ - Example: Animate exclusively GPU-composited `transform` and `opacity`, interrupt/reverse cleanly when users click mid-transition, and honor `@media (prefers-reduced-motion: reduce)` everywhere.
+
+//INTERACTIVITY TYPES (REFERENCE SOURCE — FILE 2 OF SKILLS)
+//PURPOSE: Broad, authentic interactivity patterns and concrete real-world examples so interfaces feel crisp, responsive, and human-crafted—never dead, laggy, or AI-slop.
+
+//POINTER INTERACTIONS
+ - Mouse Interaction
+ - Pointer Interaction
+ - Hover Interaction
+ - Click Interaction
+ - Double-Click Interaction
+ - Single-Click Interaction
+ - Right-Click Interaction
+ - Middle-Click Interaction
+ - Mouse Down Interaction
+ - Mouse Up Interaction
+ - Mouse Enter Interaction
+ - Mouse Leave Interaction
+ - Mouse Move Interaction
+ - Mouse Over Interaction
+ - Mouse Out Interaction
+ - Pointer Down Interaction
+ - Pointer Up Interaction
+ - Pointer Enter Interaction
+ - Pointer Leave Interaction
+ - Pointer Move Interaction
+ - Pointer Capture Interaction
+ - Cursor Tracking
+ - Cursor Following
+ - Cursor Position Detection
+ - Cursor Velocity Detection
+ - Cursor Direction Detection
+ - Cursor Proximity Detection
+ - Example: Subtle border tint and image zoom (`scale(1.03)`) on desktop card hover scoped strictly to `@media (hover: hover)`; pointer capture keeps range sliders smooth even when the cursor drifts outside the track.
+ - Anti-Boring Rule: Pair every pointer action with instant visual feedback (under `120ms`) so controls feel physically responsive.
+
+//TOUCH INTERACTIONS
+ - Touch Interaction
+ - Tap Interaction
+ - Double-Tap Interaction
+ - Triple-Tap Interaction
+ - Long-Press Interaction
+ - Touch and Hold
+ - Touch Down
+ - Touch Up
+ - Touch Move
+ - Touch Start
+ - Touch End
+ - Touch Cancel
+ - Multi-Touch Interaction
+ - Two-Finger Interaction
+ - Three-Finger Interaction
+ - Pinch Interaction
+ - Pinch-to-Zoom
+ - Spread Interaction
+ - Swipe Interaction
+ - Flick Interaction
+ - Drag with Touch
+ - Touch-and-Drag
+ - Touch Gesture Recognition
+ - Touch Position Detection
+ - Touch Pressure Detection
+ - Touch Area Detection
+ - Example: Mobile buttons use a minimum `44x44px` hit target with crisp `:active` compression (`scale(0.98)`); image galleries support natural two-finger pinch zoom inside modal lightboxes.
+ - Anti-Boring Rule: Never rely on desktop-only hover tooltips to reveal essential mobile actions—always keep primary controls tappable.
+
+//GESTURE INTERACTIONS
+ - Swipe Gesture
+ - Drag Gesture
+ - Pinch Gesture
+ - Spread Gesture
+ - Rotate Gesture
+ - Pan Gesture
+ - Zoom Gesture
+ - Scroll Gesture
+ - Flick Gesture
+ - Long-Press Gesture
+ - Double-Tap Gesture
+ - Multi-Tap Gesture
+ - Multi-Finger Gesture
+ - Edge-Swipe Gesture
+ - Pull-to-Refresh Gesture
+ - Swipe-to-Dismiss Gesture
+ - Swipe-to-Reveal Gesture
+ - Swipe-to-Navigate Gesture
+ - Drag-and-Drop Gesture
+ - Gesture-Based Navigation
+ - Custom Gesture Recognition
+ - Example: Bottom sheets and toast alerts track swipe-to-dismiss gestures 1:1 with finger movement and snap cleanly when released past threshold.
+ - Anti-Boring Rule: Always pair gestures with a visible fallback button (e.g., an `×` close button on modals) so users never get trapped.
+
+//KEYBOARD INTERACTIONS
+ - Keyboard Input
+ - Key Press Interaction
+ - Key Down Interaction
+ - Key Up Interaction
+ - Key Hold Interaction
+ - Key Release Interaction
+ - Keyboard Shortcut
+ - Hotkey Interaction
+ - Global Shortcut
+ - Contextual Shortcut
+ - Arrow-Key Navigation
+ - Tab Navigation
+ - Enter-Key Activation
+ - Space-Key Activation
+ - Escape-Key Dismissal
+ - Escape-Key Navigation
+ - Modifier-Key Interaction
+ - Multi-Key Combination
+ - Keyboard Command Palette
+ - Keyboard-Driven Navigation
+ - Keyboard Focus Management
+ - Keyboard Focus Trapping
+ - Keyboard Roving Tab Index
+ - Type-to-Search
+ - Character-Based Input
+ - Keyboard Game Controls
+ - Example: Pressing `/` focuses search; `Escape` closes the topmost modal or dropdown and restores focus to the trigger button; Arrow keys step cleanly through custom dropdown options.
+ - Anti-Boring Rule: Scope single-key shortcuts strictly outside `<input>`, `<textarea>`, and `[contenteditable]` so typing is never hijacked.
+
+//SCROLL INTERACTIONS
+ - Vertical Scrolling
+ - Horizontal Scrolling
+ - Free Scrolling
+ - Smooth Scrolling
+ - Native Scrolling
+ - Scroll Snapping
+ - Scroll-to-Section
+ - Scroll-to-Top
+ - Scroll-to-Bottom
+ - Scroll-to-Element
+ - Scroll-to-Anchor
+ - Scroll Restoration
+ - Infinite Scrolling
+ - Lazy Loading on Scroll
+ - Pull-to-Refresh
+ - Overscroll Interaction
+ - Scroll Locking
+ - Nested Scrolling
+ - Scroll Position Detection
+ - Scroll Direction Detection
+ - Scroll Velocity Detection
+ - Scroll Progress Tracking
+ - Scroll-Triggered Interaction
+ - Scroll-Linked Interaction
+ - Sticky Element Interaction
+ - Scroll-Based Navigation
+ - Example: Horizontal mobile chip rows use `scroll-snap-type: x proximity` with zero visible clutter; modals lock background scroll while keeping internal modal content scrollable (`overscroll-behavior: contain`).
+ - Anti-Boring Rule: Preserve native scroll physics—never hijack mouse wheels with sluggish artificial scroll-jacking libraries.
+
+//DRAG AND DROP INTERACTIONS
+ - Drag Interaction
+ - Drop Interaction
+ - Drag Start
+ - Drag Move
+ - Drag End
+ - Drag Enter
+ - Drag Leave
+ - Drag Over
+ - Drop Target Detection
+ - Drag Preview
+ - Drag Handle Interaction
+ - Drag Threshold Detection
+ - Freeform Dragging
+ - Constrained Dragging
+ - Axis-Locked Dragging
+ - Grid-Snapped Dragging
+ - Magnetic Dragging
+ - Multi-Element Dragging
+ - Reorder by Dragging
+ - Sortable List Interaction
+ - Kanban Drag and Drop
+ - File Drag and Drop
+ - Image Drag and Drop
+ - Upload by Dragging
+ - Drag-to-Resize
+ - Drag-to-Select
+ - Drag-to-Scroll
+ - Drag-to-Reposition
+ - Drag-to-Delete
+ - Drag-to-Expand
+ - Example: File dropzones highlight with a clean dashed accent border on `dragover` and immediately validate file type/size on drop; sortable lists show a subtle drop-line indicator.
+ - Anti-Boring Rule: Always provide a non-drag alternative (move up/down buttons or "Browse files" click trigger) for mobile and keyboard users.
+
+//FORM INTERACTIONS
+ - Text Input
+ - Number Input
+ - Password Input
+ - Email Input
+ - Search Input
+ - Date Input
+ - Time Input
+ - Date Range Selection
+ - File Input
+ - Image Upload
+ - Multiple File Selection
+ - Textarea Input
+ - Select Input
+ - Multi-Select Input
+ - Dropdown Selection
+ - Checkbox Selection
+ - Radio Selection
+ - Toggle Selection
+ - Range Slider
+ - Color Picker
+ - Form Submission
+ - Form Reset
+ - Form Validation
+ - Real-Time Validation
+ - Inline Validation
+ - Conditional Fields
+ - Dynamic Form Fields
+ - Field Dependencies
+ - Auto-Complete
+ - Auto-Suggest
+ - Auto-Fill
+ - Input Masking
+ - Character Counter
+ - Word Counter
+ - Password Visibility Toggle
+ - Input Focus
+ - Input Blur
+ - Input Clear
+ - Input Formatting
+ - Clipboard Paste
+ - Clipboard Copy
+ - Keyboard Input Handling
+ - Example: Inputs validate cleanly on blur (or after first submit attempt), show inline errors right below the field, preserve user-entered values on recoverable errors, and use `16px` font size on mobile to block iOS zoom.
+ - Anti-Boring Rule: Never yell at users with red error text on the very first keystroke before they finish typing an email or password.
+
+//SELECTION INTERACTIONS
+ - Text Selection
+ - Element Selection
+ - Single Selection
+ - Multiple Selection
+ - Range Selection
+ - Select All
+ - Deselect All
+ - Toggle Selection
+ - Select by Dragging
+ - Box Selection
+ - Lasso Selection
+ - Click-to-Select
+ - Shift-Click Selection
+ - Ctrl-Click Selection
+ - Multi-Item Selection
+ - Table Row Selection
+ - Grid Item Selection
+ - File Selection
+ - Selection Persistence
+ - Selection Highlighting
+ - Selection Grouping
+ - Selection Actions
+ - Example: Selecting one or more table rows smoothly reveals a compact contextual bulk-action bar (Export / Archive / Delete) without shifting the table layout.
+ - Anti-Boring Rule: Keep selected state unmistakable using both surface tint and a clear check/border signifier—never color alone.
+
+//NAVIGATION INTERACTIONS
+ - Link Navigation
+ - Internal Navigation
+ - External Navigation
+ - Route Navigation
+ - Back Navigation
+ - Forward Navigation
+ - Tab Navigation
+ - Breadcrumb Navigation
+ - Sidebar Navigation
+ - Drawer Navigation
+ - Dropdown Navigation
+ - Mega Menu Interaction
+ - Context Menu Navigation
+ - Keyboard Navigation
+ - Gesture Navigation
+ - Search-Based Navigation
+ - Command-Based Navigation
+ - Anchor Navigation
+ - Deep-Link Navigation
+ - Navigation History
+ - Route Guard Interaction
+ - Active Route Detection
+ - Navigation State Persistence
+ - Example: Active navigation link updates immediately with clear contrast and `aria-current="page"`; external links safely include `rel="noopener noreferrer"`.
+ - Anti-Boring Rule: Deep links and browser Back/Forward buttons must always work seamlessly without losing filters or breaking modals.
+
+//MENU AND OVERLAY INTERACTIONS
+ - Menu Open
+ - Menu Close
+ - Menu Toggle
+ - Dropdown Open
+ - Dropdown Close
+ - Dropdown Toggle
+ - Context Menu Open
+ - Context Menu Close
+ - Submenu Expansion
+ - Submenu Collapse
+ - Mega Menu Expansion
+ - Sidebar Open
+ - Sidebar Close
+ - Drawer Open
+ - Drawer Close
+ - Modal Open
+ - Modal Close
+ - Dialog Confirmation
+ - Popover Open
+ - Popover Close
+ - Tooltip Reveal
+ - Tooltip Dismissal
+ - Lightbox Open
+ - Lightbox Close
+ - Overlay Dismissal
+ - Click Outside to Close
+ - Escape to Close
+ - Focus Trap Interaction
+ - Nested Overlay Interaction
+ - Overlay Stacking
+ - Example: Every custom dropdown, popover, and modal supports click-outside close, `Escape` key dismissal, clean `z-index` layering, and focus return on close.
+ - Anti-Boring Rule: Never stack 3+ competing modals on top of each other—replace or route cleanly to a dedicated step view.
+
+//BUTTON AND CONTROL INTERACTIONS
+ - Button Click
+ - Button Press
+ - Button Hold
+ - Button Release
+ - Button Toggle
+ - Button Disable
+ - Button Enable
+ - Button Loading State
+ - Button Confirmation
+ - Button Repeat Action
+ - Toggle Switch
+ - Checkbox Toggle
+ - Radio Selection
+ - Segmented Control
+ - Stepper Control
+ - Increment Control
+ - Decrement Control
+ - Range Control
+ - Slider Control
+ - Knob Control
+ - Dial Control
+ - Switch Control
+ - Expand Control
+ - Collapse Control
+ - Show More
+ - Show Less
+ - Copy Button
+ - Share Button
+ - Download Button
+ - Upload Button
+ - Print Button
+ - Reset Button
+ - Undo Action
+ - Redo Action
+ - Example: Async submit buttons lock their width, disable immediately to prevent double-clicks, display a compact inline spinner, and re-enable cleanly on completion or error.
+ - Anti-Boring Rule: Never ship a dead button—every visible control must either execute a real action or display an honest disabled/coming-soon state.
+
+//CONTENT INTERACTIONS
+ - Expandable Content
+ - Collapsible Content
+ - Read More Interaction
+ - Read Less Interaction
+ - Show More Content
+ - Show Less Content
+ - Content Filtering
+ - Content Sorting
+ - Content Searching
+ - Content Switching
+ - Content Replacement
+ - Content Editing
+ - Inline Editing
+ - Rich Text Editing
+ - Content Highlighting
+ - Content Annotation
+ - Content Bookmarking
+ - Content Favoriting
+ - Content Rating
+ - Content Voting
+ - Content Sharing
+ - Content Copying
+ - Content Downloading
+ - Content Previewing
+ - Content Comparison
+ - Content Selection
+ - Content Reordering
+ - Content Pagination
+ - Example: Long descriptions collapse cleanly with an expandable "Read more" toggle; empty filtered views offer a 1-click "Reset filters" button.
+
+//MEDIA INTERACTIONS
+ - Play Media
+ - Pause Media
+ - Stop Media
+ - Resume Media
+ - Replay Media
+ - Mute Media
+ - Unmute Media
+ - Volume Control
+ - Volume Adjustment
+ - Playback Speed Control
+ - Playback Progress Control
+ - Timeline Scrubbing
+ - Seek Forward
+ - Seek Backward
+ - Fullscreen Toggle
+ - Picture-in-Picture
+ - Subtitle Toggle
+ - Caption Selection
+ - Audio Track Selection
+ - Video Quality Selection
+ - Frame-by-Frame Navigation
+ - Media Loop Toggle
+ - Playlist Selection
+ - Playlist Reordering
+ - Media Queue Management
+ - Image Zoom
+ - Image Pan
+ - Image Rotation
+ - Image Comparison
+ - Gallery Navigation
+ - Carousel Navigation
+ - Slideshow Control
+ - Example: Image galleries support left/right arrow keys, thumbnail strip sync, swipe on mobile, and clean counter readout (`2 / 6`).
+ - Anti-Boring Rule: Never auto-play audio or unmuted video on page load.
+
+//REAL-TIME INTERACTIONS
+ - Live Search
+ - Live Filtering
+ - Live Sorting
+ - Real-Time Validation
+ - Real-Time Preview
+ - Real-Time Editing
+ - Real-Time Updates
+ - Live Data Refresh
+ - Live Notifications
+ - Live Chat
+ - Typing Indicators
+ - Online Status
+ - Presence Detection
+ - Collaborative Editing
+ - Multi-User Interaction
+ - Shared Cursor Interaction
+ - Live Cursor Tracking
+ - Real-Time Synchronization
+ - Conflict Resolution
+ - Optimistic UI Updates
+ - Connection State Detection
+ - Reconnection Handling
+ - Offline Interaction
+ - Background Synchronization
+ - Example: Optimistic UI updates toggle bookmarks/cart counts immediately and roll back cleanly with an error toast if the server request fails.
+ - Anti-Boring Rule: Surface offline/reconnecting states calmly via a subtle banner—never freeze the entire UI silently.
+
+//SEARCH AND FILTER INTERACTIONS
+ - Search Submission
+ - Instant Search
+ - Live Search Suggestions
+ - Search Autocomplete
+ - Search History
+ - Search Query Editing
+ - Search Result Selection
+ - Search Result Preview
+ - Search Highlighting
+ - Search Clearing
+ - Search Refinement
+ - Search by Category
+ - Search by Tag
+ - Search by Date
+ - Search by Range
+ - Search by Location
+ - Single Filter
+ - Multiple Filters
+ - Filter Combination
+ - Filter Toggle
+ - Filter Reset
+ - Filter Persistence
+ - Advanced Filtering
+ - Faceted Filtering
+ - Sort Ascending
+ - Sort Descending
+ - Sort by Relevance
+ - Sort by Date
+ - Sort by Price
+ - Sort by Popularity
+ - Example: Live search debounces input (`200ms–300ms`), includes a crisp 1-tap clear (`×`) button, and shows real result counts with a clear empty state.
+
+//DATA AND TABLE INTERACTIONS
+ - Row Selection
+ - Column Selection
+ - Cell Selection
+ - Row Expansion
+ - Column Sorting
+ - Column Resizing
+ - Column Reordering
+ - Row Reordering
+ - Inline Cell Editing
+ - Table Filtering
+ - Table Searching
+ - Table Pagination
+ - Table Grouping
+ - Table Row Actions
+ - Table Context Menu
+ - Table Export
+ - Table Import
+ - Data Drill-Down
+ - Data Drill-Up
+ - Data Comparison
+ - Data Refresh
+ - Data Visualization Controls
+ - Chart Hover
+ - Chart Click
+ - Chart Zoom
+ - Chart Pan
+ - Chart Selection
+ - Chart Tooltip
+ - Chart Legend Toggle
+ - Chart Range Selection
+ - Example: Sortable columns show clear ascending/descending chevrons; wide tables scroll horizontally inside an `overflow-x-auto` wrapper with right-aligned `tabular-nums` numbers.
+
+//CLIPBOARD INTERACTIONS
+ - Copy to Clipboard
+ - Paste from Clipboard
+ - Cut to Clipboard
+ - Clipboard Read
+ - Clipboard Write
+ - Copy Text
+ - Copy Code
+ - Copy Link
+ - Copy Image
+ - Paste Image
+ - Paste Files
+ - Clipboard History
+ - Clipboard Formatting
+ - Clipboard Permission Handling
+ - Example: Clicking "Copy" writes via `navigator.clipboard.writeText()` (with clean fallback), swaps the icon to a checkmark for `1.5s`, and announces confirmation.
+
+//FILE INTERACTIONS
+ - File Selection
+ - File Upload
+ - File Download
+ - Multiple File Upload
+ - File Drag and Drop
+ - File Preview
+ - File Rename
+ - File Delete
+ - File Duplicate
+ - File Move
+ - File Copy
+ - File Search
+ - File Sorting
+ - File Filtering
+ - File Compression
+ - File Extraction
+ - File Import
+ - File Export
+ - File Sharing
+ - File Permission Management
+ - File Version Selection
+ - File Recovery
+ - File Replacement
+ - Folder Creation
+ - Folder Navigation
+ - Folder Expansion
+ - Folder Collapse
+ - Example: Upload inputs display immediate filename/size previews, validate allowed extensions before sending, and show crisp determinate progress bars.
+
+//DEVICE AND SENSOR INTERACTIONS
+ - Device Orientation
+ - Device Motion
+ - Accelerometer Input
+ - Gyroscope Input
+ - Geolocation Input
+ - Camera Access
+ - Microphone Access
+ - Ambient Light Detection
+ - Proximity Sensor Input
+ - Vibration Feedback
+ - Haptic Feedback
+ - Battery Status Detection
+ - Network Status Detection
+ - Screen Orientation Detection
+ - Device Capability Detection
+ - Hardware Keyboard Input
+ - Gamepad Input
+ - Pointer Lock
+ - Fullscreen API Interaction
+ - Touchscreen Detection
+ - Responsive Input Adaptation
+ - Example: Request camera, mic, or geolocation permissions strictly after an explicit user click—never auto-prompt on initial page load.
+
+//BROWSER INTERACTIONS
+ - Browser History Navigation
+ - Browser Back Handling
+ - Browser Forward Handling
+ - Page Visibility Detection
+ - Window Focus Detection
+ - Window Blur Detection
+ - Tab Visibility Handling
+ - Fullscreen Mode
+ - Clipboard Permission Request
+ - Notification Permission Request
+ - Camera Permission Request
+ - Microphone Permission Request
+ - Location Permission Request
+ - File System Access
+ - Share API Interaction
+ - Print Interaction
+ - Download Interaction
+ - Install PWA Interaction
+ - Offline Mode Interaction
+ - Network Reconnection
+ - Before-Unload Handling
+ - External Link Handling
+ - Browser Storage Interaction
+ - Example: Pause heavy timers/animations when `document.hidden` is true; prompt `beforeunload` confirmation only when real unsaved form edits exist.
+
+//ACCESSIBILITY INTERACTIONS
+ - Keyboard Accessibility
+ - Screen Reader Interaction
+ - Focus Navigation
+ - Focus Visibility
+ - Focus Restoration
+ - Focus Management
+ - Focus Trapping
+ - Accessible Dropdown Interaction
+ - Accessible Modal Interaction
+ - Accessible Menu Interaction
+ - Accessible Form Interaction
+ - ARIA State Updates
+ - Live Region Announcements
+ - Voice Control Interaction
+ - Speech Input
+ - Speech Output
+ - Switch Device Interaction
+ - High Contrast Interaction
+ - Reduced Motion Preference
+ - Text Scaling Support
+ - Alternative Input Support
+ - Accessible Error Feedback
+ - Example: Use `aria-expanded`, `aria-controls`, `aria-live="polite"` for dynamic status/toasts, and visible `:focus-visible` outlines on every interactive control.
+
+//FEEDBACK INTERACTIONS
+ - Hover Feedback
+ - Click Feedback
+ - Press Feedback
+ - Touch Feedback
+ - Focus Feedback
+ - Selection Feedback
+ - Loading Feedback
+ - Success Feedback
+ - Error Feedback
+ - Warning Feedback
+ - Information Feedback
+ - Validation Feedback
+ - Confirmation Feedback
+ - Progress Feedback
+ - Empty State Feedback
+ - Connection Feedback
+ - Permission Feedback
+ - Undo Feedback
+ - Retry Feedback
+ - Action Completion Feedback
+ - Example: Every meaningful user action produces a proportional response—tiny press dip for taps, inline check for copies, brief toast with optional "Undo" for deletes.
+
+//SOCIAL INTERACTIONS
+ - Like Interaction
+ - Unlike Interaction
+ - Follow Interaction
+ - Unfollow Interaction
+ - Subscribe Interaction
+ - Unsubscribe Interaction
+ - Comment Interaction
+ - Reply Interaction
+ - Mention Interaction
+ - Tagging Interaction
+ - Sharing Interaction
+ - Reposting Interaction
+ - Bookmark Interaction
+ - Save Interaction
+ - Rating Interaction
+ - Review Submission
+ - Voting Interaction
+ - Poll Participation
+ - Reaction Selection
+ - Messaging Interaction
+ - Chat Interaction
+ - User Blocking
+ - User Reporting
+ - Example: Like/bookmark toggles respond immediately with optimistic state while persisting safely in the background; destructive reports/blocks require a brief confirmation step.
+
+//STATE AND CONTEXT INTERACTIONS
+ - Default State
+ - Hover State
+ - Focus State
+ - Active State
+ - Pressed State
+ - Selected State
+ - Checked State
+ - Unchecked State
+ - Disabled State
+ - Read-Only State
+ - Loading State
+ - Success State
+ - Error State
+ - Warning State
+ - Expanded State
+ - Collapsed State
+ - Open State
+ - Closed State
+ - Empty State
+ - Filled State
+ - Valid State
+ - Invalid State
+ - Dirty State
+ - Pristine State
+ - Connected State
+ - Disconnected State
+ - Online State
+ - Offline State
+ - Active Context
+ - Contextual Actions
+ - State Persistence
+ - State Restoration
+ - Example: Every view cleanly handles all 4 essential states: **Loading** (skeleton), **Empty** (helpful action), **Error** (retry button), and **Success/Populated**.
+
+//ADVANCED INTERACTION PATTERNS
+ - Progressive Disclosure
+ - Contextual Interaction
+ - Direct Manipulation
+ - Predictive Interaction
+ - Adaptive Interaction
+ - Intent-Based Interaction
+ - Multi-Step Interaction
+ - Sequential Interaction
+ - Conditional Interaction
+ - Branching Interaction
+ - Nested Interaction
+ - Chained Interaction
+ - Compound Interaction
+ - Collaborative Interaction
+ - Conversational Interaction
+ - Voice-Driven Interaction
+ - Gesture-Driven Interaction
+ - Spatial Interaction
+ - Immersive Interaction
+ - Gamified Interaction
+ - Personalized Interaction
+ - AI-Assisted Interaction
+ - Automation-Based Interaction
+ - Event-Driven Interaction
+ - State-Driven Interaction
+ - Event Delegation
+ - Interaction Composition
+ - Example: Use progressive disclosure (compact card -> detail drawer, or basic fields -> "Advanced options" toggle) to keep interfaces calm and fast instead of dumping every setting on screen at once.
+
+//INTERACTION DESIGN PRINCIPLES
+ - Discoverability
+ - Affordance
+ - Signifiers
+ - Feedback
+ - Consistency
+ - Predictability
+ - Learnability
+ - Usability
+ - Accessibility
+ - Responsiveness
+ - Direct Manipulation
+ - User Control
+ - Error Prevention
+ - Error Recovery
+ - Forgiveness
+ - Reversibility
+ - Immediate Feedback
+ - Progressive Disclosure
+ - Clear Interaction Hierarchy
+ - Input Consistency
+ - Context Awareness
+ - Intent Recognition
+ - Minimal Interaction Cost
+ - Reduced Cognitive Load
+ - Touch Target Accuracy
+ - Interaction Clarity
+ - State Visibility
+ - Graceful Failure
+ - Example: Make interactive elements visibly interactive (clear button contrast, `cursor: pointer`, crisp hover/focus states) while keeping static labels calm and non-clickable.
+
+//INTERACTION PERFORMANCE AND RELIABILITY
+ - Input Responsiveness
+ - Low-Latency Interaction
+ - Event Handling Efficiency
+ - Debounced Input
+ - Throttled Input
+ - Event Cleanup
+ - Pointer Event Optimization
+ - Touch Event Optimization
+ - Scroll Performance
+ - Keyboard Responsiveness
+ - Async Interaction Handling
+ - Duplicate Action Prevention
+ - Race Condition Prevention
+ - Request Cancellation
+ - Interaction State Synchronization
+ - Optimistic Update Recovery
+ - Offline Interaction Handling
+ - Error Recovery
+ - Interaction Timeout Handling
+ - Input Validation
+ - Permission State Handling
+ - Reduced Motion Compatibility
+ - Example: Debounce search inputs (`250ms`), throttle scroll handlers (`passive: true` + `requestAnimationFrame`), cancel stale fetches via `AbortController`, and clean up listeners on unmount.

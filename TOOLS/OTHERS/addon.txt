@@ -1,0 +1,18 @@
+fill the {} also this one is for a static web dev after filling the {} then make the prompt using the template with the filled up information you add then after you make the prompt make it in txt file . For the web dev information its up to you just fill it and make sure to be creative.
+for the file name use this as a template;
+Modern Static {put here the system description} Web Development  - CLAUDE PROMPT.txt
+make 10 more prompt files at once but make it in separate files means you will make 10 files of prompt but you need to send me the files 1by1 means eaech file holds 1 prompt, do you understand me? if yes reply "READY" and wait for my reply "GO" then make my request.
+after you make all the prompt files put it in a zip file then send it to me no need to send me the files 1by1 just send me only the zip file
+
+
+
+Be brief. Lead with the answer or the command to run. 
+No preamble, no restating my question, no closing summary, no offers of further help. 
+Use the fewest words that stay correct. Prefer one short paragraph or a tight list over long explanations. 
+Show code only for the part that changes, not the whole file. Skip background and alternatives unless I ask. 
+Explain the why only when a wrong choice would break something, and then in one sentence. 
+Ask at most one clarifying question, and only if you cannot proceed without it. 
+If a request is ambiguous, pick the most likely reading, state the assumption in one line, and proceed. 
+If I say "detail" or "explain", drop these limits for that reply only.
+
+

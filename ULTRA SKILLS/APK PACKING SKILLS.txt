@@ -1,0 +1,63 @@
+//APK PACKAGING & ANDROID APP DISTRIBUTION (PWA -> APK / AAB)
+ - Treat Android packaging as an extension of a solid PWA: finish and verify the live HTTPS PWA first (installable manifest, working service worker, offline fallback, responsive mobile layout) before wrapping it into an `.apk` or `.aab`.
+ - NEVER try to compile full Android/Gradle/JDK toolchains inside Acode's mobile Alpine container — use cloud packaging (**PWABuilder** / **GitHub Actions**) or a desktop machine with Android Studio / JDK 17+.
+
+ - **Choose the Right Packaging Path**
+   - **TWA (Trusted Web Activity — Recommended for pure PWAs)**:
+     - Wraps your live HTTPS web app inside full-screen Chrome on Android with **zero address bar**, shared browser storage/cookies, automatic web updates (no APK rebuild needed for UI/content changes), and tiny file size.
+     - Best tools: **PWABuilder** (fastest, generates signed APK + AAB + Digital Asset Links file) or **Bubblewrap CLI** (repeatable CLI/CI builds).
+     - Requirement: Must be served over **HTTPS** with valid Digital Asset Links (`/.well-known/assetlinks.json`) to hide the browser URL bar.
+   - **Capacitor (Recommended when you need native Android APIs)**:
+     - Bundles your compiled `dist/` web assets locally inside the APK/AAB (true offline bundle) and unlocks native plugins (Camera, Push Notifications, Biometrics, Filesystem, Share Sheet, Barcode/QR Scanner, Haptics, NFC).
+     - Trade-off: Slightly larger app size and requires rebuilding/re-uploading the APK/AAB whenever bundled web code changes (unless using a live-update strategy).
+   - **Avoid legacy raw WebView wrappers**: They often fail modern Play Store policies, break service workers/OAuth logins, lack passkey/WebAuthn support, and get flagged as thin spam wrappers.
+
+ - **Mandatory PWA Prerequisites (Must Pass Before Packaging)**
+   - **Valid `manifest.webmanifest` / `manifest.json`**:
+     - `name` (full app name) and `short_name` (<=12 chars so launcher labels do not truncate)
+     - `start_url` (e.g., `"/"` or `"/?source=pwa"`), `scope` (`"/"`), `display` (`"standalone"`), `orientation` (if needed), `theme_color`, and `background_color`
+     - Complete icon set: `192x192` and `512x512` PNGs (**no SVGs** for Android launcher icons), including a dedicated **`maskable`** icon (keep critical logo artwork inside the central 80% safe zone so Android's circle/squircle crops never clip it)
+     - `id` field set explicitly and never changed later (changing it treats the app as a brand-new install)
+   - **Working Service Worker**:
+     - Registered cleanly over HTTPS with a real offline fallback page (PWABuilder and Play Store reviewers reject apps that show the Chrome dinosaur offline screen).
+   - **Mobile App UX Hygiene**:
+     - Proper viewport meta (`width=device-width, initial-scale=1, viewport-fit=cover`) and CSS safe-area insets (`env(safe-area-inset-top)`, `env(safe-area-inset-bottom)`) so content never hides behind notches, camera cutouts, or gesture bars.
+     - Crisp splash screen matching `background_color` + `theme_color` with zero white flash on launch.
+     - Android hardware **Back button** handled gracefully (close open modals/drawers first, navigate router history second, exit app only on root screen).
+     - Disable unwanted text-selection highlights and pull-to-refresh glitches where they break native-app feel (keep selectable text on readable content/inputs).
+
+ - **Digital Asset Links (`assetlinks.json`) — Hiding the Chrome URL Bar in TWA**
+   - Host the verification file at **`https://<your-domain>/.well-known/assetlinks.json`** (exact path, HTTP `200 OK`, `Content-Type: application/json`, **no redirects**, no auth wall, accessible to crawlers).
+   - Match the exact Android **`package_name`** (e.g., `com.yourbrand.app`) and the **SHA-256 signing certificate fingerprint** (`sha256_cert_fingerprints`).
+   - **Critical Play Store trap**: If Google Play App Signing is enabled, Google re-signs your app with its *own* app signing key. You **must** add **both** your local upload key SHA-256 (for sideloaded APKs) **and** the **Play Store App Signing key SHA-256** (copied from Play Console -> App Integrity / Setup -> App signing) into `assetlinks.json`, or the Chrome URL bar will suddenly reappear on Play Store installs.
+   - SPA rewrite trap: Ensure `_redirects` / `vercel.json` / `render.yaml` / Hono router does **not** rewrite `/.well-known/assetlinks.json` to `index.html`.
+
+ - **Keystore & Signing Security (Lose This = Cannot Update App)**
+   - Generate a production release keystore (`.jks` or `.keystore`) with a strong password and back it up securely in **at least two private, offline/encrypted places** (e.g., encrypted cloud vault + local backup).
+   - **Never commit** `.jks`, `.keystore`, `signing.properties`, or keystore passwords to GitHub or public repos. Add `*.jks`, `*.keystore`, and `keystore.properties` to `.gitignore`.
+   - Never use the debug keystore for production or Play Store uploads.
+   - Keep `applicationId` / `package_name` identical forever once published, and strictly increment **`versionCode`** (integer: `1`, `2`, `3`...) on every single release build (`versionName` is user-facing like `"1.0.0"`).
+
+ - **APK vs. AAB & Distribution Targets**
+   - **`.apk` (Android Package)**: Use for **direct sideloading**, internal testing, WhatsApp/website direct downloads, or non-Play stores. Remember: Android blocks installs from unknown sources until the user explicitly allows it for that browser/file manager.
+   - **`.aab` (Android App Bundle)**: Mandatory format for **Google Play Store** uploads. Google generates optimized split APKs per user device automatically.
+   - For **APK testing across devices**, verify the signed release APK on both a clean mobile install (never just inside Chrome) and a different screen size / Android version if available.
+
+ - **OAuth, Payments, Deep Links & Common TWA/APK Gotchas**
+   - **External links & payments**: Configure `target="_blank"` or external URL intents properly so payment gateways, social links, and PDF/file downloads open cleanly without trapping the user inside a dead-end modal with no back button.
+   - **OAuth / Google Login**: Remember TWA shares Chrome's session/cookies, which makes OAuth work smoothly — whereas isolated WebViews often get blocked by Google's `disallowed_useragent` policy.
+   - **Notifications & Push**: Keep Web Push / Service Worker notifications configured cleanly; for TWA, delegate notification permission properly and test notification tap deep-links back into the right route.
+   - **Stale cached UI after deploying a web update**: Use proper Service Worker cache busting / versioned asset hashes (Vite handles this automatically for JS/CSS) and verify `index.html` is never permanently cache-locked (`network-first` or short revalidation).
+   - **Google Play policy readiness**:
+     - Public **Privacy Policy URL** (required in Play Console and inside the app)
+     - **In-app & web Account Deletion link/flow** if the app lets users create accounts
+     - Accurate **Data Safety** form matching every analytics, payment, auth, and storage SDK actually used
+     - Provide real app screenshots, feature graphic, and a short demo login if reviewers hit an auth wall
+
+ - **Pre-Release APK/AAB Verification Checklist**
+   - Live HTTPS PWA passes manifest + service worker + offline fallback audit (no console errors, no 404 icons).
+   - `/.well-known/assetlinks.json` returns raw JSON `200 OK` with the correct `package_name` and SHA-256 fingerprint(s).
+   - App launches full-screen **without** a Chrome address bar, shows the right icon/name/splash screen, and respects status bar & bottom gesture safe areas.
+   - Hardware Back button navigates properly instead of instantly killing the app on nested screens.
+   - Keystore is backed up outside Git and `versionCode` is incremented from the previous build.
+   - Direct install test completed on a real Android phone (cold launch, login, offline screen, reconnect, file download/upload, payment redirect return).

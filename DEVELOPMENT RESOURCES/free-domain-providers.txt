@@ -1,0 +1,91 @@
+FREE DOMAIN PROVIDERS (checked December 13, 2026)
+Main free options found, not every provider in existence. Terms can change.
+A permanent free .com is not on this list. Most options are subdomains.
+
+QUICK PICKS
+Developer portfolio: is-a.dev
+Need it fast:        DigitalPlat (dpdns.org)
+Students:            GitHub Student Developer Pack
+
+
+FREE DOMAIN NAMES
+-----------------
+
+1. EU.org
+   Link:   https://nic.eu.org
+   Gives:  yourname.eu.org
+   Limit:  Not stated
+   Others: Free with no renewal fee. Manual approval can take days to months
+
+2. PP.UA
+   Link:   https://pp.ua
+   Gives:  yourname.pp.ua
+   Limit:  Not stated
+   Others: Renew yearly, owner details are public, registrar may charge a fee
+
+3. DigitalPlat FreeDomain
+   Link:   https://github.com/DigitalPlatDev/FreeDomain
+   Gives:  yourname.dpdns.org
+   Limit:  Limited free slots per account
+   Others: DNS dashboard. Availability of its other endings varies
+
+
+FREE DEVELOPER SUBDOMAINS
+-------------------------
+
+4. is-a.dev
+   Link:   https://is-a.dev
+   Gives:  yourname.is-a.dev
+   Limit:  Not stated
+   Others: For developer sites, apply through a GitHub pull request
+
+5. js.org
+   Link:   https://js.org
+   Gives:  yourname.js.org
+   Limit:  Not stated
+   Others: JavaScript projects only, apply through GitHub
+
+
+HOME SERVER HOSTNAMES (DYNAMIC DNS)
+-----------------------------------
+
+6. DuckDNS
+   Link:   https://www.duckdns.org
+   Gives:  yourname.duckdns.org
+   Limit:  5
+   Others: No monthly confirmation
+
+7. No-IP
+   Link:   https://www.noip.com
+   Limit:  1 to 3 (sources differ)
+   Others: Must confirm every 30 days
+
+8. FreeDNS
+   Link:   https://freedns.afraid.org
+   Limit:  5 subdomains
+   Others: No ads
+
+9. Dynu
+   Link:   https://www.dynu.com
+   Gives:  yourname.freeddns.org
+   Limit:  Not stated
+   Others: No monthly confirmation
+
+
+STUDENTS ONLY (free for the first year)
+---------------------------------------
+Apply at https://education.github.com/pack
+
+10. Namecheap: 1 .me domain + SSL certificate   https://nc.me
+11. Name.com:  1 domain (such as .dev or .app)  https://www.name.com
+12. .TECH:     1 .tech domain                   https://get.tech
+
+Cancel auto-renew if you do not want to pay after the first year.
+
+
+FREE WITH YOUR HOSTING
+----------------------
+Cloudflare Pages: yourname.pages.dev
+Vercel:           yourname.vercel.app
+Netlify:          yourname.netlify.app
+GitHub Pages:     yourname.github.io

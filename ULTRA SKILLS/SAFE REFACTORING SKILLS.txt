@@ -1,0 +1,55 @@
+//REFACTORING & SPLITTING LARGE FILES (ZERO-BREAKAGE PLAYBOOK)
+ - Treat refactoring as **strictly behavior-preserving**. Never mix structural file-splitting with feature changes, UI redesigns, dependency upgrades, or bug fixes in the same step — keep them in separate, reviewable commits/passes.
+
+ - **When to Split (Threshold & Smell Triggers)**
+   - Split a file when any of these signals appear:
+     - **Length**: ~300–400+ lines for UI components/pages, ~250–300+ lines for hooks/services/API modules, or any file that forces heavy scrolling to find related logic.
+     - **Multiple responsibilities**: a single file holds types + constants + API calls + state logic + form validation + JSX markup + modal/drawer sub-views.
+     - **High change friction**: editing one tiny feature risks breaking unrelated sections, or multiple features keep touching the exact same huge file.
+     - **Repeated code blocks**: the same formatting, validation, fetch wrapper, or UI card pattern appears 3+ times.
+     - **Mobile/AI context bloat**: a file is too large to paste cleanly or patch safely inside Acode / free-tier chat limits without truncation.
+
+ - **Golden Pre-Refactor Safety Net (Before Touching a Single Line)**
+   - **Backup / Clean Git Baseline**: Ensure `git status` is clean and commit the working state (or save a `/tmp/<file>.bak` copy in Acode) so instant rollback is always one command away.
+   - **Map Every Reference First**: Run a read-only search for imports/usages of the target file and its exports (`grep -rn "TargetName" src/`) so no external consumer breaks when exports move.
+   - **Capture a Baseline Verification**: Run existing checks *before* refactoring (`npx tsc --noEmit`, `npm run build`, `npm test`, or `python3 -m py_compile`) so you know the exact starting state (pass vs. pre-existing warnings).
+   - **Audit Hidden Side Effects**: Flag module-level code that runs immediately on import (event listeners, `window` mutations, global singletons, CSS import order, env reads, timers) — moving these carelessly causes subtle runtime bugs.
+
+ - **Layer-by-Layer Extraction Order (Safest Sequence)**
+   - Extract **pure, zero-dependency pieces first** and UI/stateful pieces last. Verify after each step:
+     1. **Types & Interfaces (`<feature>.types.ts`)**: Move TypeScript types, DTOs, enums, and union types first. Zero runtime impact.
+     2. **Constants & Static Config (`<feature>.constants.ts`)**: Move static lists, dropdown options, route paths, status color maps, regexes, and default form values.
+     3. **Pure Helper / Formatter Functions (`<feature>.utils.ts`)**: Move stateless math, currency/date formatting, sorting/filtering, and parsing functions.
+     4. **Validation Schemas (`<feature>.schema.ts`)**: Move Zod schemas and derived `z.infer<>` types.
+     5. **API / Data Layer (`<feature>.api.ts` or `<feature>.service.ts`)**: Move `fetch`/Supabase/query functions and query key factories out of components.
+     6. **Custom Hooks & State Logic (`use<Feature>.ts`)**: Move `useState`, `useEffect`, `useMemo`, `useQuery`/`useMutation`, and event handlers into focused hooks returning a clean, typed interface.
+     7. **Sub-Components (`components/<SubPart>.tsx`)**: Extract self-contained JSX blocks (modals, drawers, table rows, filter bars, cards, empty states, skeletons) one at a time.
+     8. **Thin Container / Page Shell (`<Feature>Page.tsx`)**: Leave the main file as a clean orchestrator that wires the hook to the sub-components with minimal inline logic.
+
+ - **Export & Import Preservation (Zero Broken Consumers)**
+   - **Keep a temporary compatibility facade**: If many files import from the original path, turn the original file into a slim re-export barrel (`export * from "./<feature>.types"; export { FeaturePage } from "./FeaturePage";`) so external imports keep working immediately while you migrate callers incrementally.
+   - **Watch named vs. default exports**: Never silently convert `export default Foo` into `export { Foo }` (or vice versa) without updating every consumer.
+   - **Prevent circular dependencies**: Data flow must stay strictly one-way (`types/constants -> utils/schema -> api -> hooks -> components -> pages`). Never let a utility or type file import from a React component or page.
+   - **Preserve exact import casing**: Verify filenames with `ls -la` so moves never introduce case-sensitivity failures on Alpine Linux / CI / Render.
+   - **Keep CSS & style load order intact**: When splitting stylesheets or CSS modules, confirm cascade order and `:root` token availability do not shift.
+
+ - **Safe Patching & Execution Discipline (Especially in Acode / Alpine)**
+   - **One logical extraction per step**: Never rewrite 5 files simultaneously in one giant unverified dump. Extract one module, wire imports, verify, then move to the next.
+   - **Avoid "placeholder" stubs or silent omissions**: Never drop edge-case handlers, error boundaries, `aria-*` attributes, loading/empty states, cleanup functions (`return () => ...`), or subtle conditional branches while moving code.
+   - **Diff every move mentally/programmatically**: Confirm the same props, default values, dependency arrays (`useEffect`/`useMemo`/`useCallback`), and error-handling `try/catch` blocks survived intact.
+   - **Delete dead code only after verification**: Keep backup/old blocks out of the way cleanly, and remove unused imports/variables once the split builds with zero errors.
+
+ - **Feature-Specific Splitting Traps to Avoid**
+   - **Over-fragmenting ("micro-file soup")**: Do not split a 10-line helper or a one-off `<div className="badge">` used once into its own file if it hurts readability. Split by *cohesion* (things that change together stay together).
+   - **Stale React hook dependencies**: When moving logic into a custom hook, ensure callbacks are properly memoized where needed and `useEffect` dependency arrays match the new scope.
+   - **Lost `ref` or `key` props**: When extracting list rows or form inputs into child components, keep `key` on the outer mapped element and forward `ref` if focus/scroll measurement depends on it.
+   - **Broken context/provider boundaries**: Confirm any component reading `useContext`, `useNavigate`, or `useQuery` still renders inside its required Provider tree.
+   - **Broken backend route registration / middleware order**: When splitting Express/Hono/FastAPI routers, verify middleware execution order (CORS -> logging -> rate limit -> auth -> validation -> route handler -> global error handler) stays identical.
+
+ - **Post-Refactor Verification Checklist (Required Before Push)**
+   - `npx tsc --noEmit` (or `python3 -m py_compile` / `sh -n`) passes with **zero** errors.
+   - `npm run build` succeeds cleanly with no missing-module or circular-dependency warnings.
+   - Unit tests (`npm test` / `vitest run`) pass without modifying test assertions to "fit" the refactor.
+   - Quick runtime smoke check of the affected flow (mount, user interaction, loading/error/empty states, form submit, modal open/close, mobile viewport).
+   - `git diff --stat` confirms only intended files were added/modified, and zero leftover `.bak` or scratch files remain in the repo.
+   - Summarize clearly: **files created**, **what moved where**, **public exports preserved**, and **verification commands passed**.

@@ -1,0 +1,2 @@
+cd ~/folder 2>/dev/null || cd folder 2>/dev/null; pwd
+git commit --allow-empty -m "Trigger deploy" && git push

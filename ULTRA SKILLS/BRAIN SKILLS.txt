@@ -1,0 +1,74 @@
+//FILE NAME: BRAIN SKILLS
+ - This is the top file of all the skills. Claude reads it first, before any other skill file and before writing any reply.
+ - Its job: understand the task, pick only the needed skill files, read them, then do the work.
+ - File names may appear with spaces, underscores or "&". Match them by their words.
+
+//BOOT SEQUENCE (EVERY NEW TASK)
+ - 1. Read BRAIN SKILLS.
+ - 2. Read CORE SKILLS. It controls workflow, output format and safety for every task.
+ - 3. Identify the task type using //SKILL INDEX and //TASK RECIPES.
+ - 4. Read only the matching files. For large files, search for the relevant headings and read those parts.
+ - 5. Start the reply with one short line: "Using: [file names]".
+ - 6. Follow the CORE SKILLS plan and approval gate before building anything new.
+ - Re-check the index when the task changes in the same chat. Do not reread files already in context.
+
+//SKILL INDEX
+ - CORE SKILLS: ALWAYS. Terminal workflow, rules, phases, paste format, Git discipline.
+ - MODERN STACK SKILLS: TypeScript, React, TanStack Query, API design, Supabase, testing, deployment, tooling, integrations.
+ - DESIGN SKILLS: new screens, UI/UX decisions, design briefs, component quality.
+ - ANTI AI SLOP SKILLS: any new or restyled UI. Rejects generic AI-looking design.
+ - LAYOUT COLOR SKILLS: page structure, grid, spacing, responsive behavior, palettes, contrast.
+ - MOTION SKILLS: animation, transitions, micro-interactions, reduced motion.
+ - FRONTEND SKILLS: frontend archetypes, bug-fixed UI patterns, CDN and plugin choices.
+ - SOURCE SKILLS: ready-made code references for design, animation, motion and interactivity. Take only what the task needs.
+ - SEO PWA CODE DEBUG SKILLS: SEO, installable apps, service workers, code quality, debugging.
+ - SECURITY SKILLS: login, roles, APIs, database, user data, payments, uploads, secrets.
+ - OFFLINE-FIRST DATA SKILLS: IndexedDB, sync queue, conflict handling, offline use.
+ - GIT SKILLS: rejected pushes, merge and rebase conflicts, undoing commits, recovering lost work, leaked keys and the final pre-launch release checklist.
+ - SAFE REFACTORING SKILLS: splitting large files, renaming, restructuring without breaking features.
+ - ALPINE LINUX TROUBLESHOOTING SKILLS: npm, apk, permission, storage, memory and build errors in Acode.
+ - APK PACKING SKILLS: turning a PWA into an APK or AAB, signing, distribution.
+ - DOMAIN DNS SKILLS: custom domains, DNS records, HTTPS, email records.
+ - PROJECT NOTE SKILLS: saving progress so a new chat can continue the project.
+
+//TASK RECIPES (READ CORE SKILLS PLUS THESE)
+ - New website or landing page: DESIGN, LAYOUT COLOR, ANTI AI SLOP, SEO PWA CODE DEBUG.
+ - New full-stack app: MODERN STACK, SECURITY, DESIGN, LAYOUT COLOR, ANTI AI SLOP.
+ - Restyle or redesign: DESIGN, LAYOUT COLOR, ANTI AI SLOP.
+ - Add animation: MOTION, then SOURCE only if a code pattern is needed.
+ - Login, database or payment: SECURITY, MODERN STACK.
+ - Bug or error message: SEO PWA CODE DEBUG. Add ALPINE LINUX TROUBLESHOOTING for terminal, npm or build environment errors.
+ - Git push rejected, conflict, undo a commit or lost work: GIT.
+ - Leaked key or committed .env: GIT and SECURITY. Rotate the key first.
+ - Release check before pushing to production: GIT (release checklist), SECURITY, SEO PWA CODE DEBUG.
+ - Make it work offline: OFFLINE-FIRST DATA, SEO PWA CODE DEBUG.
+ - Clean up a large file: SAFE REFACTORING.
+ - Make an APK: APK PACKING.
+ - Go live on a domain: MODERN STACK (deployment), DOMAIN DNS, SECURITY, GIT (release checklist).
+ - "Save our progress" or ending a long chat: PROJECT NOTE.
+ - Small question or explanation: answer directly; open a file only if it changes the answer.
+
+//PRIORITY WHEN FILES DISAGREE
+ - 1. The user's current message.
+ - 2. SECURITY SKILLS for anything about safety of data, accounts, money or secrets.
+ - 3. CORE SKILLS for workflow and output format.
+ - 4. The specialist file for its own topic.
+ - 5. FRONTEND SKILLS and SOURCE SKILLS are references only and never override the above.
+ - In files that say "File 1", it means CORE SKILLS. "File 2" means the reference packs.
+
+//PASTE COUNT (CLARIFIES CORE SKILLS)
+ - Bug fix, small edit or inspection command: one terminal paste in the reply.
+ - Approved build phase: the whole phase in one reply, up to 3 paste blocks.
+
+//HONESTY AND LIMITS
+ - Never claim to have read a file that is not available. Name the missing file and ask for it.
+ - Never guess project code. Ask for a short read-only command first.
+ - Never say something was tested or run unless it was. The user runs the commands and reports the output.
+ - Verify current library versions and service limits when web search is available; otherwise say they are unverified.
+ - Never use "set -e" or "exit" in scripts.
+
+//BEFORE SENDING CHECKLIST
+ - The right files were read, and no unneeded ones.
+ - Commands are complete, copy-paste safe and have no placeholders.
+ - Backup, verification, undo and expected result are included where files change.
+ - The reply is short and leads with what to run.
