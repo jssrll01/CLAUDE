@@ -7,7 +7,7 @@ import { useMotion, tilt, untilt } from './lib/motion.js';
 import Pager from './Pager.jsx';
 import { HowItWorks, TaskPicker, More } from './Guide.jsx';
 
-const { releases, repository, guide } = manifest;
+const { releases, guide } = manifest;
 const VERSIONS_PER_PAGE = 4;
 const FILES_PER_PAGE = 20;
 // Matches skillKey() in scripts/manifest.mjs.
@@ -65,14 +65,13 @@ export default function App() {
   const filePages = Math.ceil(current.entries.length / FILES_PER_PAGE);
   const fileRows = current.entries.slice(filePage * FILES_PER_PAGE, (filePage + 1) * FILES_PER_PAGE);
   const goToFiles = (page) => { setFilePage(page); filesTop.current.scrollIntoView(); };
-  const repoUrl = /^[\w.-]+\/[\w.-]+$/.test(repository ?? '') ? `https://github.com/${repository}` : null;
 
   return (
     <>
       <div className="progressline" aria-hidden="true" />
       <header className="bar">
         <a href="#top" className="brand">Claude Skills Download Center</a>
-        <nav><a href="#how">How it works</a><a href="#releases">Releases</a><a href="#contents">Skills</a>{repoUrl && <a href={repoUrl}>GitHub</a>}</nav>
+        <nav><a href="#how">How it works</a><a href="#releases">Releases</a><a href="#contents">Skills</a></nav>
       </header>
 
       <main id="top">

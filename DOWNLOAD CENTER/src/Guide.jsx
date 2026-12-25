@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Check, Copy } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { Check, ChevronDown, Copy } from 'lucide-react';
 
 const STEPS = [
   ['Unzip the download', 'Extract the latest ZIP on your phone or computer.'],
@@ -7,6 +7,7 @@ const STEPS = [
   ['Claude reads and picks', 'It reads Brain Skills, then Core Skills, then only the files the task needs, and names them in a line starting “Using:”.'],
   ['Approve the plan', 'Before building something new, Claude shows a plan and waits for you.'],
   ['Run and report back', 'Run the commands in your terminal, Acode on a phone or VS Code on desktop, and send back the output.'],
+  ['Save your progress', 'Before ending a long chat, send /handoff. Paste the summary into a new chat to continue where you stopped.'],
 ];
 
 const PROMPTS = [
@@ -45,9 +46,11 @@ export function TaskPicker({ recipes }) {
         <p>Pick a task to see which skills it loads, on top of Brain and Core.</p>
       </div>
       <div className="picker" data-reveal>
-        <div className="tasks">
-          {recipes.map((r, i) => <button key={r.task} aria-pressed={i === picked} onClick={() => setPicked(i)}>{r.task}</button>)}
-        </div>
+        {[0, 1].map((row) => (
+          <div className="tasks" key={row}>
+            {recipes.map((r, i) => i % 2 === row && <button key={r.task} aria-pressed={i === picked} onClick={() => setPicked(i)}>{r.task}</button>)}
+          </div>
+        ))}
         <p key={picked} className="loads swap" role="status">{recipes[picked].loads}</p>
       </div>
     </section>
@@ -72,15 +75,36 @@ function Prompt({ name, text }) {
 
 const names = (list) => list.map((n) => n.replace(/^.*\//, '').replace(/\.txt$/i, '')).join(', ');
 
+function Panel({ id, title, open, onToggle, children }) {
+  const head = useRef(null);
+  // Closing a long panel above can push this heading off screen; bring it back.
+  const settle = (e) => {
+    if (open && e.target === e.currentTarget && head.current.getBoundingClientRect().top < 0) head.current.scrollIntoView();
+  };
+  return (
+    <div className={`panel ${open ? 'open' : ''}`}>
+      <h3 ref={head}>
+        <button id={`${id}-button`} aria-expanded={open} aria-controls={`${id}-body`} onClick={onToggle}>
+          {title}<ChevronDown size={22} strokeWidth={1.5} />
+        </button>
+      </h3>
+      <div className="fold" id={`${id}-body`} role="region" aria-labelledby={`${id}-button`} inert={!open} onTransitionEnd={settle}>
+        <div><div className="body">{children}</div></div>
+      </div>
+    </div>
+  );
+}
+
 export function More({ commands, releases }) {
+  const [open, setOpen] = useState(null);
+  const panel = (id) => ({ id, open: open === id, onToggle: () => setOpen(open === id ? null : id) });
   const changed = releases.filter((r) => r.changes && (r.changes.added.length || r.changes.updated.length || r.changes.removed.length));
   return (
     <section id="more" className="block">
       <div className="head" data-reveal><h2>More help</h2></div>
       <div className="more" data-reveal>
         {changed.length > 0 && (
-          <details>
-            <summary>What’s new</summary>
+          <Panel title="What’s new" {...panel('new')}>
             {changed.slice(0, 4).map((r) => (
               <div key={r.version}>
                 <h4>Version {r.version}</h4>
@@ -89,27 +113,24 @@ export function More({ commands, releases }) {
                 ))}
               </div>
             ))}
-          </details>
+          </Panel>
         )}
         {commands.length > 0 && (
-          <details>
-            <summary>Slash commands</summary>
+          <Panel title="Slash commands" {...panel('commands')}>
             {commands.map((g) => (
               <div key={g.title}>
                 <h4>{g.title}</h4>
                 <dl>{g.commands.map((c) => <div key={c.name}><dt><code>{c.name}</code></dt><dd>{c.about}</dd></div>)}</dl>
               </div>
             ))}
-          </details>
+          </Panel>
         )}
-        <details>
-          <summary>Sample prompts</summary>
+        <Panel title="Sample prompts" {...panel('prompts')}>
           {PROMPTS.map(([name, text]) => <Prompt key={name} name={name} text={text} />)}
-        </details>
-        <details>
-          <summary>Questions</summary>
+        </Panel>
+        <Panel title="Questions" {...panel('questions')}>
           {QUESTIONS.map(([q, a]) => <div key={q}><h4>{q}</h4><p>{a}</p></div>)}
-        </details>
+        </Panel>
       </div>
     </section>
   );
