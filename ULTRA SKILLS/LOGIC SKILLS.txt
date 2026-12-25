@@ -127,3 +127,42 @@
  - [ ] `/.well-known/assetlinks.json` live at HTTP `200 OK` with matching `package_name` and SHA-256 fingerprint(s)
  - [ ] Signed `.apk` / `.aab` verified on a real Android phone (fresh install + upgrade install + hardware back button + offline test)
  - [ ] Release tag pushed (`git tag vX.Y.Z && git push origin vX.Y.Z`) and GitHub Release published with changelog + SHA-256 checksum
+
+//10. CONTRACT-FIRST & BOUNDARY THINKING
+ - Define the exact Input, Output, and Error contracts **before** writing implementation code.
+ - Separate **internal trusted types** (already validated) from **external untrusted data** (user input, API responses, webhooks, URL params, localStorage).
+ - Reject invalid data loudly at the boundary — never let corrupted or half-shaped objects drift deep into business logic.
+
+//11. DECISION TABLES & TRUTH-TABLE SIMPLIFICATION
+ - Whenever a rule depends on 3 or more conditions (e.g., role + plan + status + expiry), write a compact **decision table** in comments/planning before coding so every combination is accounted for and zero branches are silently missed.
+ - Eliminate contradictory or unreachable branches immediately.
+
+//12. TEMPORAL, ORDERING & OUT-OF-ORDER EVENTS
+ - Assume events can arrive **late, duplicated, or out of order** (especially webhooks, background sync queues, and parallel API calls).
+ - Guard state transitions monotonically (e.g., never let an older `pending` event overwrite a newer `paid` or `cancelled` state — check version numbers or state rank).
+ - Always check boundary operators explicitly (`<` vs `<=` for expiry timestamps, stock limits, and tier thresholds).
+
+//13. FAILURE-MODE & GRACEFUL DEGRADATION MATRIX
+ - For every external call or risky step, define all 4 outcomes explicitly:
+   1. **Success**: commit state and update UI cleanly.
+   2. **Transient Failure** (timeout, network drop, `429`, `502/503`): retry with backoff + jitter (capped attempts) or queue for later.
+   3. **Permanent Failure** (`400`, `401`, `403`, `404`, `409`): stop retrying immediately and surface a clear, actionable message.
+   4. **Partial Success** (e.g., DB saved, email failed): keep the critical write intact, log/queue the secondary side effect, and never pretend the whole action failed.
+
+//14. ABUSE-CASE & BUSINESS-LOGIC SECURITY THINKING
+ - Attack your own logic before finalizing:
+   - What if a user sends a **negative quantity**, `0`, or `999999`?
+   - What if a user **skips a step** (calls step 3 API directly without completing step 2)?
+   - What if a user **replays the exact same request** 5 times in 1 second?
+   - What if a user swaps an ID in the URL/body (`IDOR`) to touch another user's record?
+   - What if a user tampers with client-side prices, discounts, roles, or flags?
+
+//15. OBSERVABILITY & DEBUGGABLE DECISIONS
+ - Return structured, machine-readable reason codes from domain functions (e.g., `COUPON_EXPIRED`, `STOCK_UNAVAILABLE`, `INVALID_TRANSITION`) instead of vague `false` or generic `"Something went wrong"`.
+ - Attach a request/operation ID on multi-step flows so a single failure can be traced from UI -> API -> DB -> webhook.
+
+//16. INVARIANT-BASED TEST DERIVATION
+ - Before marking complex logic complete, verify 3 types of tests:
+   - **Happy path**: normal valid input produces exact expected output.
+   - **Edge/Boundary**: `0`, empty, max limit, exact expiry boundary, duplicate call (idempotency).
+   - **Negative/Abuse**: invalid state jump, unauthorized actor, malformed payload, partial failure.

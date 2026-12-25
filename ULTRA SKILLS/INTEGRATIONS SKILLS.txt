@@ -1,0 +1,93 @@
+//INTEGRATIONS SKILLS (PAYMENTS, WEBHOOKS, EMAIL, UPLOADS & AI API PROXYING)
+
+//CORE INTEGRATIONS PHILOSOPHY
+ - Treat every third-party service (payments, email, cloud storage, AI models, bots) as **unreliable, slow, and potentially adversarial** until verified server-side.
+ - **Never trust the client** for payment success, email sender identity, file safety, or AI API key storage.
+ - Keep all secret keys, webhook signing secrets, and privileged SDK calls strictly on your backend (Render, Cloudflare Workers, Vercel Functions, or FastAPI).
+ - Design every integration to be **idempotent, timeout-bounded, observable, and safely retryable**.
+
+//1. PAYMENTS, CHECKOUT & WEBHOOK VERIFICATION (XENDIT, STRIPE, PAYMONGO, GCASH/MAYA)
+ - **Server-Side Price Calculation (Zero Client Trust)**:
+   - Never accept `price`, `total`, `discount`, `cashback`, or `isPaid` from the frontend request body.
+   - Receive only `productId` / `sku` + `quantity` + optional `couponCode`, fetch authoritative prices from the database, compute discounts/fees/taxes using integer minor units (centavos/cents) or `Decimal`, and create the payment session/invoice **server-side**.
+ - **Checkout Flow & Source of Truth**:
+   - A client redirect to `/checkout/success?status=paid` is **ONLY a UI convenience**, never proof of payment.
+   - Mark an order/wallet credit as `paid` **strictly inside a verified server-side webhook handler** (or an authenticated server-to-server status poll against the gateway API).
+   - While the webhook is still in flight on the success page, show a clean `"Confirming payment..."` skeleton/polling state (`2–3s` interval, capped retries) instead of instantly granting downloads or marking it failed.
+ - **Mandatory Webhook Signature Verification**:
+   - Verify every incoming webhook cryptographically before reading/acting on its payload:
+     - **HMAC-SHA256 / Ed25519** (Stripe, PayMongo, GitHub, custom): compute against the **exact raw request body** (never re-stringified `JSON.stringify(req.body)`), compare using constant-time equality (`crypto.timingSafeEqual` / `hmac.compare_digest`).
+     - **Callback Token** (e.g., Xendit `x-callback-token`): compare against your stored env secret using constant-time equality.
+   - Reject invalid or missing signatures immediately with `401` / `403` and log the attempt without leaking secrets.
+ - **Idempotency & Replay Protection**:
+   - Gateways retry webhooks automatically on timeouts or `5xx` responses — expect the **exact same `paid` event to arrive 2–5 times**.
+   - Store a unique `webhook_events` table (`provider`, `event_id` UNIQUE, `status`, `processed_at`).
+   - Wrap fulfillment in an atomic DB transaction or conditional update (`UPDATE orders SET status = 'paid' WHERE id = $1 AND status = 'pending'`). If already processed, return **`200 OK`** immediately without double-shipping, double-crediting wallet cashback, or sending duplicate receipts.
+   - Pass an explicit **`Idempotency-Key`** header on outbound payment/refund/payout creation requests so network retries never charge a customer twice.
+ - **Fast Webhook Ack & Heavy Work Decoupling**:
+   - Return `200 OK` within a few seconds after verifying and recording the event. Offload slow side effects (generating PDFs, sending large emails, calling AI APIs) to a queue/background step so the gateway doesn't time out and retry unnecessarily.
+ - **Sandbox vs. Live Separation**:
+   - Use strictly sandbox/test keys in dev/staging and live keys in production — never mix a test webhook secret with live API keys.
+
+//2. TRANSACTIONAL EMAIL & DELIVERABILITY (RESEND, BREVO, POSTMARK, SES)
+ - **DNS Authentication (Required Before Sending)**:
+   - Use a **dedicated sending subdomain** (`mail.yourdomain.com` or `send.yourdomain.com`) for automated app emails (OTPs, receipts, password resets) so bounce/spam spikes never hurt your main inbox.
+   - Ensure **one single merged `v=spf1` TXT record**, **Verified `DKIM`**, and an active **`_dmarc` TXT record** (`p=none` -> `p=quarantine` -> `p=reject`).
+   - Never send automated app mail `From:` a personal `@gmail.com` address via a third-party API — it will fail DMARC and land in spam.
+ - **Idempotent & Safe Sending**:
+   - Deduplicate critical emails (order receipt, welcome, refund confirmation) using an idempotency key or DB flag (`receipt_sent_at`) so retried webhooks never spam the customer's inbox.
+   - Treat email delivery as a **non-blocking secondary side effect**: if DB order creation succeeds but the email API returns `503`, keep the order saved, log the failure, and queue a retry — never roll back a paid order just because an email provider blipped.
+ - **Email Template & Content Hygiene**:
+   - Always send **both** clean HTML and plain-text (`text`) fallback versions.
+   - Keep transactional emails free of spammy all-caps subjects, excessive emojis, broken image URLs, or unescaped user input (escape HTML variables to prevent email HTML injection).
+   - Separate **transactional** (receipts, OTPs, resets — always allowed) from **marketing** (promos, newsletters — requires explicit opt-in + one-click `Unsubscribe` header/link).
+   - Handle **bounces and complaints** via provider webhooks: suppress hard-bounced addresses automatically so your sender reputation stays clean.
+
+//3. PRESIGNED FILE UPLOADS & MEDIA STORAGE (R2, S3, SUPABASE STORAGE, CLOUDINARY)
+ - **Use Direct-to-Storage Presigned URLs (Do Not Proxy Large Files Through Your API)**:
+   - Standard flow:
+     1. Client requests an upload slot from your authenticated API (`POST /api/uploads/presign`) with `{ filename, mimeType, sizeBytes }`.
+     2. Backend validates auth, quota, **allowed MIME allowlist** (e.g., `image/jpeg`, `image/png`, `image/webp`, `application/pdf`), and **max file size** (e.g., `5MB` images, `25MB` docs).
+     3. Backend generates a short-lived presigned `PUT` / signed upload URL (`60–300s` expiry) pointing to a **server-generated random/UUID key** (e.g., `uploads/{userId}/{uuid}.webp` — never trust raw user filenames or allow `../` path traversal).
+     4. Client uploads the file directly to storage (R2/S3/Cloudinary/Supabase).
+     5. Client calls your API to confirm completion; backend verifies object existence/size before saving the URL in the DB.
+ - **Security Rules for User Uploads**:
+   - **Never** expose your storage master secret key, S3 secret, or unsigned unrestricted upload presets in client code.
+   - Serve untrusted user uploads from a **separate domain/origin** (e.g., `cdn.yourdomain.com` or storage bucket domain) with `Content-Disposition: attachment` for non-image downloads so uploaded HTML/SVG files can never execute XSS on your app's origin.
+   - Strip dangerous formats (block raw `.svg`, `.html`, `.js`, `.exe`, `.sh` unless explicitly sanitized and isolated).
+   - Rate-limit presign endpoints per user/IP and clean up orphaned/abandoned uploads via lifecycle rules.
+
+//4. PROXYING AI API KEYS & LLM INTEGRATIONS (GEMINI, OPENAI, ANTHROPIC, OPENROUTER)
+ - **Zero Client-Side API Keys**:
+   - **NEVER** put `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, or `OPENROUTER_API_KEY` inside React/Vite (`VITE_*`), mobile APKs, or public Git repos.
+   - Always route AI calls through a backend proxy endpoint (e.g., `POST /api/ai/chat` or Cloudflare Worker).
+ - **Cost, Abuse & Rate-Limit Protection**:
+   - Require **authentication** (or strict Turnstile/CAPTCHA + IP rate limit for public demos) on every AI proxy endpoint.
+   - Enforce hard limits server-side:
+     - Max prompt/input character length & max `max_tokens` output cap.
+     - Per-user / per-day request or credit quota tracked atomically in DB/KV.
+     - Hard billing budget alerts & spend caps inside the AI provider dashboard.
+ - **Timeouts, Streaming & Graceful Fallbacks**:
+   - Always pass an explicit `AbortSignal.timeout()` / request timeout (e.g., `15s–45s`) so hung LLM calls never lock up server workers.
+   - For long responses, stream tokens (`SSE` / `ReadableStream`) to the UI with a working **Stop/Cancel** button.
+   - Handle `429` (rate limit), `503` (overloaded), and safety refusals gracefully with friendly user messages and retry/backoff — never dump raw provider JSON errors or stack traces to the UI.
+ - **Prompt Injection & Data Privacy Hygiene**:
+   - Keep **system instructions** strictly server-side (never accept a raw `system` role prompt from the client request body).
+   - Wrap untrusted user content clearly as data; never execute raw AI output as SQL, shell commands, or `dangerouslySetInnerHTML` without strict validation/sanitization.
+   - Do not send unnecessary PII (passwords, full emails, payment details, private IDs) inside AI prompts.
+   - Validate structured JSON outputs from LLMs with **Zod / Pydantic** before saving to the DB or rendering in critical UI.
+
+//5. EXTERNAL API & THIRD-PARTY INTEGRATION RESILIENCE
+ - Wrap every external HTTP call in a dedicated adapter/service module (`src/services/payments.ts`, `src/services/email.ts`, `src/services/ai.ts`) — never scatter raw provider `fetch()` calls across UI components.
+ - Set explicit **timeouts** on every outbound `fetch` / `httpx` call.
+ - Retry **only** transient errors (`429`, `502`, `503`, `504`, network timeout) using exponential backoff + jitter (max 2–3 attempts); never retry `400`, `401`, `403`, or `404`.
+ - Log every failed integration call with structured metadata (`provider`, `endpoint`, `statusCode`, `correlationId`, `durationMs`) — **masking all API keys, tokens, card details, and emails**.
+
+//6. PRE-LAUNCH INTEGRATIONS CHECKLIST
+ - [ ] All payment totals computed server-side from DB prices (zero client price/discount trust)
+ - [ ] Webhook signatures verified against the **raw body** with constant-time comparison
+ - [ ] Duplicate/retried webhooks handled idempotently (unique `event_id` + atomic status transition)
+ - [ ] Transactional email domain shows verified `SPF` (single record), `DKIM`, and `DMARC`
+ - [ ] Presigned upload endpoints validate auth, MIME allowlist, file size, and random UUID keys
+ - [ ] Zero AI/payment/storage/email secret keys exposed in `VITE_*`, APK bundles, or Git history
+ - [ ] AI proxy enforces auth, input/output token caps, per-user rate limits, timeouts, and Zod validation on structured outputs

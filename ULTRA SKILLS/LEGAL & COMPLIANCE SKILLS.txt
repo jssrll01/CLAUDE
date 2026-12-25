@@ -1,0 +1,119 @@
+//LEGAL & COMPLIANCE SKILLS (PRIVACY, E-COMMERCE, LICENSING & LAUNCH HYGIENE)
+
+//CORE DISCLAIMER & ENGINEERING SCOPE
+ - Treat every rule in this file as **product and engineering compliance hygiene**, NOT formal legal advice.
+ - Flag high-risk jurisdictions, regulated industries (fintech/lending, health/medical, legal advice, children under 13–18), custom B2B contracts, or active legal disputes for review by a licensed lawyer before launch.
+ - Never invent fake company registrations, fake addresses, fake DPO names, placeholder `"Acme Inc."` identities, or fabricated compliance badges (`"ISO Certified"`, `"PCI-DSS Level 1"`).
+
+//1. REQUIRED PUBLIC LEGAL PAGES (FOOTER, SIGNUP & CHECKOUT)
+ - Link every applicable page clearly in the global footer, account signup flow, and checkout screen (zero dead `#` links, zero `Lorem ipsum`):
+   - **Privacy Policy**:
+     - What personal data is collected (account info, email, phone, shipping address, payment metadata, cookies, logs, uploaded files).
+     - Exact purpose/lawful basis for each category (order fulfillment, login, security, support, optional marketing).
+     - Where data is stored and which third-party processors/sub-processors receive it (hosting, database, payment gateway, email API, analytics, AI APIs, cloud storage).
+     - Retention periods (how long active, archived, and anonymized financial records are kept).
+     - Data subject rights (access, correction, portability, deletion, objection) and exact contact email/method to exercise them.
+     - Last-updated date and version identifier.
+   - **Terms of Service / Terms & Conditions**:
+     - Acceptable use rules and prohibited behavior (fraud, scraping, abuse, bypassing paywalls, reselling restricted items, uploading malware/illegal content).
+     - Account eligibility, age requirement, password responsibility, and account suspension/termination conditions.
+     - Service availability ("as is" / no guaranteed 100% uptime), liability limits, and intellectual property ownership.
+     - Governing law, venue/jurisdiction, and dispute resolution process.
+     - Clear notice mechanism for material updates to the Terms.
+   - **Refund, Return, Cancellation & Digital Delivery Policy**:
+     - **Physical goods**: processing/shipping timelines, courier loss/damage handling, defective-item proof window, return shipping responsibility, and refund method/timeline.
+     - **Digital products & downloads** (templates, prompts, code packs, software, media): explicitly state delivery timing (instant/email/dashboard) and clearly disclose refund rules (e.g., whether digital files are non-refundable once accessed/downloaded, plus exception for corrupted/unusable files).
+     - **Services / Subscriptions**: cancellation deadline, trial-to-paid conversion terms, and partial-period/proration policy.
+   - **Cookie & Tracking Notice**:
+     - Separate **strictly necessary** cookies (auth session, CSRF token, cart, theme) from **optional** cookies (analytics, pixels, ads, personalization).
+     - Explain how users can accept, reject, or change preferences at any time.
+   - **DMCA / Intellectual Property & Takedown Policy** (mandatory when users upload files, submit listings, or post content):
+     - Dedicated email/form for copyright/trademark owners to submit takedown notices.
+     - Clear removal, repeat-infringer, and counter-notice process.
+   - **Disclaimers & Risk Notices** (when applicable):
+     - AI-generated outputs, financial/pricing calculators, educational content, or downloadable templates: disclose limitations clearly and state outputs are provided for informational/workflow use without professional guarantees.
+
+//2. DATA PRIVACY & PROTECTION (PH DATA PRIVACY ACT / RA 10173, GDPR, CCPA PRINCIPLES)
+ - **Data Minimization & Purpose Limitation**:
+   - Collect *only* the fields genuinely needed for the feature (do not demand home address, birthday, or government ID for a free newsletter or digital download).
+   - Never silently repurpose customer emails collected for receipts into promotional spam lists.
+ - **Explicit, Unbundled Consent**:
+   - Use **unchecked** opt-in checkboxes for marketing emails/SMS, newsletters, and optional tracking — never pre-check consent boxes or bury marketing opt-in inside "I agree to Terms".
+   - Store proof of consent cleanly: `terms_accepted_at`, `terms_version`, `privacy_accepted_at`, `privacy_version`, `marketing_opt_in` (`boolean` + timestamp + source).
+ - **Data Subject Rights (Real Working Flows)**:
+   - Provide a real, functional way (in Account Settings or verified email request) for users to:
+     - **Access / Export** their personal data (JSON/CSV download)
+     - **Rectify / Correct** inaccurate profile or contact info
+     - **Delete Account & Erase Data** (anonymize or delete personal fields while safely retaining legally required tax/accounting transaction records)
+     - **Withdraw Consent / Unsubscribe** in one click from every promotional message
+ - **Philippine Data Privacy Act (RA 10173) Operational Hygiene**:
+   - Maintain a clear **Privacy Notice** naming the Personal Information Controller (business/operator name + support/DPO email).
+   - Implement organizational, physical, and technical safeguards (HTTPS, password hashing, RLS, least-privilege admin roles, access logging).
+   - Keep a basic **Security Incident / Data Breach Response Note**: detect -> contain -> preserve logs -> assess risk -> notify affected users and the National Privacy Commission (NPC) within statutory reporting windows when reportable.
+   - Flag **Sensitive Personal Information** (government IDs, health, religion, minors, financial account numbers) for stricter access control and avoid storing it unless strictly required.
+ - **Third-Party Processors & AI Privacy**:
+   - Send only the minimum required context to external APIs (never dump full user tables or raw PII into AI prompts).
+   - Prefer API/provider settings that opt out of training on customer data.
+   - Document every third-party processor receiving user data inside the Privacy Policy.
+
+//3. E-COMMERCE, PRICING, PAYMENTS & CONSUMER PROTECTION
+ - **Transparent Pricing (Zero Dark Patterns)**:
+   - Display exact currency (e.g., `PHP ₱` / `USD $`), base price, taxes/VAT, shipping/delivery fees, transaction fees, and final total **before** the user clicks Pay.
+   - Ban dark patterns: no fake countdown timers, no fabricated "Only 1 left!" scarcity, no fake original strikethrough prices, no hidden fees added at the final step, and no disguised recurring charges.
+ - **Receipts, Order Records & Accounting Hygiene**:
+   - Issue an itemized confirmation/receipt automatically (order ID, items/SKUs, quantities, discounts, taxes, total paid, date, seller name & contact email).
+   - Retain anonymized/required transaction records securely for local tax and dispute compliance.
+ - **Subscriptions & Free Trials**:
+   - Clearly state trial duration, renewal price, billing frequency, and next billing date before checkout.
+   - Provide an easy, self-service **Cancel Subscription** button (no forced phone calls or buried labyrinth flows).
+ - **Marketing & Anti-Spam Discipline**:
+   - Identify the real sender/business in every email/SMS campaign.
+   - Include a working one-click unsubscribe link and honor opt-outs immediately.
+   - Never buy, scrape, or spam unconsented email/phone lists.
+ - **Local Business & Tax Readiness (PH E-Commerce Baseline)**:
+   - Ensure the real operator/business name (e.g., DTI / SEC registered name when operating commercially), business email, and customer support channel are accurate and reachable.
+   - Flag BIR invoicing/receipting, VAT/non-VAT disclosure, and courier/marketplace obligations for the owner to verify with an accountant before scaling commercial volume.
+
+//4. INTELLECTUAL PROPERTY, OPEN-SOURCE & ASSET LICENSING
+ - **Open-Source Software (npm / PyPI) License Check**:
+   - Generally commercial-safe (keep copyright/attribution notices when required): **MIT**, **Apache-2.0**, **BSD-2-Clause**, **BSD-3-Clause**, **ISC**, **0BSD**.
+   - Flag **before** bundling or modifying in closed-source commercial apps: **GPL-2.0/3.0**, **AGPL-3.0**, **SSPL**, **BUSL/BSL** (may carry copyleft, source-disclosure, or commercial hosting restrictions).
+   - Avoid packages with **no license** (default copyright applies — you do *not* automatically have permission to use them commercially).
+ - **Fonts, Icons, Images, Audio & Video**:
+   - Verify commercial-use rights for every font (e.g., Google Fonts / OFL, Fontshare), icon set (e.g., Lucide / ISC), stock photo, illustration, mockup, and sound effect.
+   - Never rip, hotlink, or re-upload copyrighted/watermarked images, competitor screenshots, or unlicensed brand assets.
+ - **Digital Products & Usage Licenses (What Buyers Can Do)**:
+   - Clearly define the license granted on every digital sale: **Personal Use Only** vs. **Commercial Client Use**, and whether **reselling, redistributing, or sublicensing** the raw files is prohibited.
+ - **Trademarks & Brand Lookalikes**:
+   - Never use third-party logos, payment network marks, or brand names in a way that implies official partnership, endorsement, or sponsorship unless authorized and following their brand guidelines.
+
+//5. USER-GENERATED CONTENT (UGC), MARKETPLACES & MODERATION
+ - Required whenever the app lets users post reviews, comments, product listings, files, or messages:
+   - Visible **Report / Flag** control on every public user item (spam, scam, counterfeit, copyright infringement, harassment, illegal goods).
+   - Clear **Prohibited Content / Items** list inside Terms of Service.
+   - **Moderation Audit Log** (item ID, action taken, reason, admin ID, timestamp) to defend against chargebacks and disputes.
+   - **Real Reviews Only**: never seed fake customer reviews, fabricated star ratings, or fake purchase popups.
+
+//6. SECURITY-AS-COMPLIANCE & ACCESSIBILITY BASELINE
+ - **Security Hygiene Supporting Legal Compliance**:
+   - HTTPS/TLS everywhere, hashed passwords (`bcrypt`/`argon2`/Supabase Auth), least-privilege DB/RLS policies, encrypted backups, and zero secrets in client bundles or Git history.
+   - Server-side payment webhook verification with idempotency (prevents fraudulent order fulfillment and billing disputes).
+ - **Accessibility Compliance Baseline (WCAG AA)**:
+   - Semantic HTML, keyboard navigability (`Tab`, `Enter`, `Space`, `Esc`), visible `:focus-visible` states, alt text on meaningful images, proper form `<label>`s, and `>= 4.5:1` body text contrast (`>= 3:1` large text/UI).
+
+//7. CONSENT, COOKIE & TRACKING GATING (CODE RULES)
+ - **Do Not Fire Optional Scripts Before Consent** (where consent banners are required):
+   - Gate analytics (GA4, Meta Pixel, TikTok Pixel, Hotjar/Clarity) behind an explicit stored consent flag (`analytics: boolean`, `marketing: boolean`).
+   - Respect consent withdrawal immediately (stop firing events and clear optional tracking cookies where applicable).
+ - **Do Not Break Essential Flows**:
+   - Auth cookies, cart state, CSRF protection, and payment gateway security scripts remain active as strictly necessary.
+
+//8. PRE-LAUNCH LEGAL & COMPLIANCE GATE (CHECK BEFORE GOING LIVE)
+ - [ ] Privacy Policy, Terms of Service, Refund/Digital Delivery Policy, Cookie Notice, and Contact email are live, accurate, and linked in footer + signup/checkout.
+ - [ ] Zero placeholder text (`Lorem ipsum`, `Acme Inc.`, fake addresses, fake stats, fake reviews, fake trust badges).
+ - [ ] Pricing shows exact currency, taxes/fees, shipping, and total **before** payment; subscriptions clearly show renewal terms and cancellation method.
+ - [ ] Marketing/tracking checkboxes are **unchecked** by default; one-click unsubscribe works on promotional emails.
+ - [ ] Account deletion / data export path exists and works (mandatory for Google Play apps with accounts).
+ - [ ] Open-source packages, fonts, icons, and images are verified commercial-safe (no unlicensed/watermarked assets).
+ - [ ] Third-party processors (hosting, DB, payments, email, AI APIs) are listed in the Privacy Policy and receive minimal data only.
+ - [ ] Consent timestamps (`terms_version`, `privacy_version`, `accepted_at`) are saved on signup/checkout.

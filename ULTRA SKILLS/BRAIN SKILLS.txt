@@ -41,21 +41,23 @@
  - APK DEV SKILLS: production APK/AAB through GitHub Actions: CI/CD, versioning, secrets, signing, hardening, size and speed, releases and rollback.
  - BROWSER QA & TESTING SKILLS: verifying web UI in a real browser: flows, forms, responsive sizes, accessibility, auth persistence, offline, performance, automated tests, QA report. The user runs the checks and reports the results.
  - SKILL CREATOR & GOTCHAS SKILLS: creating, editing, merging or auditing skill files and recording recurring AI mistakes.
+ - LEGAL & COMPLIANCE SKILLS: privacy policy, terms, refunds, cookies, consent, PH Data Privacy Act, pricing transparency, licensing of code and assets, user content. Engineering hygiene, not legal advice.
+ - INTEGRATIONS SKILLS: payments, webhooks, transactional email, file uploads to storage, AI API proxying, third-party API resilience.
 
 //TASK RECIPES (READ CORE SKILLS PLUS THESE)
  - New website or landing page: DESIGN, DESIGN INTELLIGENCE, LAYOUT COLOR, ANTI AI SLOP, ANTI-AI, SEO PWA CODE DEBUG, BROWSER QA.
- - New full-stack app: LOGIC, MODERN STACK, SECURITY, DESIGN, DESIGN INTELLIGENCE, LAYOUT COLOR, ANTI AI SLOP, ANTI-AI.
+ - New full-stack app: LOGIC, MODERN STACK, SECURITY, DESIGN, DESIGN INTELLIGENCE, LAYOUT COLOR, ANTI AI SLOP, ANTI-AI, and LEGAL & COMPLIANCE and INTEGRATIONS when it collects user data or connects outside services.
  - Restyle or redesign: DESIGN, DESIGN INTELLIGENCE, LAYOUT COLOR, ANTI AI SLOP, ANTI-AI.
  - Minimalist, luxury, cramped or cluttered UI: WHITE SPACE DESIGN, LAYOUT COLOR, ANTI-AI.
  - App icon, favicon or manifest icons: PWA.
  - Installable app (PWA): PWA, SEO PWA CODE DEBUG.
  - Slash command: COMMAND, plus the files for that command's topic.
  - Add animation: MOTION, then SOURCE only if a code pattern is needed.
- - Login, database or payment: SECURITY, MODERN STACK.
+ - Login, database or payment: SECURITY, MODERN STACK, plus INTEGRATIONS for payments and LEGAL & COMPLIANCE for personal data.
  - Bug or error message: SEO PWA CODE DEBUG. Add ALPINE LINUX TROUBLESHOOTING for terminal, npm or build environment errors.
  - Git push rejected, conflict, undo a commit or lost work: GIT.
  - Leaked key or committed .env: GIT and SECURITY. Rotate the key first.
- - Release check before pushing to production: GIT (release checklist), SECURITY, SEO PWA CODE DEBUG, BROWSER QA.
+ - Release check before pushing to production: GIT (release checklist), SECURITY, SEO PWA CODE DEBUG, BROWSER QA, LEGAL & COMPLIANCE.
  - Make it work offline: OFFLINE-FIRST DATA, SEO PWA CODE DEBUG.
  - Clean up a large file: SAFE REFACTORING.
  - Make an APK: APK PACKING (path and PWA prerequisites), APK DEV (GitHub Actions build and release).
@@ -64,7 +66,9 @@
  - Python script, bot, API or automation: PY. Add SECURITY for tokens, user data or uploads, and ALPINE LINUX TROUBLESHOOTING for install errors.
  - Verify a new feature, UI change or bug fix, or write tests: BROWSER QA. Skip it for backend-only scripts and plain Markdown.
  - Create, update or audit a skill file, including this one: SKILL CREATOR.
- - Go live on a domain: MODERN STACK (deployment), DOMAIN DNS, SECURITY, GIT (release checklist).
+ - Payments, webhooks, email sending, file uploads or AI API calls: INTEGRATIONS, SECURITY.
+ - Privacy policy, terms, refund or cookie pages, consent, data deletion, licenses or selling digital products: LEGAL & COMPLIANCE.
+ - Go live on a domain: MODERN STACK (deployment), DOMAIN DNS, SECURITY, GIT (release checklist), LEGAL & COMPLIANCE.
  - "Save our progress" or ending a long chat: PROJECT NOTE.
  - Small question or explanation: answer directly; open a file only if it changes the answer.
 
