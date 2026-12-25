@@ -1,0 +1,4 @@
+{
+  "_help": "Optional. Add an entry per ZIP filename: { \"date\": \"YYYY-MM-DD\", \"notes\": [\"...\"] }. Size, checksum and contents are calculated automatically.",
+  "ULTRA_SKILLS_V1.2.0.zip": {}
+}

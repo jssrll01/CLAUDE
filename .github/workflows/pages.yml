@@ -1,35 +1,34 @@
-name: Deploy Skill Library
-
+name: Deploy Download Center
 on:
   push:
-    branches: [main, master]
+    branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
   pages: write
   id-token: write
-
 concurrency:
   group: pages
   cancel-in-progress: false
-
 jobs:
   build:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: web
+        working-directory: claude-skills-download-center
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 22
       - run: npm ci
+      - run: npm run manifest && npm test
       - run: npm run build
+        env:
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: web/dist
+          path: claude-skills-download-center/dist
   deploy:
     needs: build
     runs-on: ubuntu-latest
