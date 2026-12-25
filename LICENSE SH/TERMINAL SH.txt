@@ -1,0 +1,41 @@
+cat > ~/lic.sh <<'EOF'
+d="$1"
+lic="Copyright (c) $(date +%Y) jssrll01. All rights reserved.
+
+No permission is granted to copy, modify, distribute, sublicense or sell
+any content in this repository without prior written permission from the
+copyright holder. Third-party material remains the property of its owners."
+
+main() {
+  [ -n "$d" ] && [ -d "$d/.git" ] || { echo "Usage: sh ~/lic.sh <git project folder>"; return; }
+  cd "$d" || return
+  git fetch -q --prune origin || { echo "NOT SAFE: cannot reach the GitHub repo. Keep this folder."; return; }
+  if git rev-parse -q --verify '@{u}' >/dev/null 2>&1; then
+    git merge -q --ff-only '@{u}' || { echo "NOT SAFE: local and GitHub differ. Keep this folder."; return; }
+  fi
+  if [ -f LICENSE ] && ! grep -q 'jssrll01. All rights reserved' LICENSE; then
+    echo "Existing license: $(head -n 1 LICENSE)"
+    printf 'Replace it? (y/n) '
+    read ans
+    [ "$ans" = "y" ] || { echo "Stopped. Nothing changed."; return; }
+    printf '%s\n' "$lic" > LICENSE
+  fi
+  [ -f LICENSE ] || printf '%s\n' "$lic" > LICENSE
+  git add -f LICENSE
+  git diff --cached --quiet -- LICENSE || git commit -q -m "Add license [skip ci]" -- LICENSE || { echo "NOT SAFE: commit failed."; return; }
+  git push -q -u origin HEAD || { echo "NOT SAFE: push failed. Keep this folder."; return; }
+
+  left="$(git status --porcelain)"
+  unpushed="$(git log --branches --not --remotes --oneline)"
+  stash="$(git stash list)"
+  if [ -n "$left$unpushed$stash" ]; then
+    echo "NOT SAFE: this work is not on GitHub:"
+    printf '%s\n' "$left" "$unpushed" "$stash"
+    return
+  fi
+  echo "Ignored files that will be lost if you delete the folder:"
+  git status --porcelain --ignored | grep '^!!' | grep -vE 'node_modules|dist/|build/'
+  echo "SAFE: license added and all commits are on GitHub."
+}
+main
+EOF

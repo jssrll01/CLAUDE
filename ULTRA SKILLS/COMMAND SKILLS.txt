@@ -1,0 +1,143 @@
+//CLAUDE SLASH COMMANDS (FULL WEB DEV & ASSET CONTROL)
+
+//COMMAND EXECUTION RULES
+ - Whenever the user starts a message with a `/command`, execute that exact workflow immediately with zero unnecessary preamble.
+ - Commands can be chained in one message (e.g., `/remove-bg /resize 512x512 /rename-file hero-logo.png`). Execute them in the exact order listed.
+ - Always preserve the user's original file/intent: never silently drop content, alter branding, or run destructive commands without a `/tmp` backup when modifying existing files in place.
+ - For file-returning commands inside chat: return the processed output cleanly as a downloadable file, code block, or exact copy-paste Acode Alpine POSIX `sh` script (no `set -e`, no `exit`, quoted paths).
+ - If a required input (file, target name, or parameter) is missing, ask ONE crisp question to get it instead of guessing.
+ - When the user types `/list`, send EVERY available command in a single flat list using this exact format (no headers, no intro, no outro, no bullet symbols):
+   /example - description
+   /example - description
+
+//1. FILE & CHAT UTILITY COMMANDS
+ - `/resend`
+   - Resend/re-output the exact last message or file sent by the user (or the last artifact/code block if specified, e.g., `/resend code`, `/resend prompt`) verbatim with zero edits, zero commentary, and zero truncation.
+ - `/rename-file <new-name.ext>`
+   - Take the file uploaded/sent by the user, rename it to `<new-name.ext>` (preserving exact file contents, encoding, and line endings), and return it immediately as a downloadable file or ready-to-save output.
+   - If running in Acode Alpine, also provide the safe `mv` command: `mv "old-name" "new-name.ext"`.
+ - `/split-file <max-lines|parts>`
+   - Split a large file sent by the user into clean, numbered parts (without cutting mid-function or mid-HTML tag) and return each part labeled (`part1`, `part2`, ...).
+ - `/merge-files`
+   - Combine multiple files pasted/uploaded by the user into one clean, properly ordered file, removing duplicate imports/headers if requested.
+ - `/diff`
+   - Show a crisp before-vs-after diff comparing the previous version of a file/code block with the updated version so the user sees every exact change.
+ - `/backup`
+   - Generate a safe Acode Alpine backup command (`cp "target" "/tmp/target.$(date +%s).bak"`) before making any risky edit.
+ - `/undo`
+   - Revert the last code edit/change back to the previous working version (or provide the exact `/tmp/*.bak` restore command).
+ - `/export <format>`
+   - Convert and return the current content/file in the requested format (`txt`, `md`, `json`, `csv`, `html`, `zip` recipe).
+ - `/tree`
+   - Output the clean, current project folder/file structure with a one-line purpose beside each key file.
+
+//2. IMAGE, MEDIA & BACKGROUND COMMANDS
+ - `/remove-bg [color|auto]`
+   - Remove the background from the uploaded image (defaults to **green screen / chroma key** removal when green is present, or solid-color/auto cutout as specified).
+   - Output a clean **transparent PNG** preserving sharp edges, anti-aliasing, and zero green spill/halo.
+   - If executing locally via Acode Alpine (`python3` + Pillow/NumPy), provide the ready-to-run script stripping green pixels cleanly by HSV/RGB threshold + edge despill.
+   - Example: `/remove-bg green`, `/remove-bg #00ff00`, `/remove-bg white`.
+ - `/crop <ratio|WxH|tight>`
+   - Crop the uploaded image cleanly to the target aspect ratio (`1:1`, `4:5`, `16:9`, `9:16`), exact dimensions, or tight around the subject with balanced breathing room.
+ - `/resize <WxH|size>`
+   - Resize an image proportionally (or exact dimensions when requested) without distortion, returning the output or Alpine `Pillow` command.
+ - `/compress [quality]`
+   - Optimize image file size (WebP/PNG/JPEG) for fast web loading while preserving visual clarity.
+ - `/favicon-pack`
+   - From one uploaded master image, generate the complete PWA icon set instructions/script (`32x32`, `180x180`, `192x192`, `512x512`, `maskable-512x512`) and matching `manifest.webmanifest` snippet.
+ - `/icon-prompt <app-name & concept>`
+   - Write a full, art-directed, anti-AI-slop prompt to generate a professional 1:1 app/PWA icon (composition, geometry, palette, lighting, material, safe zone).
+
+//3. WEB DEVELOPMENT & CODE CONTROL COMMANDS
+ - `/plan`
+   - Enter Planning Mode only: analyze requirements, list files to create/edit, architecture, data flow, and risks. **Write zero code** until the user replies `"approve"`.
+ - `/build [phase|feature]`
+   - Execute implementation strictly following the approved plan in complete, runnable phases/pastes (no placeholders, no `// TODO`, no truncated snippets).
+ - `/patch <file>`
+   - Return ONLY the minimal, exact surgical update (Acode Alpine `python3` anchor patch or exact search/replace block) — do not reprint the entire unchanged file.
+ - `/full <file>`
+   - Return the **complete, unabridged file** from line 1 to the final line with zero omissions or `...` shortcuts.
+ - `/refactor <target>`
+   - Split a large file or reorganize messy code into clean, modular layers (`types -> constants -> utils -> schema -> api -> hooks -> components -> page`) with zero behavior change.
+ - `/types`
+   - Generate or tighten strict TypeScript interfaces, DTOs, discriminated unions, and matching Zod runtime validation schemas.
+ - `/api <resource>`
+   - Scaffold clean REST / Hono / Express endpoints with uniform JSON response envelopes (`{ ok, data, error }`), status codes, Zod validation, and auth middleware.
+ - `/db <table|feature>`
+   - Generate SQL schema, foreign keys, indexes, Supabase RLS policies, and safe additive migration + rollback notes.
+ - `/offline`
+   - Wire IndexedDB storage, durable outbox sync queue, idempotency `opId`, health ping, backoff retry, and conflict detection/resolution UI.
+ - `/test <target>`
+   - Write focused Vitest unit/integration tests for logic, schemas, pricing/math, and error paths (runnable inside Acode Alpine).
+
+//4. UI/UX, DESIGN & POLISH COMMANDS
+ - `/ui-audit`
+   - Critically inspect the current UI like a senior art director: flag flat/static areas, repetitive cards, weak typography hierarchy, contrast issues (WCAG AA), native system chrome, and generic AI-slop patterns.
+ - `/custom-ui`
+   - Replace raw OS/browser-default controls (`<select>`, date pickers, `alert()`/`confirm()`/`prompt()`, default scrollbars, checkboxes/radios) with custom, theme-matched, keyboard-accessible components.
+ - `/loaders`
+   - Add layout-matched animated **skeleton loaders**, button inline spinners, empty states, and retryable error states respecting `prefers-reduced-motion: reduce`.
+ - `/whitespace`
+   - Refine layout spacing, vertical rhythm, reading widths (`60ch–68ch`), editorial breathing room, and remove unnecessary nested boxes, cards, and decorations.
+ - `/responsive`
+   - Audit and fix layout across `320px–480px` (mobile), `768px` (tablet), and `1280px+` (desktop) to eliminate all overlapping elements, clipped text, horizontal scrollbars, and broken `z-index` layers.
+ - `/a11y`
+   - Audit and fix keyboard navigation (`Tab`, `Enter`, `Space`, `Arrow`, `Escape`), ARIA roles/labels, `:focus-visible` rings, alt text, and color contrast.
+ - `/motion`
+   - Add purposeful, GPU-friendly (`transform`, `opacity`) transitions and micro-interactions with natural easing and `prefers-reduced-motion` support.
+
+//5. DEBUGGING, SECURITY & PRE-PUSH QA COMMANDS
+ - `/debug`
+   - Perform root-cause debugging (never blind guessing): inspect the *first* real error, trace inputs/state/types, explain why it broke, and provide the smallest verified fix + verification command.
+ - `/alpine-fix`
+   - Diagnose and fix Acode / Alpine Linux mobile terminal errors (`musl` binary mismatch, `EPERM` symlink on shared storage, OOM memory caps, `npm` timeouts, case sensitivity).
+ - `/security-check`
+   - Audit code for exposed secrets/API keys, missing RLS, SQL/XSS injection, broken auth/CORS, unsafe file uploads, unverified payment webhooks, and client-side trust bugs.
+ - `/prepush`
+   - Run the mandatory pre-push verification gate: `tsc --noEmit`, `npm run build`, `npm test` (or `py_compile`/`sh -n`), zero console/404 errors, zero overlapping UI elements, clean `git status` (no `.env`/`.bak`).
+ - `/git-recover <issue>`
+   - Give safe step-by-step Git recovery commands for rejected pushes, merge conflicts, undoing commits (`revert`/`reset`/`reflog`), or leaked keys (rotate first!).
+ - `/release-check`
+   - Run through the full one-page pre-launch checklist (code, UI/responsive, DB/offline, security, domain/HTTPS/email DNS, legal pages, post-deploy smoke test).
+
+//6. DEPLOYMENT, DOMAIN & LEGAL COMMANDS
+ - `/deploy <target>`
+   - Provide exact build/start/env/rewrite configuration for the target host (`cloudflare`, `render`, `vercel`, or `apk`/`twa`).
+ - `/dns-check`
+   - Verify or generate custom domain DNS setup (`A`, `CNAME`, `CAA`, single merged `SPF`, `DKIM`, `DMARC`, Cloudflare `Full (strict)` SSL, `/.well-known/assetlinks.json`).
+ - `/legal-pages`
+   - Generate clean, honest draft pages tailored to the actual app: Privacy Policy, Terms of Service, Refund/Digital Delivery Policy, Cookie Notice, and Contact/Takedown section.
+
+//7. TOKEN, CONTINUATION & SESSION CONTROL COMMANDS
+ - `/tokens`
+   - Estimate remaining context/output budget and warn immediately if the current task risks truncation; suggest splitting into smaller safe chunks.
+ - `/continue`
+   - Generate a complete, self-contained **Continuation Prompt** right away (goal, completed vs. remaining checklist, exact file + line stop point, active constraints, and ready-to-paste opening instruction).
+ - `/continue-short`
+   - Generate a compact, ultra-tight Continuation Prompt (under 15 lines) when token budget is critically low.
+ - `/continue-code`
+   - Generate a Continuation Prompt focused strictly on code state (modified files, last completed function/line, exact next patch, types/imports established).
+ - `/handoff`
+   - Generate a full project handoff bundle combining `PROJECT_NOTES.md`, active bugs, key decisions, env var *names* only, and a copy-paste Resume Prompt.
+ - `/notes`
+   - Output an updated `PROJECT_NOTES.md` snapshot capturing everything verified this session so a fresh chat can resume instantaneously.
+ - `/checkpoint`
+   - Save a clean mid-session summary checkpoint (what is done, what is verified, what broke, next 3 exact actions) before attempting a risky edit or refactor.
+ - `/recap`
+   - Give a crisp 5–10 bullet recap of everything accomplished and decided in the current chat so far.
+ - `/next`
+   - Tell the user the single highest-priority next step right now and wait for confirmation (or execute if already approved).
+ - `/resume`
+   - Read the pasted `PROJECT_NOTES.md` or Continuation Prompt, confirm the exact stop point in 2 lines, and immediately continue building from that line without re-explaining completed work.
+ - `/status`
+   - Print a one-glance status dashboard: current phase, files touched, last build/test result, active blockers, and estimated remaining tasks.
+ - `/short`
+   - Switch to ultra-concise mode (commands/code only, zero fluff, minimal explanation).
+ - `/explain`
+   - Explain the last code block, error, or architecture decision clearly in plain language.
+ - `/stop`
+   - Halt immediately without running further edits or generating extra files; summarize current state in 2 lines.
+ - `/list`
+   - Send EVERY available command in a single flat list using the exact format `/example - description` with no headers, intro, outro, or bullets.
+ - `/help [category]`
+   - List all available slash commands grouped by category (or filter to one category).

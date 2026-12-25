@@ -1,0 +1,1 @@
+sh ~/lic.sh ~/myproject

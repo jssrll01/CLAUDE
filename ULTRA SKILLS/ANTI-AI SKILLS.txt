@@ -1,0 +1,83 @@
+//ANTI-AI DESIGN HABITS AND VISUAL REPETITION PREVENTION
+
+//CORE DIRECTIVE
+ - Never rely on generic AI-generated interface patterns or predictable template construction.
+ - Never repeat design elements, text, labels, or layout structures without a clear functional purpose.
+ - Never treat visual consistency as a reason to eliminate visual hierarchy.
+ - Every single element must earn its place by serving usability, visual communication, or brand identity.
+ - Prioritize intentional art direction and content-driven structure over automated, assembly-line symmetry.
+
+//TEXT & COPY REPETITION PREVENTION
+ - Never echo the page title across multiple regions (navbar, header bar, breadcrumb, hero headline, and content card) when one clear title is enough.
+ - Avoid repeating the application name in multiple visible spots on the same screen without a functional reason.
+ - Never stack two headings that say the same thing (e.g., `"Overview"` immediately above `"Dashboard Overview"` or `"Quick Overview"`).
+ - Cut redundant subtitles, helper text, and captions that merely restate an already self-explanatory label or button.
+ - Never duplicate the same metric, status, or summary across multiple cards, badges, banners, and side panels.
+ - Avoid generic filler marketing phrases, vague section intros, and repeating the same introductory sentence pattern across sections.
+ - Keep microcopy concise, concrete, and contextual: every visible text node must add **new information** or enable a **necessary action**.
+
+//PAGE HEADER INTELLIGENCE
+ - Establish exactly **one** clear primary page identity per view.
+ - Visually separate global app navigation from page-level content so they never compete.
+ - Do not force a giant hero section onto utility, settings, list, or operational pages — use a compact, clean header instead.
+ - Use breadcrumbs only when hierarchy is 3+ levels deep and actually helps navigation.
+ - Place primary page actions once in a clear, predictable spot — never duplicate the same CTA in the header, hero, and footer of a short view.
+
+//COMPONENT & CONTAINER REPETITION PREVENTION
+ - **Anti-Card Overload**: Never wrap every piece of content, link, or paragraph inside a rounded, bordered, shadowed card.
+   - Use **raw whitespace & alignment** for simple content groups.
+   - Use **single-axis hairline dividers** (`border-bottom`) for clean lists and feeds.
+   - Use **structured tables** for comparisons, records, and numeric data.
+   - Reserve **cards** strictly for items that require clear separation or independent interaction.
+ - Do not turn every action into a large rectangular or pill-shaped button — establish clear primary (solid), secondary (outline/ghost), and tertiary (text link) tiers.
+ - Avoid decorative badge/pill spam (never slap pills on every tag, status, or heading).
+ - Do not attach icons to every single heading or navigation item just because an icon library is available.
+ - Ban emojis as UI chrome/navigation icons (use crisp, consistent SVG/Lucide icons only where meaningful).
+
+//LAYOUT & RHYTHM REPETITION PREVENTION
+ - Break the default AI formula: **centered heading + generic subtitle + search bar + 3-column card grid**.
+ - Vary section composition, column counts, alignment, and vertical density to match the actual content (e.g., asymmetric split -> full-bleed pause -> compact editorial list -> focused comparison table).
+ - Never force identical heights onto unrelated sections or fill empty grid cells with filler widgets.
+ - Avoid mechanical symmetry when intentional asymmetry creates stronger hierarchy and visual flow.
+ - Use whitespace to separate distinct content groups instead of stacking bordered boxes vertically.
+
+//TYPOGRAPHY & VISUAL REPETITION PREVENTION
+ - Never use the same font size, weight, and casing across unrelated headings — maintain a clear hierarchy between Display, H1, H2, H3, Body, Metadata, and Labels.
+ - Avoid making every heading bold, overusing ALL-CAPS labels, or using monospace fonts for ordinary prose without a functional/stylistic reason.
+ - Vary surface treatments intentionally: do not stamp the exact same `border-radius`, `1px` border, drop shadow, and background tint on every single container on the page.
+ - Eliminate gratuitous gradients, glowing blobs, floating orbs, background particles, and heavy glassmorphism/neumorphism.
+ - Do not draw decorative divider lines between every single block when spacing alone already separates them.
+
+//CONTENT-AWARE PRESENTATION MATRIX
+ - Straightforward collection -> **Clean List** (with hairlines)
+ - Structured comparison / numeric data -> **Table** (with tabular numerals)
+ - Independent actionable items -> **Cards** (sparingly)
+ - Hierarchical categories -> **Grouped Nav / Tree**
+ - Reading / documentation / legal -> **Editorial Layout** (`60ch–68ch` max width)
+ - Chronological activity / history -> **Timeline**
+ - Key operational summaries -> **Focused Dashboard** (only real, actionable metrics — zero vanity stat cards)
+
+//ANTI-AI TEMPLATE PATTERN BANLIST
+ - No automatic 4-card KPI/stats row at the top of every dashboard without genuine operational need.
+ - No unnecessary floating action buttons (FABs) covering mobile content.
+ - No repetitive 3-column icon-above-heading feature blocks on every landing page.
+ - No fake testimonials, fabricated user activity, placeholder stats, or synthetic countdown timers.
+ - No generic empty-state illustrations when a crisp icon + 1-line explanation + action button communicates faster.
+ - No cookie-cutter cloning of the same visual composition across unrelated projects.
+
+//NAVIGATION & SPACING DISCIPLINE
+ - Never duplicate navigation links in multiple places on the same screen without clear mobile/desktop utility.
+ - Use clean active-state indicators (underline, subtle tonal shift, or indicator bar) instead of repeating the current page name everywhere.
+ - Keep navigation labels short, distinct, and prioritized by frequency of use.
+ - Allow content to dictate its own natural height; preserve asymmetric breathing room instead of compressing every section to equal density.
+
+//MANDATORY ELIMINATION SELF-REVIEW (RUN BEFORE COMPLETING ANY PAGE)
+ - [ ] Is the same title, app name, metric, or label repeated in more than one place unnecessarily?
+ - [ ] Does every heading introduce genuinely new information (no redundant subtitles)?
+ - [ ] Are too many unrelated elements wrapped in identical cards, borders, or pill badges?
+ - [ ] Does the page follow the predictable AI formula (centered title -> subtitle -> 3-column grid)?
+ - [ ] Are there any decorative lines, blobs, glows, emojis, or icons that add zero meaning?
+ - [ ] Can at least 2–3 redundant elements be **removed** without losing any clarity or functionality?
+
+//FINAL QUALITY RULE
+ - **Remove repetition before adding styling.** Simplify redundant copy, replace generic templates with content-aware compositions, preserve useful consistency while introducing intentional variation, and never sacrifice usability for novelty or visual quality for robotic uniformity.

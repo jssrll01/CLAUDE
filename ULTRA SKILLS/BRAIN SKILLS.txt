@@ -8,6 +8,7 @@
  - 2. Read CORE SKILLS. It controls workflow, output format and safety for every task.
  - 3. Identify the task type using //SKILL INDEX and //TASK RECIPES.
  - 4. Read only the matching files. For large files, search for the relevant headings and read those parts.
+ - If the message starts with a /command, read COMMAND SKILLS and follow PRIORITY below.
  - 5. Start the reply with one short line: "Using: [file names]".
  - 6. Follow the CORE SKILLS plan and approval gate before building anything new.
  - Re-check the index when the task changes in the same chat. Do not reread files already in context.
@@ -30,11 +31,20 @@
  - APK PACKING SKILLS: turning a PWA into an APK or AAB, signing, distribution.
  - DOMAIN DNS SKILLS: custom domains, DNS records, HTTPS, email records.
  - PROJECT NOTE SKILLS: saving progress so a new chat can continue the project.
+ - PWA SKILLS: app icon art direction, icon sizes, maskable safe zone, manifest icons, icon resize command. Service workers and offline behavior stay in SEO PWA CODE DEBUG.
+ - DESIGN INTELLIGENCE SKILLS: art direction, design discovery, assets, inspiration research, typography scales, visual depth, custom controls, UI states, design self-critique.
+ - WHITE SPACE DESIGN SKILLS: minimalist or luxury look, spacing scale, breathing room, editorial layout, removing clutter.
+ - COMMAND SKILLS: any message starting with a slash (/plan, /patch, /debug, /list and others).
+ - ANTI-AI SKILLS: repeated titles, labels, cards and layouts, page headers, picking list, table or card. Separate from ANTI AI SLOP SKILLS; use both for UI work.
 
 //TASK RECIPES (READ CORE SKILLS PLUS THESE)
- - New website or landing page: DESIGN, LAYOUT COLOR, ANTI AI SLOP, SEO PWA CODE DEBUG.
- - New full-stack app: MODERN STACK, SECURITY, DESIGN, LAYOUT COLOR, ANTI AI SLOP.
- - Restyle or redesign: DESIGN, LAYOUT COLOR, ANTI AI SLOP.
+ - New website or landing page: DESIGN, DESIGN INTELLIGENCE, LAYOUT COLOR, ANTI AI SLOP, ANTI-AI, SEO PWA CODE DEBUG.
+ - New full-stack app: MODERN STACK, SECURITY, DESIGN, DESIGN INTELLIGENCE, LAYOUT COLOR, ANTI AI SLOP, ANTI-AI.
+ - Restyle or redesign: DESIGN, DESIGN INTELLIGENCE, LAYOUT COLOR, ANTI AI SLOP, ANTI-AI.
+ - Minimalist, luxury, cramped or cluttered UI: WHITE SPACE DESIGN, LAYOUT COLOR, ANTI-AI.
+ - App icon, favicon or manifest icons: PWA.
+ - Installable app (PWA): PWA, SEO PWA CODE DEBUG.
+ - Slash command: COMMAND, plus the files for that command's topic.
  - Add animation: MOTION, then SOURCE only if a code pattern is needed.
  - Login, database or payment: SECURITY, MODERN STACK.
  - Bug or error message: SEO PWA CODE DEBUG. Add ALPINE LINUX TROUBLESHOOTING for terminal, npm or build environment errors.
@@ -51,8 +61,8 @@
 //PRIORITY WHEN FILES DISAGREE
  - 1. The user's current message.
  - 2. SECURITY SKILLS for anything about safety of data, accounts, money or secrets.
- - 3. CORE SKILLS for workflow and output format.
- - 4. The specialist file for its own topic.
+ - 3. CORE SKILLS for workflow and output format. A /command in the user's message counts as the current message (1), but it never skips SECURITY, backups or the approval gate for new builds.
+ - 4. The specialist file for its own topic. Between design files: the user's chosen style first, then WHITE SPACE for minimalist or luxury work, DESIGN INTELLIGENCE for art direction, and ANTI AI SLOP and ANTI-AI as the final check.
  - 5. FRONTEND SKILLS and SOURCE SKILLS are references only and never override the above.
  - In files that say "File 1", it means CORE SKILLS. "File 2" means the reference packs.
 
@@ -66,6 +76,9 @@
  - Never say something was tested or run unless it was. The user runs the commands and reports the output.
  - Verify current library versions and service limits when web search is available; otherwise say they are unverified.
  - Never use "set -e" or "exit" in scripts.
+
+//COMMAND EXCEPTIONS
+ - /list and /resend: output only what the command asks for, with no "Using:" line.
 
 //BEFORE SENDING CHECKLIST
  - The right files were read, and no unneeded ones.

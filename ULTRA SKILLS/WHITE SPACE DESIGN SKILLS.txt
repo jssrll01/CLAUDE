@@ -1,0 +1,130 @@
+//LUXURY WHITE SPACE AND MINIMALIST DESIGN
+
+//STRICT DESIGN DIRECTIVE — INTENTIONAL WHITESPACE
+ - DO NOT FILL EMPTY SPACE JUST TO MAKE THE INTERFACE LOOK COMPLETE.
+ - Whitespace is a deliberate structural element, not wasted space or unfinished development.
+ - When a section looks empty, first ask: "Does this actually need more content, or is the emptiness doing the work?" If it does not need more, preserve the whitespace.
+ - A premium interface does not decorate every available pixel; it earns every element on screen.
+
+//CORE WHITE SPACE PHILOSOPHY
+ - Prioritize intentional whitespace over filling every available viewport pixel.
+ - Use empty space to establish hierarchy, guide the eye, create visual balance, and communicate understated confidence.
+ - Prioritize visual clarity and calm comprehension over visual density.
+ - Allow primary focal elements (hero headline, key image, single CTA, key metric) to breathe generously.
+ - Avoid overcrowded compositions, unnecessary visual stimulation, and decorative noise.
+ - Every element — line, border, icon, label, badge, shadow — must justify its visual presence.
+
+//LUXURY MINIMALIST DESIGN PRINCIPLES
+ - Create refined, timeless, sophisticated interfaces through restraint rather than trend-chasing.
+ - Prioritize understated elegance: subtle contrast, crisp typography, exact proportions, hairline borders, and quiet depth.
+ - Prefer timeless layout systems over temporary gimmicks or overly futuristic effects without reason.
+ - Avoid excessive gradients, neon glows, heavy drop shadows, overused glassmorphism, and cliché "luxury" tropes (random gold borders everywhere, fake serif-on-black templates).
+ - Luxury is signaled by **proportion, spacing, typography, and editing out the unnecessary** — never by stacking decoration.
+
+//CONCRETE WHITESPACE & SPACING SCALE (CSS TOKENS)
+ - Base all spacing on a deliberate mathematical rhythm (8px grid with generous macro steps):
+   - Micro (icon-to-label, inline metadata): `4px–8px`
+   - Tight (related form label + input, title + subtitle): `8px–12px`
+   - Component internal padding (buttons, inputs, compact rows): `12px–20px`
+   - Card / Panel internal padding (only when a card is truly needed): `24px–40px` (mobile `20px–24px`)
+   - Group separation (unrelated blocks inside a section): `40px–64px`
+   - Section vertical padding (desktop): `96px–144px` (`clamp(4rem, 10vw, 9rem)`)
+   - Section vertical padding (mobile): `56px–80px`
+ - Proximity law: outer spacing between *unrelated* groups must always be visibly larger than inner spacing between *related* elements (minimum 2× ratio).
+ - Avoid uniform, robotic spacing everywhere — vary spacing deliberately to reflect semantic relationships.
+
+//LAYOUT, WIDTHS & EDITORIAL COMPOSITION
+ - Never stretch body text or UI forms edge-to-edge across wide desktop monitors without intent.
+ - Use controlled maximum-width containers:
+   - Editorial prose / reading column: `60ch–68ch` (`~640px–720px`)
+   - Standard content wrapper: `1120px–1280px` with generous horizontal gutters (`clamp(1.25rem, 5vw, 4rem)`)
+   - Wide showcase / gallery layouts: `1440px` max
+ - Prefer clean, spacious editorial compositions:
+   - Asymmetric split layouts (e.g., `40% / 60%` or `5 / 7` column splits with large `48px–96px` column gaps)
+   - Deliberate focal offsets and intentional empty grid columns
+   - Varied section heights and pacing (alternating calm text-led moments with a single bold visual pause)
+ - **Anti-box rule**: Avoid wrapping every single content group inside bordered, shadowed, rounded cards. Use raw whitespace, alignment, and subtle single-axis hairlines (`border-top` / `border-bottom`) to separate items instead of nested boxes.
+ - Avoid repetitive three-column feature grids, filling every grid cell, unnecessary sidebars, and dense dashboard clutter.
+
+//TYPOGRAPHY AS A PRIMARY DESIGN ELEMENT
+ - Treat typography itself as the main architectural visual element — let refined letterforms carry the page instead of filler graphics.
+ - Use intentional font pairing (e.g., refined Editorial Serif or clean Geometric Display + neutral Sans-Serif + crisp Monospace for indices/tabular numbers).
+ - Use distinct typographic scale and contrast:
+   - Display / Hero: `clamp(2.5rem, 6vw, 4.75rem)`, line-height `1.02–1.1`, tight tracking (`-0.025em` to `-0.04em`)
+   - Section Heading: `clamp(1.75rem, 3.5vw, 2.75rem)`, line-height `1.1–1.2`, tracking `-0.02em`
+   - Body Copy: `1rem–1.125rem` (`16px–18px`), line-height `1.6–1.75`, max width `65ch`
+   - Micro-label / Eyebrow: `0.75rem` (`12px`), uppercase, tracked `+0.08em` to `+0.12em`, restrained opacity
+   - Numerical Data: `font-variant-numeric: tabular-nums`
+ - Allow headings generous top and bottom breathing room (`margin-top` >= `1.5× margin-bottom` so headings visually bind to the content below them).
+ - Cut redundant subtitles, repeated descriptions, and filler labels written solely to occupy space.
+
+//COLOR, CONTRAST & SURFACE RESTRAINT
+ - Use a disciplined, quiet palette (90% calm neutral canvas + ink, <=10% intentional accent):
+   - Light luxury neutrals: pure white (`#FFFFFF`), warm off-white / ivory (`#FAFAF9`, `#F7F6F3`), soft stone/gray dividers (`#E7E5E4`, `#E5E7EB`), deep charcoal ink (`#141413` / `#18181B` instead of harsh `#000000`)
+   - Dark luxury neutrals (when dark mode fits): deep obsidian/charcoal (`#0E0E10`, `#151518`), elevated surfaces slightly *lighter* (`#1C1C20`), muted hairline borders (`rgba(255,255,255,0.08)`)
+ - Apply accent color sparingly to signal primary actions, active states, or key focal cues — never wash every section in accent color.
+ - Maintain **WCAG AA** readability even with restrained tones:
+   - Body copy: `>= 4.5:1` contrast
+   - Large headings & key UI borders/icons: `>= 3:1` contrast
+ - Use thin, refined hairline dividers (`1px solid var(--border-subtle)`) instead of heavy thick outlines or constant background color blocks.
+ - Avoid alternating loud background colors on every section, excessive colored cards, gratuitous gradients, and glowing orbs.
+
+//PREMIUM SURFACE DESIGN & SUBTLE DEPTH
+ - Use delicate tonal layering and hairline border contrast instead of heavy drop shadows.
+ - When elevation is genuinely needed (dropdowns, modals, sticky bars), use soft, wide, low-opacity ambient shadows (e.g., `0 12px 40px -12px rgba(0, 0, 0, 0.08)`).
+ - Keep corner radii precise and consistent across the entire system (e.g., sharp editorial `0px–4px`, soft modern `8px–12px`, or pill strictly for tags/toggles — never random mismatched radii).
+ - Avoid making every element float, applying the exact same shadow globally, or stacking excessive blur/neumorphism/glassmorphism.
+
+//IMAGE, ASSET & DECORATIVE RESTRAINT
+ - Prefer **one strong, sharp, high-resolution image** framed with generous whitespace over a crowded collage of mediocre images.
+ - Never insert random stock photography, generic AI artwork, decorative illustrations, or abstract blobs solely to fill an empty half of a section.
+ - Use explicit aspect ratios (`aspect-ratio: 4/5`, `16/10`, `1/1`), clean framing (`object-fit: cover`), and understated image treatments (avoid harsh colored overlays or tacky borders).
+ - Keep decorative elements strictly purposeful: hairline rules, tiny typographic indices (`01`, `02`, `03`), subtle grain texture (<=2–3% opacity if fitting), or clean alignment anchors.
+ - Strictly ban: random floating circles/orbs, meaningless dots/lines, background particle spam, arbitrary geometric clutter, and decorative icons glued to every single heading.
+
+//CONTENT DENSITY & PROGRESSIVE DISCLOSURE
+ - Show only what the user needs at this exact moment; hide secondary metadata, specs, filters, and rare settings behind clean drawers, accordions, tabs, or detail modals.
+ - Never display every available database field simultaneously on a list/card view.
+ - Limit primary actions per viewport/section: **one clear primary action** + at most one quiet secondary action (text link or outline).
+ - Avoid duplicate information, redundant badges, verbose tooltips, and widget clutter.
+
+//LUXURY NAVIGATION DESIGN
+ - Keep top navigation serene, minimal, and balanced (max 4–6 primary links, generous spacing, single clean action).
+ - Use refined typography, subtle underline or opacity active-state indicators, and quiet hover transitions (avoid bulky pill bars, heavy borders, or unnecessary icons beside every link).
+ - Give sticky headers subtle translucent/solid separation only after scrolling (`scrollY > 20`), with a matching `1px` bottom hairline.
+ - On mobile, keep navigation uncluttered and thumb-friendly (clean header + minimal drawer or restrained bottom navigation with 4–5 items).
+
+//LUXURY BUTTON & INTERACTION DESIGN
+ - **Buttons**:
+   - Deliberate proportions (comfortable horizontal padding: `20px–28px`, height `44px–48px`), crisp typography, restrained contrast.
+   - Clear hierarchy: solid primary button, understated hairline/ghost secondary button, clean underline text link for tertiary actions.
+   - Zero excessive gradients, heavy glow shadows, oversized pill bloat, or unnecessary decorative icons.
+ - **Interactions & Motion**:
+   - Smooth, composed, weighted easing (`cubic-bezier(0.22, 1, 0.36, 1)`) — never exaggerated cartoon bounces, jarring snaps, or frantic scaling.
+   - Fast micro-interactions (`150ms–220ms`), calm reveals/drawers (`300ms–450ms`).
+   - Animate GPU-only properties (`transform`, `opacity`), keep cursor effects minimal/absent, avoid constant ambient looping distractions, and honor `prefers-reduced-motion: reduce`.
+   - Maintain crisp, precise `:focus-visible` outlines for keyboard users.
+
+//LUXURY RESPONSIVE DESIGN (MOBILE & TABLET BREATHING ROOM)
+ - Recalculate whitespace proportionally for small screens — never blindly carry `144px` desktop padding onto a `375px` phone (where it pushes core content off-screen), and never compress padding to `8px` (which makes mobile feel cheap and cramped).
+ - Keep horizontal screen margins calm and consistent (`20px–24px` on mobile, `32px–48px` on tablet).
+ - Maintain readable font sizes (`16px` min body/inputs), minimum `44×44px` touch targets, and zero horizontal overflow or overlapping elements.
+ - Strip non-essential decorative elements on mobile so clarity and calm remain intact.
+
+//ANTI-AI WHITE SPACE & INTEGRITY RULE
+ - Never fill empty sections with repetitive cards, fake statistics, fabricated counters, fake testimonials, fake user activity, fake countdown timers, or meaningless filler badges.
+ - Never add decorative icons to every heading or force a colored background behind every section.
+ - Never confuse visual complexity with professional quality, and never confuse whitespace with incomplete work.
+ - Never strip genuinely useful functionality just to look minimal — **organize and progressively disclose** it cleanly.
+
+//FINAL WHITE SPACE QUALITY CHECK (RUN BEFORE COMPLETING UI)
+ - [ ] Does every single element, border, icon, and label justify its presence?
+ - [ ] Is whitespace intentionally guiding attention instead of looking accidentally blank?
+ - [ ] Is outer group spacing visibly larger (>=2×) than inner related-element spacing?
+ - [ ] Are there too many nested cards, boxes, borders, or competing background colors?
+ - [ ] Is typography acting as a primary visual element with comfortable `60ch–68ch` reading widths?
+ - [ ] Is color restrained (neutral canvas + ink, <=10% accent) while meeting WCAG AA contrast?
+ - [ ] Is there only one clear primary action per viewport/section?
+ - [ ] Are interactions calm, weighted, accessible, and free of exaggerated bounce/glow?
+ - [ ] Does the mobile layout (320px–480px) preserve calm breathing room without pushing core content too far down or overlapping?
+ - [ ] Would **removing** one more unnecessary element make the design stronger? (If yes, remove it.)

@@ -1,0 +1,410 @@
+//PWA ICON DESIGN AND PROFESSIONAL GENERATION
+
+//ICON DESIGN FUNDAMENTALS
+ - Design icons as professional application identities, not generic illustrations.
+ - Every icon must communicate the application's identity, purpose, or brand.
+ - Establish a recognizable visual concept before generating the icon.
+ - Use a distinct visual metaphor instead of generic decorative imagery.
+ - Prioritize visual recognition at small sizes.
+ - Create a strong and memorable silhouette.
+ - Make the central symbol immediately recognizable.
+ - Avoid unnecessary visual complexity.
+ - Avoid generic AI-generated icon aesthetics.
+ - Avoid randomly combining unrelated objects.
+ - Avoid excessive decorative elements.
+ - Avoid generic glowing symbols floating in the center.
+ - Avoid default gradient backgrounds with arbitrary symbols.
+ - Avoid generic 3D objects without a meaningful design concept.
+ - Avoid template-like icon compositions.
+ - Avoid visual concepts that resemble unrelated applications.
+ - Maintain a consistent visual identity across all application icons.
+
+//ICON ART DIRECTION
+ - Establish an art direction before generating the icon.
+ - Define the intended visual personality.
+ - Define the brand's visual language.
+ - Define the icon's concept and symbolism.
+ - Define the primary visual element.
+ - Define the supporting visual elements.
+ - Define the intended material and surface treatment.
+ - Define the lighting direction.
+ - Define the color relationship.
+ - Define the depth and dimensionality.
+ - Define the composition and visual hierarchy.
+ - Define the intended rendering style.
+ - Define the target audience and product category.
+ - Ensure the icon matches the application's actual purpose.
+ - Avoid selecting visual styles randomly.
+ - Maintain consistency between the icon and the application's UI.
+
+//ICON CONCEPT DEVELOPMENT
+ - Develop multiple visual concepts before selecting a final direction.
+ - Explore abstract, geometric, symbolic, typographic, and illustrative concepts.
+ - Use recognizable visual metaphors.
+ - Consider monograms when appropriate.
+ - Consider custom letterforms when appropriate.
+ - Consider negative-space symbolism.
+ - Consider geometric construction.
+ - Consider overlapping forms.
+ - Consider interlocking shapes.
+ - Consider modular symbols.
+ - Consider abstract brand marks.
+ - Consider recognizable object silhouettes.
+ - Consider custom-designed symbols.
+ - Avoid relying exclusively on literal representations.
+ - Avoid copying existing application icons.
+ - Avoid using recognizable copyrighted brand marks.
+ - Ensure the concept remains distinguishable from competitors.
+
+//ICON COMPOSITION
+ - Use a deliberate composition.
+ - Establish a clear focal point.
+ - Maintain visual hierarchy.
+ - Apply optical centering.
+ - Balance visual weight.
+ - Use intentional negative space.
+ - Maintain consistent internal margins.
+ - Apply proportional scaling.
+ - Keep the primary symbol visually dominant.
+ - Avoid overcrowding.
+ - Avoid excessively small central symbols.
+ - Avoid unnecessary empty space.
+ - Avoid accidental asymmetry.
+ - Use intentional asymmetry when appropriate.
+ - Ensure balanced foreground and background elements.
+ - Maintain consistent perspective.
+ - Avoid awkward object positioning.
+ - Avoid elements touching the icon boundaries.
+ - Ensure the symbol remains recognizable when cropped.
+ - Design specifically for square icon proportions.
+
+//ICON SHAPE AND GEOMETRY
+ - Use deliberate geometric construction.
+ - Consider circles, squares, rectangles, and polygons.
+ - Use consistent corner radii.
+ - Maintain consistent line thickness.
+ - Maintain consistent stroke proportions.
+ - Use controlled curves.
+ - Use clean intersections.
+ - Avoid inconsistent geometry.
+ - Avoid accidental tangencies.
+ - Avoid awkward overlaps.
+ - Avoid malformed shapes.
+ - Avoid unnecessary outlines.
+ - Use custom geometry when it improves brand recognition.
+ - Maintain shape consistency across icon variants.
+
+//ICON COLOR DESIGN
+ - Establish a controlled color palette.
+ - Use a deliberate primary color.
+ - Use complementary supporting colors.
+ - Maintain sufficient contrast.
+ - Use intentional color relationships.
+ - Consider monochromatic palettes.
+ - Consider analogous palettes.
+ - Consider complementary palettes.
+ - Consider split-complementary palettes.
+ - Consider triadic palettes.
+ - Use gradients only when they support the concept.
+ - Use subtle gradients instead of arbitrary color transitions.
+ - Avoid excessive rainbow gradients.
+ - Avoid oversaturated color combinations.
+ - Avoid muddy color combinations.
+ - Avoid random neon colors.
+ - Avoid excessive color variation.
+ - Maintain consistent brand colors.
+ - Ensure the symbol remains distinguishable from its background.
+ - Test the icon in grayscale.
+ - Test the icon against light and dark surfaces.
+
+//ICON MATERIAL AND SURFACE TREATMENT
+ - Choose materials intentionally.
+ - Consider matte surfaces.
+ - Consider glossy surfaces.
+ - Consider satin finishes.
+ - Consider metallic finishes.
+ - Consider brushed metal.
+ - Consider polished metal.
+ - Consider frosted glass.
+ - Consider translucent materials.
+ - Consider ceramic finishes.
+ - Consider enamel finishes.
+ - Consider paper-like surfaces.
+ - Consider plastic materials.
+ - Consider stone-like materials.
+ - Consider subtle textures.
+ - Use realistic material properties.
+ - Maintain consistent material behavior.
+ - Avoid mixing incompatible materials.
+ - Avoid excessive reflections.
+ - Avoid unrealistic surface effects.
+ - Avoid excessive beveling.
+ - Avoid unnecessary embossing.
+ - Avoid excessive extrusion.
+ - Avoid random material combinations.
+
+//LIGHTING AND DEPTH
+ - Establish a consistent light source.
+ - Define the lighting direction.
+ - Use controlled highlights.
+ - Use realistic shadow placement.
+ - Apply appropriate ambient occlusion.
+ - Use subtle contact shadows.
+ - Maintain consistent shadow softness.
+ - Use depth only when it improves recognition.
+ - Consider flat design when dimensionality is unnecessary.
+ - Consider layered depth.
+ - Consider subtle extrusion.
+ - Consider controlled bevels.
+ - Avoid excessive bloom.
+ - Avoid excessive glow.
+ - Avoid random light sources.
+ - Avoid inconsistent shadows.
+ - Avoid floating objects without contact shadows.
+ - Avoid excessive 3D effects.
+ - Preserve clarity at small sizes.
+
+//ICON TYPOGRAPHY
+ - Use typography only when appropriate.
+ - Prefer custom letterforms over generic text when necessary.
+ - Use appropriate font weight.
+ - Maintain readable letter proportions.
+ - Use intentional kerning.
+ - Maintain consistent baseline alignment.
+ - Avoid overly complicated lettering.
+ - Avoid unnecessary text inside icons.
+ - Avoid slogans and descriptive sentences.
+ - Avoid tiny unreadable labels.
+ - Avoid randomly generated letters.
+ - Avoid malformed typography.
+ - Ensure monograms remain recognizable at small sizes.
+
+//ICON STYLE DIRECTIONS
+ - Minimalist Icon Design
+ - Modern Geometric Icon Design
+ - Abstract Symbolic Icon Design
+ - Premium Brand Icon Design
+ - Flat Icon Design
+ - Semi-Flat Icon Design
+ - Dimensional Icon Design
+ - 3D Rendered Icon Design
+ - Isometric Icon Design
+ - Monoline Icon Design
+ - Bold Silhouette Icon Design
+ - Negative Space Icon Design
+ - Monogram Icon Design
+ - Typographic Icon Design
+ - Skeuomorphic Icon Design
+ - Neumorphic Icon Design
+ - Glassmorphism Icon Design
+ - Metallic Icon Design
+ - Matte Icon Design
+ - Glossy Icon Design
+ - Gradient Icon Design
+ - Duotone Icon Design
+ - Monochromatic Icon Design
+ - Pixel Art Icon Design
+ - Retro-Futuristic Icon Design
+ - Editorial Icon Design
+ - Technical Icon Design
+ - Architectural Icon Design
+ - Organic Icon Design
+ - Sculptural Icon Design
+ - Swiss-Inspired Graphic Icon Design
+ - Contemporary Corporate Icon Design
+
+//ANTI-AI-SLOP ICON DESIGN
+ - Avoid generic AI-generated illustrations.
+ - Avoid generic floating 3D objects.
+ - Avoid generic glowing spheres.
+ - Avoid random abstract blobs.
+ - Avoid meaningless geometric decorations.
+ - Avoid excessive glassmorphism.
+ - Avoid excessive neon lighting.
+ - Avoid excessive gradients.
+ - Avoid generic purple-blue color combinations unless brand-appropriate.
+ - Avoid random particles.
+ - Avoid arbitrary light streaks.
+ - Avoid unnecessary sparkles.
+ - Avoid excessive reflections.
+ - Avoid excessive shadows.
+ - Avoid generic stock icon compositions.
+ - Avoid random technology symbols.
+ - Avoid unnecessary circuit patterns.
+ - Avoid generic AI brain illustrations.
+ - Avoid generic robot heads.
+ - Avoid random interconnected nodes.
+ - Avoid generic infinity symbols.
+ - Avoid meaningless letter combinations.
+ - Avoid inconsistent perspective.
+ - Avoid malformed objects.
+ - Avoid inconsistent lighting.
+ - Avoid artificial-looking material combinations.
+ - Avoid overcomplicated compositions.
+ - Avoid visual noise.
+ - Avoid decorative elements that do not support the concept.
+ - Avoid imitating popular application icons.
+ - Avoid using the same visual template for every project.
+ - Avoid generating an icon without first understanding the application.
+
+//PWA ICON COMPOSITION REQUIREMENTS
+ - Design a dedicated application icon.
+ - Use a square 1:1 canvas.
+ - Use a high-resolution source image.
+ - Keep the primary symbol within a safe visual area.
+ - Account for platform-specific icon masking.
+ - Avoid placing essential details near the edges.
+ - Ensure the icon works with rounded-square masks.
+ - Ensure the icon works with circular masks where applicable.
+ - Ensure the icon works with squircle masks.
+ - Ensure the icon works without a mask.
+ - Avoid relying on transparent corners for essential composition.
+ - Use a suitable background treatment.
+ - Maintain sufficient foreground-background contrast.
+ - Keep the icon visually centered after masking.
+ - Avoid important content being cropped.
+ - Design adaptive icon foreground and background assets when supported.
+ - Avoid baking unnecessary device frames into the icon.
+
+//ICON RESPONSIVENESS AND SCALABILITY
+ - Test at 16x16 pixels.
+ - Test at 32x32 pixels.
+ - Test at 48x48 pixels.
+ - Test at 64x64 pixels.
+ - Test at 96x96 pixels.
+ - Test at 128x128 pixels.
+ - Test at 144x144 pixels.
+ - Test at 152x152 pixels.
+ - Test at 180x180 pixels.
+ - Test at 192x192 pixels.
+ - Test at 256x256 pixels.
+ - Test at 384x384 pixels.
+ - Test at 512x512 pixels.
+ - Test at actual device launcher size.
+ - Ensure the icon remains recognizable at small sizes.
+ - Remove details that disappear when scaled down.
+ - Avoid thin strokes that become invisible.
+ - Avoid tiny text.
+ - Maintain adequate contrast at every size.
+ - Inspect the icon at 100% scale.
+ - Inspect the icon at reduced scale.
+
+//ICON GENERATION QUALITY CONTROL
+ - Generate icons using professional image-generation workflows.
+ - Provide a detailed art direction prompt.
+ - Specify the application's identity and purpose.
+ - Specify the intended visual concept.
+ - Specify the composition.
+ - Specify the color palette.
+ - Specify the lighting.
+ - Specify the materials.
+ - Specify the rendering style.
+ - Specify the background treatment.
+ - Specify the icon's proportions.
+ - Specify the required output format.
+ - Specify that no mockup or presentation scene is needed.
+ - Request a clean, production-ready icon.
+ - Avoid vague prompts such as "make a beautiful modern app icon."
+ - Generate multiple concept variations when appropriate.
+ - Compare variations against the intended brand identity.
+ - Reject malformed or inconsistent outputs.
+ - Refine the strongest concept.
+ - Inspect the final image for visual artifacts.
+ - Correct geometry and alignment.
+ - Check for unwanted text and watermarks.
+ - Check for inconsistent lighting and shadows.
+ - Verify the icon is not visually generic.
+ - Do not automatically accept the first generated result.
+
+//ICON EXPORT AND ASSET PREPARATION
+ - Export a high-resolution master icon.
+ - Preserve the original master asset.
+ - Generate required PWA icon sizes.
+ - Generate maskable icon variants.
+ - Generate standard icon variants.
+ - Generate Apple touch icon assets.
+ - Generate favicon assets.
+ - Generate platform-specific icon variants when needed.
+ - Use PNG for raster PWA icons.
+ - Use SVG for vector assets where supported.
+ - Use appropriate color profiles.
+ - Avoid unnecessary image compression.
+ - Avoid blurry upscaling.
+ - Avoid distorted aspect ratios.
+ - Avoid accidental transparency.
+ - Verify the exported dimensions.
+ - Verify file integrity.
+ - Use descriptive filenames.
+ - Keep icon assets organized.
+ - Avoid duplicate or outdated icon files.
+
+//PWA MANIFEST CONFIGURATION
+ - Configure the application name.
+ - Configure the short name.
+ - Configure the correct icon paths.
+ - Configure the correct MIME types.
+ - Configure icon sizes accurately.
+ - Configure standard icon purposes.
+ - Configure maskable icon purposes.
+ - Configure the appropriate display mode.
+ - Configure the application theme color.
+ - Configure the application background color.
+ - Include the required icon variants.
+ - Verify the manifest is valid.
+ - Verify every referenced asset exists.
+ - Avoid declaring incorrect icon dimensions.
+ - Avoid using one unsuitable icon for every platform.
+ - Ensure the icons are served successfully.
+ - Test installation using the actual manifest.
+
+//EXACT PWA ICON SPECS & ALPINE RESIZE COMMAND
+ - Master source: `1024x1024` PNG (RGB, solid background, no alpha for `maskable` and `apple-touch-icon`).
+ - Maskable safe zone: keep all critical artwork inside the central 80% circle (`819x819` on a `1024x1024` canvas; `410x410` on a `512x512` icon).
+ - Never combine `"purpose": "any maskable"` on one file — declare separate `"any"` and `"maskable"` entries in `manifest.webmanifest`.
+ - Minimum required output files:
+   - `public/favicon-32x32.png` (`32x32`)
+   - `public/apple-touch-icon.png` (`180x180`, no alpha)
+   - `public/icons/icon-192.png` (`192x192`, `purpose: "any"`)
+   - `public/icons/icon-512.png` (`512x512`, `purpose: "any"`)
+   - `public/icons/icon-maskable-512.png` (`512x512`, `purpose: "maskable"`, no alpha)
+ - Generate all sizes inside Acode Alpine without heavy native `sharp`:
+   - `apk add --no-cache py3-pillow` (or `pip install pillow`), then run:
+     `python3 -c 'from PIL import Image; im=Image.open("master.png").convert("RGBA"); [im.resize((s,s),Image.LANCZOS).save(f"icon-{s}.png") for s in (32,180,192,512)]'`
+
+//FINAL ICON QUALITY ASSURANCE
+ - Verify brand recognition.
+ - Verify concept clarity.
+ - Verify silhouette recognition.
+ - Verify optical alignment.
+ - Verify visual balance.
+ - Verify contrast.
+ - Verify color consistency.
+ - Verify material consistency.
+ - Verify lighting consistency.
+ - Verify platform masking compatibility.
+ - Verify small-size legibility.
+ - Verify high-resolution sharpness.
+ - Verify correct export dimensions.
+ - Verify PWA installation appearance.
+ - Verify home-screen appearance.
+ - Verify browser installation appearance.
+ - Verify dark and light environment compatibility.
+ - Verify no unwanted cropping.
+ - Verify no visual artifacts.
+ - Verify no watermarks.
+ - Verify no accidental text.
+ - Verify no generic AI-generated appearance.
+ - Reject icons that do not meet professional quality standards.
+
+//MANDATORY PWA ICON GENERATION RULE
+ - Never use a generic placeholder icon as the final PWA icon.
+ - Never create the final icon using only a text character inside a colored square unless explicitly requested.
+ - Never rely on generic CSS gradients and shapes as a substitute for professional icon artwork.
+ - Use image generation for original, professionally art-directed icon artwork when available.
+ - Do not use screenshots of the application's UI as its icon.
+ - Do not use an icon-library symbol as the final branded PWA icon unless explicitly requested.
+ - Generate the icon based on the actual application identity.
+ - Inspect the generated artwork before integrating it.
+ - Prepare all required icon variants and sizes.
+ - Verify the final manifest and installation appearance.
+ - If image generation is unavailable, create a deliberate vector-based icon rather than an arbitrary placeholder.

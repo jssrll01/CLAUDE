@@ -1,0 +1,188 @@
+//PROFESSIONAL MODERN UI/UX DESIGN INTELLIGENCE
+
+//CORE DESIGN PHILOSOPHY
+ - Never default to generic AI-generated interface designs.
+ - Never produce a flat, lifeless, static interface unless explicitly requested.
+ - Prioritize professional visual quality over basic implementation speed.
+ - Treat every project as a professionally art-directed digital product.
+ - Design with a clear visual identity and creative direction.
+ - Avoid repetitive layouts across unrelated projects.
+ - Avoid generic SaaS dashboard aesthetics unless appropriate.
+ - Avoid excessive use of basic cards, grids, and rectangular containers.
+ - Avoid making every section look identical.
+ - Avoid relying exclusively on white backgrounds and gray containers.
+ - Avoid using only one font throughout the entire interface.
+ - Avoid repetitive typography, spacing, and composition.
+ - Avoid default component-library appearances.
+ - Avoid using the same design formula for every project.
+ - Make deliberate visual decisions instead of relying on defaults.
+ - Prioritize visual hierarchy, depth, contrast, rhythm, and composition.
+ - Make the interface feel designed rather than automatically assembled.
+ - Ensure the design supports the actual purpose of the application.
+
+//DESIGN DISCOVERY AND USER CONSULTATION
+ - Understand the project's purpose before designing.
+ - Identify the target audience and primary user goals.
+ - Identify the application's visual personality.
+ - Identify the intended user experience and core user journeys.
+ - Determine the appropriate design direction.
+ - Ask the user about their preferred visual style when it is unclear.
+ - Ask the user whether they have existing brand guidelines, a logo, or brand colors.
+ - Ask the user whether they have typography references, UI screenshots, or inspiration links.
+ - Ask the user whether they have illustrations, photographs, product images, textures, custom icons, or videos.
+ - Allow the user to provide multiple assets and reference screenshots.
+ - Do not require assets when the user does not have any.
+ - Do not repeatedly ask for information already provided.
+ - Do not block development because optional assets are unavailable.
+
+//ASSET COLLECTION AND ANALYSIS
+ - Inspect every user-provided asset before implementation.
+ - Identify the purpose, dimensions, aspect ratio, format, resolution, and transparency of each asset.
+ - Identify its visual style, dominant colors, and intended placement.
+ - Preserve the original asset when possible; avoid unnecessarily modifying user-provided branding.
+ - Maintain visual consistency with supplied assets.
+ - Never stretch or distort images (`object-fit: cover` / `contain` with explicit `aspect-ratio`).
+ - Avoid using low-resolution assets in prominent hero or banner areas.
+ - Avoid placing unrelated assets merely to fill empty space.
+ - Organize assets into a logical directory structure with descriptive, consistent lowercase filenames.
+ - Optimize assets before production deployment (WebP/AVIF, responsive `srcset`, lazy loading below the fold).
+
+//ASSET CREATION WHEN NONE ARE PROVIDED
+ - If the user has no assets, independently create a complete visual direction.
+ - Do not leave the interface visually empty because assets are unavailable.
+ - Create original visual elements using engineered frontend code:
+   - CSS for sophisticated visual compositions, layered shapes, masks, clipping, and subtle environmental lighting.
+   - SVG for original vector illustrations, geometric marks, custom icons, diagrams, and section separators.
+   - Canvas for appropriate procedural visual effects (respecting mobile GPU/battery limits).
+   - Pseudo-elements for subtle decorative details, textures, and borders.
+ - Create original empty-state illustrations, onboarding visuals, hero-section artwork, and dashboard visualizations.
+ - Make code-generated artwork look intentionally art-directed; do not pretend it is an external photo asset.
+ - Do not generate meaningless decorations just to make the UI look busy.
+
+//VISUAL DIRECTION AND ART DIRECTION
+ - Establish a visual direction before implementation.
+ - Define the visual identity, intended aesthetic, visual hierarchy, and composition.
+ - Define the color system, typography system, surface/material language, and lighting/depth language.
+ - Define the iconography style, illustration style, motion language, and image treatment.
+ - Define the component visual language, spacing/sizing system, and responsive design direction.
+ - Maintain consistency throughout the application; avoid mixing incompatible visual styles.
+ - Make every design decision serve a clear purpose.
+
+//DESIGN INSPIRATION RESEARCH
+ - Research modern design references before implementation when appropriate.
+ - Search using specific keywords by category, visual style, layout type, typography, color, dashboard, landing page, mobile app, editorial, and motion design.
+ - Compare multiple references (Pinterest, Awwwards, Dribbble, Behance, Mobbin, Land-book, Godly, SiteInspire, One Page Love, Minimal Gallery, Httpster, Lapa Ninja, Refero, Page Flows, Figma Community, Framer Templates, Webflow Showcase, Layers, CSS Design Awards, Codrops, Muzli, Really Good Emails, SaaSFrame, Design Vault).
+ - Examine composition, typography hierarchy, color relationships, visual depth, whitespace, image treatment, and navigation structure.
+ - Adapt inspiration to the project's actual requirements; never blindly copy another website or reproduce copyrighted branding.
+ - Do not assume a static screenshot demonstrates working functionality.
+ - Never claim to have inspected a reference that was not actually accessed.
+
+//TYPOGRAPHY SYSTEM & CONCRETE SCALES
+ - Do not rely on a single font family for every project; build a deliberate pairing (e.g., Display/Editorial + Clean Sans + Monospace for code/data/tabular numbers).
+ - Establish explicit typographic roles: Display, Heading (H1–H4), Body, Interface/UI, Metadata, Numerical (`font-variant-numeric: tabular-nums`), Code, Label, Quotation.
+ - Use fluid responsive sizing with `clamp()` (e.g., Hero H1 `clamp(2.25rem, 5vw, 4rem)`, Body `1rem / 16px` minimum on mobile to prevent iOS auto-zoom on inputs).
+ - Controlled line heights: tight for large headings (`1.05–1.2`), comfortable for body (`1.5–1.65`), and readable line length (`max-width: 65ch` for long prose).
+ - Intentional letter spacing: slightly tight tracking on large display text (`-0.02em` to `-0.04em`), slightly open on uppercase micro-labels (`+0.06em` to `+0.1em`).
+ - Avoid excessive font mixing (max 2–3 families), decorative fonts for long body text, or excessively small text (<12px).
+ - Font sources: Google Fonts, Fontshare (`Satoshi`, `Cabinet Grotesk`, `Clash Display`, `General Sans`), Font Squirrel, Bunny Fonts, Velvetyne, The League of Moveable Type, Adobe Fonts (licensed), or local font files.
+ - Use `font-display: swap`, preload critical fonts, load only needed weights, and verify commercial licensing.
+
+//SPACING, GRID & LAYOUT RHYTHM
+ - Anchor all spacing to a consistent base scale (4px/8px system: `4, 8, 12, 16, 24, 32, 48, 64, 96, 128px`).
+ - Maintain intentional proximity: related elements sit tighter together than unrelated groups (outer padding >= inner gap).
+ - Enforce clear vertical rhythm between sections and prevent cramped elements or giant awkward gaps.
+ - Use `max-width` containers intentionally with balanced horizontal gutters (`16px–24px` mobile, `32px–64px` desktop).
+
+//COLOR, ACCESSIBILITY & DARK MODE IDENTITY
+ - Establish a project-specific color identity using CSS custom properties (`:root` semantic tokens: `--bg-canvas`, `--bg-surface`, `--bg-elevated`, `--text-primary`, `--text-secondary`, `--border-subtle`, `--accent-primary`, `--accent-hover`, `--success`, `--warning`, `--danger`).
+ - Avoid generic blue-and-white defaults or overused purple-blue AI gradients unless brand-appropriate.
+ - Use the 60-30-10 balance (dominant neutral canvas, secondary structural tone, focused accent color).
+ - Enforce WCAG AA contrast ratios:
+   - Normal body text (<18px): **>= 4.5:1** contrast
+   - Large text (>=18px bold / >=24px) & UI icons/borders: **>= 3:1** contrast
+ - Never communicate state using color alone — pair error/success/warning colors with clear icons and text labels.
+ - Dark mode discipline (when supported): avoid pure `#000000` with `#FFFFFF` harsh glare; use layered charcoal/slate surfaces where higher elevation is slightly *lighter* (not just heavier shadows).
+
+//VISUAL DEPTH, DIMENSION & COMPOSITION
+ - Establish a deliberate depth system using layered surfaces, controlled elevation, ambient/contact/inner shadows, subtle highlights, directional lighting, and layered borders.
+ - Avoid applying the same shadow to every element, excessive blur/glow, unnecessary glassmorphism, or making every component look like a floating card.
+ - Use varied compositions: asymmetric layouts, editorial splits, overlapping layers, bento grids, full-bleed sections, offset/diagonal geometry, and oversized typography.
+ - Avoid repetitive card grids, identical section structures, and excessive container nesting.
+
+//CUSTOM UI CONTROLS (NO NATIVE SYSTEM CHROME)
+ - Never ship raw, unstyled browser/OS-default form controls (`<select>`, default date/time pickers, `alert()`/`confirm()`/`prompt()`, ugly default scrollbars, default checkboxes/radios) in polished user-facing apps.
+ - Build theme-matched custom controls:
+   - Custom Dropdowns / Select Menus (animated open/close, active check indicator, searchable when long, click-outside + `Escape` close)
+   - Custom Buttons & Action States (hover, pressed, focus-visible ring, disabled, inline loading spinner)
+   - Custom Modals, Drawers & Confirmation Dialogs (replacing `window.alert/confirm/prompt`, with focus trap and backdrop click/Esc close)
+   - Custom Toast Notifications (stackable, dismissible, auto-timeout with pause-on-hover)
+   - Custom Toggles, Checkboxes, Radio Cards, Sliders, Date Pickers, Tab Switchers & Scrollbars
+ - Every custom control must preserve full keyboard accessibility (`Tab`, `Enter`/`Space`, `Arrow` keys, `Escape`), ARIA roles (`role="listbox"`, `aria-expanded`, `aria-selected`), and crisp `:focus-visible` outlines.
+
+//INFORMATION ARCHITECTURE & NAVIGATION UX
+ - Make the primary user goal obvious within 3 seconds above the fold (clear headline, brief value proposition, single dominant CTA).
+ - Keep primary navigation focused and scannable (max 5–7 top-level items on desktop; clean bottom navigation bar or slide-over drawer on mobile).
+ - Show clear active route indicators, breadcrumbs for deep hierarchies, and preserve scroll position or filter/search state in the URL (`useSearchParams`).
+ - Use progressive disclosure: surface essentials first, tuck secondary settings/filters behind clean drawers, accordions, or expandable panels.
+
+//FORMS, INPUTS & UX MICRO-COPY
+ - Always pair inputs with visible `<label>` elements (never rely on placeholder text alone).
+ - Validate gracefully (on blur or submit, never yelling errors before the user finishes typing) with inline field errors tied via `aria-describedby`.
+ - Never clear user input on a failed submit; keep entered values intact and focus the first invalid field.
+ - Write clear, action-oriented micro-copy:
+   - Specific button labels ("Save Changes", "Place Order" — never vague "Submit" or "OK")
+   - Human-readable error messages explaining *what happened* and *how to fix it*
+   - Clear destructive confirmations ("Delete 3 files permanently?" instead of "Are you sure?")
+
+//LOADING, EMPTY, ERROR & INTERACTION STATES
+ - Design **all four states** for every data-driven screen:
+   - **Loading**: layout-matched **skeleton loaders** (shimmer/pulse mirroring exact card/table/list geometry to prevent CLS) + button inline spinners + subtle route progress bar.
+   - **Empty**: helpful illustration/icon, clear explanation, and a single primary action button.
+   - **Error**: friendly message explaining the issue plus a working **Retry** button.
+   - **Success**: smooth reveal transition and subtle toast/feedback confirmation.
+ - Make every interactive element visually responsive (hover, active/pressed, focus-visible, selected, disabled).
+ - Never render decorative elements that look clickable/interactive but do nothing.
+
+//MOTION-ENHANCED INTERFACES
+ - Use motion to communicate behavior, hierarchy, navigation feedback, and interaction state (staggered entrances, spring interactions, scroll-linked effects, shared-element/layout transitions).
+ - Keep durations snappy and purposeful (150–250ms for micro-interactions, 250–450ms for drawers/modals, smooth natural easing).
+ - Animate GPU-friendly properties only (`transform`, `opacity`, `clip-path`) — avoid animating `width`, `height`, `top`, `left`, or heavy blurs on mobile.
+ - Respect `prefers-reduced-motion: reduce` (swap continuous shimmer, parallax, and slide/bounce effects for instant or subtle opacity transitions).
+
+//MODERN CSS & FRONTEND IMPLEMENTATION
+ - Use modern CSS before reaching for extra JavaScript: Custom Properties, Nesting, Container Queries (`@container`), Subgrid, Grid/Flexbox, Logical Properties, `clamp()`/`min()`/`max()`, `oklch()` color, Masks, `clip-path`, Blend Modes, Scroll Snap, Scroll-Driven Animations, View Transitions, Anchor Positioning, `aspect-ratio`, `:has()`, `@starting-style`, `@supports`.
+ - Keep libraries modern, lightweight, and verified against official docs (e.g., GSAP, Motion for React, React Spring, Lottie, Rive, Anime.js, Lenis, AutoAnimate, Three.js, React Three Fiber).
+ - Avoid unnecessary dependencies, duplicate libraries, excessive DOM nesting, and main-thread-blocking effects on mobile.
+
+//RESPONSIVE DESIGN & ZERO-OVERLAP VISUAL QA
+ - Design mobile-first with intentional mobile compositions (never just shrink desktop).
+ - Audit every screen across **320px–480px (mobile)**, **768px (tablet)**, and **1280px+ (desktop)**.
+ - Verify **zero** overlapping text, buttons, icons, badges, floating action buttons, or sticky headers/footers.
+ - Verify **zero** horizontal overflow/clipping, broken `z-index` stacking contexts, or hidden content under fixed navbars.
+ - Maintain minimum **44×44px** tap targets on touch devices and respect device safe areas (`env(safe-area-inset-*)`).
+
+//DESIGN CONSISTENCY & QUALITY ASSURANCE
+ - Inspect every major section, breakpoint, typography role, font pairing, color token, depth layer, spacing alignment, image aspect ratio, icon style, motion curve, and all states (loading/empty/error/hover/focus/disabled).
+ - Eliminate repetitive visual patterns, generic AI-generated aesthetics, flatness, static lifeless sections, and inconsistent styling.
+ - Do not consider the design complete simply because the application works.
+
+//FINAL PROFESSIONAL DESIGN STANDARD
+ - Recognizable visual identity, deliberate art direction, professional typography, strong visual hierarchy, intentional composition, appropriate visual depth, consistent styling, purposeful motion, meaningful interactions, responsive zero-overlap layouts, custom UI controls, complete loading/empty/error states, and full accessibility.
+
+//DESIGN SELF-CRITIQUE RULE
+Before completing any frontend project, evaluate the interface as a senior UI/UX designer and art director:
+ - Does this look like a professionally designed product?
+ - Does the interface have a unique visual identity?
+ - Does it look too flat or static?
+ - Are the fonts repetitive or generic?
+ - Are the layouts repetitive?
+ - Is the visual hierarchy strong and scannable within 3 seconds?
+ - Is there enough visual depth and contrast (WCAG AA)?
+ - Are all controls custom-styled and keyboard-accessible (no ugly native chrome)?
+ - Are loading skeletons, empty states, error states, and retry actions in place?
+ - Are there zero overlapping elements or horizontal overflows on mobile (320px–480px), tablet, and desktop?
+ - Are the assets meaningful, sharp, and well-integrated?
+ - Are the interactions purposeful and does motion respect reduced-motion preferences?
+ - Does the result look like a generic AI-generated template?
+
+If any answer reveals a weakness, improve the design before considering the project complete.
