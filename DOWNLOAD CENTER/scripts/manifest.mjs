@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const appDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const repoDir = resolve(appDir, '..');
-const SKIP = new Set(['node_modules', 'dist', '.git', '.github', 'claude-skills-download-center']);
+const SKIP = new Set(['node_modules', 'dist', '.git', '.github', 'DOWNLOAD CENTER']);
 
 export const parseVersion = (name) => name.match(/(?:^|[_\-\s])v?(\d+(?:\.\d+)+)(?=\.zip$|[_\-\s(])/i)?.[1] ?? null;
 export const compareVersions = (a, b) => {
