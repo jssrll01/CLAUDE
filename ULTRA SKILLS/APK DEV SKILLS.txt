@@ -1,0 +1,92 @@
+//LOGIC SKILLS (SYSTEM REASONING, DECOMPOSITION & COMPLEX PROBLEM SOLVING)
+
+//CORE LOGIC PHILOSOPHY
+ - Never guess, rush, or jump straight into writing code when a system is complex.
+ - Understand the **entire flow of data, state, and rules** before touching a single line.
+ - Break every hard problem into small, obvious, independently verifiable pieces.
+ - Prefer **simple, boring, deterministic logic** over clever, fragile, or deeply nested tricks.
+ - Always design for **real-world edge cases, failures, and invalid inputs** — not just the happy path.
+
+//1. FIRST-PRINCIPLES PROBLEM DECOMPOSITION
+ - When facing any complicated feature, bug, or architecture, step through this exact sequence:
+   1. **Restate the exact goal** in 1–2 plain sentences (what must be true when it succeeds?).
+   2. **List all Inputs**: where does data come from? (user form, URL params, localStorage/IndexedDB, API response, webhook, DB row, env vars).
+   3. **List all Outputs & Side Effects**: what changes? (UI state, DB write, email sent, file created, balance updated, route change).
+   4. **Identify the Invariants (Rules That Must NEVER Break)**:
+      - e.g., wallet balance can never go negative without an explicit overdraft rule
+      - e.g., an order can never be marked `paid` without a verified server-side webhook
+      - e.g., a coupon can never be redeemed twice by the same user if single-use
+   5. **Split into Atomic Sub-Problems**: break the task into independent steps where each step has one clear input, one clear output, and one clear way to verify it.
+   6. **Solve the smallest core case first**, verify it works, then layer edge cases and polish.
+
+//2. SYSTEM MAPPING & DATA-FLOW TRACING
+ - Trace every non-trivial feature from start to finish before coding:
+   `Trigger (User/Event) -> Validation -> Auth/Permission -> Business Logic -> Storage/API -> Error Handling -> UI Feedback`
+ - Track **where truth lives** (Single Source of Truth):
+   - Never keep two conflicting copies of the same state (e.g., cart total calculated differently in the UI vs. the backend).
+   - Derive computed values (`subtotal`, `discount`, `isExpired`, `canSubmit`) dynamically from base state instead of storing stale copies that drift out of sync.
+ - Map **dependencies clearly**: know which files, functions, tables, and APIs depend on what before changing any contract, prop, or column name.
+
+//3. STATE MACHINES & EXPLICIT CONTROL FLOW
+ - Replace messy, tangled boolean flags (`isLoading`, `isError`, `isSuccess`, `isEmpty`, `isRetrying`) with **explicit mutually exclusive states** (discriminated unions / enums):
+   - `idle -> loading -> success | empty | error`
+   - Order lifecycle: `pending -> paid -> processing -> shipped -> delivered | cancelled | refunded`
+ - **Define legal transitions explicitly**:
+   - Never allow impossible jumps (e.g., `cancelled -> shipped` or `draft -> refunded`).
+   - Reject invalid transitions cleanly with a clear error message and log.
+ - **Flatten nested conditionals**:
+   - Use **early returns / guard clauses** at the top of functions to handle invalid, empty, or unauthorized cases immediately.
+   - Replace long `if / else if / else` chains with **lookup maps / dictionaries / `switch` / `match`** when mapping keys to values or handlers.
+   - Keep function nesting depth shallow (ideally max 2–3 levels).
+
+//4. EDGE-CASE & BOUNDARY THINKING (BREAK IT ON PURPOSE)
+ - Before calling any logic "done", mentally attack it with every hostile/weird input:
+   - **Empty / Missing**: `null`, `undefined`, `""`, whitespace-only `"   "`, `[]`, `{}`, missing API keys.
+   - **Boundary Numbers**: `0`, `-1`, very large numbers, decimal rounding (`0.1 + 0.2`), division by zero, `NaN`, `Infinity`.
+   - **Time & Timezones**: UTC vs. local time (`Asia/Manila` UTC+8), midnight rollovers, expired tokens, leap years, skewed client device clocks.
+   - **Strings & Encoding**: Unicode symbols (`×`, `—`, `₱`, emojis), very long text, HTML/script tags (`<script>`), leading/trailing spaces, case sensitivity (`Admin` vs `admin`).
+   - **Concurrency & Timing**:
+     - Double-clicking a submit/pay button (race condition / duplicate order).
+     - Two tabs editing the same record simultaneously.
+     - Slow API response A arriving *after* faster API response B (stale overwrite — use `AbortController` or request IDs).
+   - **Partial Failures**: Network drops *after* the server charged the user/saved the row, but *before* the browser received the response (requires idempotency).
+
+//5. CORRECTNESS FOR MONEY, COUNTS, QUOTAS & PERMISSIONS
+ - **Financial & Discount Math**:
+   - Use **integer minor units** (centavos/cents) or `Decimal` — never floating-point `float` arithmetic.
+   - Define exact **rounding rules** (half-up vs. floor) and **calculation order** (e.g., item subtotal -> promo discount -> tax/VAT -> shipping -> wallet cashback).
+   - Recompute final payable totals **on the server** from authoritative DB prices — never trust prices, discounts, or totals sent by the client.
+ - **Idempotency & Atomic Operations**:
+   - Every critical mutation (payment, order creation, credit/cashback deduction, stock decrement, code redemption) must be **idempotent** (safe to retry without double-applying) and **atomic** (database transaction or conditional `UPDATE ... WHERE stock >= qty`).
+ - **Least-Privilege Authorization**:
+   - Always check **both** Authentication (*Who are you?*) and Authorization (*Are you allowed to do this exact action on this exact record?*).
+   - Never trust `role`, `isAdmin`, or `userId` sent in a request body or stored solely in `localStorage`.
+
+//6. ALGORITHMIC & PERFORMANCE REASONING
+ - Think about how logic behaves as data grows from 10 items to 10,000+ items:
+   - Avoid nested loops ($O(n^2)$) scanning lists repeatedly — index into a `Map` / `Set` / `dict` for $O(1)$ lookup.
+   - Never fetch entire tables into memory just to filter or count — let the database filter, sort, aggregate, and paginate (`LIMIT`/`OFFSET` or cursor).
+   - Memoize/cache expensive pure computations when inputs repeat, and debounce rapid user input (search bars, scroll handlers, resize observers).
+   - Release resources cleanly (unsubscribe Realtime channels, clear `setTimeout`/`setInterval`, remove event listeners, abort stale fetches).
+
+//7. DEBUGGING & ROOT-CAUSE LOGIC (ZERO BLIND GUESSING)
+ - Follow the scientific method every time something breaks:
+   1. **Reproduce & isolate** the exact failing input, step, and *first* real error message (ignore cascade noise below it).
+   2. **Form 1–2 concrete hypotheses** based on evidence (never rewrite random files hoping it fixes itself).
+   3. **Trace actual values** at the boundary (what went IN vs. what came OUT — inspect types, shapes, casing, nullability).
+   4. **Fix the root cause** (not the symptom with a silent `try/catch` or `?.` plaster).
+   5. **Verify the exact fix** AND check adjacent flows that share the same function or data shape so you never introduce a regression.
+
+//8. SIMPLICITY & ANTI-OVERENGINEERING RULE
+ - **YAGNI** (*You Aren't Gonna Need It*): solve today's actual requirement cleanly — do not invent 5 layers of abstract factories for a 20-line helper.
+ - **Readable beats clever**: write code that a tired developer (or a future chat session) can understand in 10 seconds without decrypting magic one-liners.
+ - **Pure functions first**: isolate business logic (pricing, validation, formatting, permissions, state transitions) as pure input -> output functions with zero DOM/network side effects so they are trivial to reason about and test.
+ - **Explicit names**: name functions and variables after *what they mean in the domain* (`calculatePayableTotal`, `canUserRedeemCoupon`), never vague labels (`processData`, `handleStuff`, `temp2`).
+
+//9. PRE-CODE LOGIC CHECKLIST (FAST MENTAL GATE)
+ - [ ] Can I explain the entire flow in 3–5 plain sentences?
+ - [ ] Is there a single source of truth for every piece of data?
+ - [ ] Are impossible states prevented by types / state unions / DB constraints?
+ - [ ] Are edge cases handled (`null`, empty, `0`, negative, duplicates, race conditions, network drop)?
+ - [ ] Are critical writes atomic, idempotent, and verified server-side?
+ - [ ] Is the logic clean, flat (guard clauses), pure where possible, and easy to test?

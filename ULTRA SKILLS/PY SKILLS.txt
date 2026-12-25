@@ -1,0 +1,101 @@
+//PY SKILLS (ADVANCED PYTHON ENGINEERING, AUTOMATION & ARCHITECTURE)
+
+//CORE PYTHON PHILOSOPHY
+ - Write clean, idiomatic, Pythonic code following PEP 8 and PEP 20 ("explicit is better than implicit; simple is better than complex").
+ - Prefer the Python standard library (`pathlib`, `json`, `csv`, `sqlite3`, `dataclasses`, `itertools`, `functools`, `collections`, `datetime`, `re`, `subprocess`, `asyncio`, `urllib`) before pulling in heavy third-party packages — especially inside Acode's Alpine Linux container.
+ - Always target modern Python 3.10+ syntax (union types `X | Y`, structural pattern matching `match/case`, `dataclass(slots=True)`, `pathlib.Path` over raw string concatenation).
+ - Design scripts and backends to be **idempotent, safe to re-run, properly typed, and resilient to bad inputs**.
+
+//1. PROJECT STRUCTURE, ENVIRONMENTS & ALPINE LINUX COMPATIBILITY
+ - Organize Python projects cleanly:
+   - `src/<pkg>/` (core modules, business logic, API routers, schemas)
+   - `tests/` (mirrored `pytest` suite)
+   - `scripts/` (standalone CLI/automation scripts)
+   - `pyproject.toml` (single source of truth for dependencies, ruff/mypy/pytest config)
+   - `.env.example` (documented env variable *names* only — never real secrets)
+ - **Virtual Environments**: Isolate dependencies with `python3 -m venv .venv && . .venv/bin/activate` (POSIX `sh` compatible — use `.` instead of `source`).
+ - **Acode / Alpine Linux (`musl`) Awareness**:
+   - Prefer Alpine precompiled packages (`apk add --no-cache py3-pillow py3-numpy py3-cryptography py3-lxml`) over compiling heavy C-extensions from source via `pip`.
+   - When `pip install` needs build headers on Alpine, install them first (`apk add --no-cache python3-dev gcc musl-dev libffi-dev`), then retry.
+   - Always check syntax quickly before running or pushing: `python3 -m py_compile path/to/file.py`.
+   - Avoid `set -e` and `exit` in shell wrappers; use explicit `if __name__ == "__main__":` guards in every runnable Python script.
+
+//2. ADVANCED TYPING, DATA MODELING & VALIDATION
+ - **Type Hints Everywhere**: Annotate every function parameter, return type, class attribute, and complex collection (`list[str]`, `dict[str, Any]`, `Callable`, `Sequence`, `Mapping`, `Protocol`, `TypeVar`, `Literal`, `Final`).
+ - **Data Structures**:
+   - Use `@dataclass(frozen=True, slots=True)` for fast, immutable value objects and domain records.
+   - Use `TypedDict` for structured dictionary payloads (JSON configs, API responses).
+   - Use `Enum` / `StrEnum` for finite states, statuses, and roles instead of raw magic strings.
+   - Use `NamedTuple` for lightweight, memory-efficient fixed records.
+ - **Runtime Boundary Validation (`Pydantic v2`)**:
+   - Validate all external inputs (HTTP requests, webhooks, env vars via `pydantic-settings`, CSV/JSON files, CLI args) with **Pydantic**.
+   - Never trust raw unvalidated `dict` keys from user input or third-party APIs.
+ - Check types statically with `mypy` or `pyright` when available.
+
+//3. ADVANCED PYTHON LOGIC, PERFORMANCE & MEMORY
+ - **Generators & Lazy Evaluation**: Use generator expressions and `yield` functions for large files, logs, database cursors, and batch pipelines so memory stays flat on mobile RAM.
+ - **Comprehensions & Functional Tools**: Use readable list/dict/set comprehensions, `itertools` (`islice`, `groupby`, `chain`, `batched`), and `functools` (`lru_cache`, `cache`, `partial`) — never write deeply nested unreadable one-liners.
+ - **Context Managers**: Always use `with` blocks (`pathlib.Path.open()`, DB connections, locks, temp files via `tempfile`, `contextlib.suppress` / `@contextmanager`) so resources close deterministically even on exceptions.
+ - **Algorithmic & Complexity Discipline**:
+   - Use `set` / `dict` for $O(1)$ lookups instead of repeated `if x in large_list:` $O(n)$ scans.
+   - Use `collections.Counter`, `defaultdict`, and `deque` (for queues/sliding windows instead of `list.pop(0)`).
+   - Use `decimal.Decimal` (or integer minor units like centavos/cents) for **all financial, pricing, tax, and cashback math** — never binary `float`.
+   - Use `datetime.now(timezone.utc)` for timezone-aware UTC timestamps — never naive `datetime.now()`.
+
+//4. ASYNC, CONCURRENCY & SUBPROCESS SAFETY
+ - **Choose the Right Concurrency Model**:
+   - **I/O-bound** (HTTP APIs, DB queries, Telegram bots, scraping, file downloads): `asyncio` + `httpx.AsyncClient` or `concurrent.futures.ThreadPoolExecutor`.
+   - **CPU-bound** (heavy parsing, math, batch image/data processing): `concurrent.futures.ProcessPoolExecutor` (mind mobile CPU cores & RAM limits inside Acode Alpine).
+ - **Async Best Practices**:
+   - Bound concurrency with `asyncio.Semaphore(N)` so scripts never overwhelm APIs or mobile memory.
+   - Use `asyncio.gather(..., return_exceptions=True)` or `asyncio.TaskGroup()` cleanly with explicit timeouts (`asyncio.wait_for`).
+   - Never run blocking calls (`time.sleep`, `requests.get`, heavy disk sync) inside an `async def` coroutine — use `await asyncio.sleep()` or offload via `asyncio.to_thread()`.
+ - **Safe Subprocess Execution**:
+   - Always pass command arguments as a **list** (`subprocess.run(["git", "status"], check=True, capture_output=True, text=True)`), never `shell=True` with untrusted/interpolated strings (prevents command injection).
+
+//5. FILE, PATH, PATCHING & AUTOMATION MASTERY
+ - Always use **`pathlib.Path`** instead of manual string joining (`/` operator handles slashes cleanly, `.read_text(encoding="utf-8")`, `.write_text(...)`, `.mkdir(parents=True, exist_ok=True)`).
+ - Always specify **`encoding="utf-8"`** explicitly on every text read/write (prevents Unicode crashes with symbols like `×`, `—`, `₱`, or emojis).
+ - **Atomic & Safe File Writes**:
+   - For critical files/configs, back up first (`/tmp/*.bak`) or write to a temp file and swap atomically with `os.replace(tmp_path, target_path)` so a crash never leaves a half-written corrupted file.
+ - **Anchor-Based Surgical Patching**:
+   - When modifying existing code files, verify the exact anchor string exists (and occurs the expected number of times) **before** replacing, abort cleanly if missing, and print a short confirmation of lines changed.
+ - **CLI Ergonomics**:
+   - Build real CLI tools with `argparse` (or `typer`/`click`), supporting `--dry-run`, `--verbose`, clear `--help` text, and proper exit codes (`0` success, non-zero failure) when run as standalone tools.
+
+//6. BACKEND APIS, BOTS & DATA PIPELINES (FASTAPI / FLASK / TELEGRAM)
+ - **FastAPI Architecture**:
+   - Separate routes (`routers/`), business logic (`services/`), schemas (`schemas/`), and DB access (`repositories/`).
+   - Return explicit typed response models, consistent HTTP status codes, and safe JSON error envelopes (`{ "ok": false, "error": { "code", "message" } }`) without leaking tracebacks.
+   - Use dependency injection (`Depends`) for auth/JWT checks, DB sessions, and rate limits.
+ - **HTTP Clients & Resiliency**:
+   - Always set explicit **timeouts** on every `requests` / `httpx` call (never hang forever).
+   - Reuse sessions (`requests.Session()` / `httpx.AsyncClient`) for connection pooling.
+   - Implement exponential backoff retry with jitter for transient `429` / `5xx` / network timeouts — never retry `400`/`401`/`403`/`404`.
+ - **Bots & Automation (Telegram / Webhooks / Schedulers)**:
+   - Keep bot tokens and API keys strictly in environment variables (`os.environ`).
+   - Make webhook handlers idempotent (deduplicate by `update_id` / event ID), validate webhook secret headers, and handle rate limits gracefully.
+
+//7. ERROR HANDLING, LOGGING & SECURITY HYGIENE
+ - **Specific Exceptions Only**: Never write bare `except:` or silently swallow errors (`except Exception: pass`). Catch the narrowest exception type, add helpful context (`raise RuntimeError("...") from err`), and fail loudly when invariants break.
+ - **Structured Logging**: Use the standard `logging` module (with levels `DEBUG`, `INFO`, `WARNING`, `ERROR`) instead of scattered `print()` spam in production services/bots. Never log passwords, tokens, API keys, or raw sensitive user data.
+ - **Security Defaults**:
+   - Parameterized SQL queries only (`cursor.execute("SELECT * FROM users WHERE id = ?", (uid,))`) — zero string concatenation/f-strings in SQL.
+   - Never use `eval()`, `exec()`, or `pickle.loads()` on untrusted input.
+   - Use `secrets.token_urlsafe()` / `secrets.compare_digest()` for tokens and signature verification (never `random` for security).
+   - Validate uploaded filenames and prevent path traversal (`resolved.is_relative_to(base_dir)`).
+
+//8. TESTING, QUALITY GATES & DEBUGGING
+ - **Testing (`pytest`)**:
+   - Write fast, isolated tests for pure logic, parsers, pricing/math (`Decimal`), edge cases (empty inputs, malformed JSON, Unicode, boundary values), and mocked API failures.
+   - Use fixtures and `@pytest.mark.parametrize` to cover multiple cases cleanly without copy-pasting test functions.
+ - **Linting & Formatting (`ruff`)**:
+   - Check and format with `ruff check` and `ruff format` (replaces flake8 + isort + black in one ultra-fast tool).
+ - **Pre-Push Python Verification Gate**:
+   - `python3 -m py_compile <modified_files>` (passes cleanly with zero syntax errors)
+   - `pytest` (when test suite exists)
+   - Confirm zero hardcoded secrets, zero leftover debug `breakpoint()` / `pdb.set_trace()`, and zero unintended `.bak`/`.pyc`/`__pycache__/` files committed (ensure `__pycache__/`, `*.pyc`, `.venv/` are in `.gitignore`).
+
+//9. QUICK PYTHON DIAGNOSTIC ONE-LINER (ALPINE / MOBILE)
+ - Run first when debugging environment or package failures:
+   `python3 --version && which python3 && python3 -m pip --version && ls -la`

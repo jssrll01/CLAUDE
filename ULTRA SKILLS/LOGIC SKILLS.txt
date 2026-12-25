@@ -1,0 +1,129 @@
+//APK DEV SKILLS (ADVANCED ANDROID APK/AAB PRODUCTION VIA GITHUB CI/CD)
+
+//CORE WORKFLOW PHILOSOPHY
+ - Never compile full Android/Gradle/JDK toolchains inside Acode's mobile Alpine Linux container.
+ - Use **GitHub Actions** as the cloud build server: edit code and config locally in Acode -> commit & push to GitHub -> let GitHub Actions compile, sign, optimize, verify, and attach the production `.apk` / `.aab` to GitHub Releases.
+ - Keep every release reproducible, version-controlled, signed securely via GitHub Secrets, and free of hardcoded credentials.
+ - Support both **TWA (Bubblewrap / PWABuilder)** for live HTTPS PWAs and **Capacitor** for bundled offline-first apps needing native Android plugins.
+
+//1. REPOSITORY ARCHITECTURE & SEPARATION OF CONCERNS
+ - Structure Android builds cleanly so web code, native config, and CI pipelines never collide:
+   - `src/` — web application source (React/Vite/TS)
+   - `public/.well-known/assetlinks.json` — Digital Asset Links for TWA full-screen verification
+   - `android/` — generated Capacitor/Gradle native project (committed only when customized; keep build outputs ignored)
+   - `scripts/` — lightweight Node/Python pre-build checks (version bump, icon check, manifest audit)
+   - `.github/workflows/build-apk.yml` — automated CI build, sign, optimize, and release pipeline
+   - `CHANGELOG.md` — human-readable release notes per version tag
+ - Mandatory `.gitignore` entries for APK security & clean repos:
+   - `*.jks`, `*.keystore`, `*.p12`, `keystore.properties`, `signing.properties`
+   - `.env`, `.env.*`, `!.env.example`
+   - `android/app/build/`, `android/.gradle/`, `dist/`, `*.apk`, `*.aab`
+
+//2. VERSION CONTROL & SEMANTIC RELEASE SYSTEM
+ - Maintain two distinct version values in lockstep on every release:
+   - **`versionName` (user-facing)**: Semantic Versioning (`MAJOR.MINOR.PATCH`, e.g., `1.2.4`).
+     - `MAJOR`: breaking changes, major redesign, or incompatible backend/DB changes.
+     - `MINOR`: new features or screens (backward-compatible).
+     - `PATCH`: bug fixes, performance tweaks, UI polish.
+   - **`versionCode` (Android Play/OS internal integer)**: strictly increasing positive integer (`1`, `2`, `3`, ... `100`, `101`). Android **rejects** any update APK whose `versionCode` is equal to or lower than the installed version.
+ - **Git Tagging & Release Discipline**:
+   - Trigger production signed builds **only** on version tags (`v1.0.0`, `v1.1.0`) or manual `workflow_dispatch`.
+   - Use feature branches (`feat/*`, `fix/*`) -> merge to `main` -> tag release (`git tag v1.2.0 && git push origin v1.2.0`).
+   - Run **debug/preview APK builds** on PRs or pushes to `dev` so you can sideload and test before cutting a signed production release.
+ - **Single Source of Truth**: Keep `package.json` `version` synced with `android/app/build.gradle` `versionName` (or `twa-manifest.json` `appVersionName`) so the app footer, GitHub Release title, and Android OS App Info always match.
+
+//3. ENVIRONMENT VARIABLES & GITHUB SECRETS MANAGEMENT
+ - **Never commit keys, keystores, or production secrets to Git.**
+ - Separate environments strictly:
+   - **GitHub Variables (`vars.*`)**: non-sensitive config (`APP_PACKAGE_ID`, `APP_NAME`, `API_BASE_URL`, `VITE_APP_ENV`, `TARGET_SDK`).
+   - **GitHub Secrets (`secrets.*`)**: sensitive credentials only:
+     - `ANDROID_KEYSTORE_BASE64` (production `.jks` encoded via `base64 -w 0 release.jks`)
+     - `ANDROID_KEYSTORE_PASSWORD`
+     - `ANDROID_KEY_ALIAS`
+     - `ANDROID_KEY_PASSWORD`
+     - `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` (public client keys injected at build time)
+     - `SENTRY_DSN` / `ONESIGNAL_APP_ID` / analytics keys (if used)
+ - **Safe Keystore Decoding in CI**:
+   - Decode `ANDROID_KEYSTORE_BASE64` into `$RUNNER_TEMP/release.jks` at build time (never inside the git workspace).
+   - Delete `$RUNNER_TEMP/release.jks` in a cleanup step with `if: always()` so nothing lingers on the runner.
+ - **Fail-Fast Env Validation**: Validate all required `VITE_*` and signing variables at the start of the workflow before wasting build minutes.
+
+//4. GITHUB ACTIONS PRODUCTION PIPELINE (BUILD -> SIGN -> RELEASE)
+ - Standard production workflow stages (`.github/workflows/build-apk.yml`):
+   1. **Checkout & Setup**: `actions/checkout`, pinned **Node.js** (`.nvmrc`), pinned **Java JDK 17** (`temurin`), and cached Gradle + npm dependencies (`actions/cache` / `gradle/actions/setup-gradle`).
+   2. **Quality Gate (Fail Before Building APK)**: `npm ci` -> `npx tsc --noEmit` -> `npm run lint` -> `npm test` -> `npm run build`.
+   3. **Sync Web Assets to Android**: `npx cap sync android` (Capacitor) or update `twa-manifest.json` (Bubblewrap).
+   4. **Inject Version & Build Signed Release**:
+      - Pass `versionCode` (e.g., `github.run_number` or explicit tag-mapped integer) and `versionName` into Gradle.
+      - Run `./gradlew assembleRelease` (for `.apk` sideloading) and/or `./gradlew bundleRelease` (for Google Play `.aab`).
+   5. **Verify Signature & Alignment**: Confirm APK signature using `apksigner verify --verbose --print-certs` and alignment using `zipalign -c 4`.
+   6. **Publish to GitHub Releases**: Upload the signed `.apk` (and `.aab` if Play Store), auto-generated changelog, and SHA-256 checksum file (`sha256sum *.apk > checksums.txt`) to the tagged GitHub Release.
+ - Pin third-party GitHub Actions to major versions or commit SHAs, set explicit minimal `permissions: { contents: write }` only on release jobs, and enable `concurrency` so duplicate rapid pushes cancel stale builds automatically.
+
+//5. APP LOGIC, NATIVE BRIDGE & LIFECYCLE SYSTEM
+ - **Hardware Back Button Discipline**: Intercept Android's physical/gesture back button in proper priority order:
+   1. Close open modal, drawer, dropdown, or lightbox.
+   2. Step back inside in-app router history.
+   3. Double-tap-to-exit toast on the root home screen (never silently kill the app on a single accidental tap).
+ - **Deep Linking & App Links**:
+   - Configure Android Intent Filters (`https://yourdomain.com/*`) + `/.well-known/assetlinks.json` (`autoVerify="true"`) so links from SMS, email, Telegram, and browsers open directly inside the installed app.
+   - Route incoming deep links cleanly inside React Router / SPA router after auth/bootstrap completes.
+ - **Network & Offline Resilience**:
+   - Detect real connectivity (not just `navigator.onLine`), show a subtle offline banner, queue offline mutations in IndexedDB, and sync cleanly on reconnect with idempotency keys.
+   - Handle cold-start splash screens seamlessly: keep the native splash screen visible until auth/session + critical layout shell are ready (prevent white flashes and layout jumps).
+ - **In-App Update Detection**:
+   - Expose a lightweight `/api/version` or static `version.json` check so older sideloaded APKs can display a clean, non-intrusive **"Update Available"** banner pointing to the latest GitHub Release or Play Store listing.
+ - **Safe Area & System Bar Integration**:
+   - Handle Android edge-to-edge display, status bar icon contrast (light vs. dark), camera notches, and gesture navigation bars using `viewport-fit=cover` and `env(safe-area-inset-*)`.
+
+//6. APK SECURITY & HARDENING
+ - **Release Signing Integrity**:
+   - Sign production builds strictly with **V2 + V3 APK Signature Schemes** (enabled by default in modern Gradle/AGP).
+   - Never ship debug-signed APKs to users (`android:debuggable="false"` enforced on release builds).
+   - Back up your production `.jks` keystore and passwords in **at least two encrypted offline/cloud locations** outside Git. Losing the keystore means you can **never** push an update over existing installs.
+ - **Network Security Config (`network_security_config.xml`)**:
+   - Enforce HTTPS-only (`cleartextTrafficPermitted="false"`) in production builds.
+   - Never trust arbitrary user-installed SSL certificates in release builds.
+ - **WebView & API Protection**:
+   - Never expose `service_role` keys, admin passwords, webhook secrets, or private AI API keys inside the APK — **assume any APK can be decompiled in 30 seconds** with `jadx` or `apktool`.
+   - Proxy sensitive operations (payments, AI calls, emails, privileged DB writes) through a hardened backend API (Hono/Workers/Render) enforcing auth + rate limiting + Zod validation.
+   - Disable unnecessary WebView permissions (`CAMERA`, `LOCATION`, `READ_EXTERNAL_STORAGE`, `RECORD_AUDIO`) unless a core feature actively requires them. Request runtime permissions **only** when the user triggers that feature.
+ - **Code Obfuscation & Shrinking (R8 / ProGuard)**:
+   - Enable `minifyEnabled true` and `shrinkResources true` in `release` buildType with clean `proguard-rules.pro` keep rules for any reflection/Capacitor plugin classes.
+ - **Backup & Data Exposure Control**:
+   - Set `android:allowBackup="false"` (or strict `fullBackupContent` / `dataExtractionRules` exclusions) when storing sensitive session tokens or private offline databases.
+   - Store sensitive auth tokens securely (Keystore-backed secure storage plugin for native apps, or `HttpOnly` secure cookies / scoped session tokens).
+
+//7. APK OPTIMIZATION & PERFORMANCE
+ - **Bundle Size Reduction**:
+   - Strip unused locales (`resourceConfigurations += ["en"]` or only supported languages), unused fonts, and unoptimized PNGs/videos from `dist/` before syncing to Android.
+   - Convert large raster assets to **WebP/AVIF** and lazy-load heavy routes/chunks (`React.lazy` + `Suspense`).
+   - Enable **R8 code shrinking** and **resource shrinking** (`minifyEnabled true`, `shrinkResources true`) in `build.gradle`.
+   - For direct GitHub sideload APKs, optionally generate **ABI splits** (`arm64-v8a` for modern phones, `armeabi-v7a` for legacy 32-bit) instead of one bloated universal APK; for Google Play, always upload **`.aab`** so Play splits automatically.
+ - **Runtime & Rendering Speed on Mid-Range Android**:
+   - Animate GPU-friendly properties only (`transform`, `opacity`), avoid heavy `backdrop-filter: blur()` stacks across scrolling lists, and honor `prefers-reduced-motion: reduce`.
+   - Target instant perceived launch: keep initial JS bundle lean, show layout-matched **skeleton loaders**, and cache static shell assets aggressively via Service Worker / bundled `dist/`.
+   - Profile real device performance: verify zero scroll jank, zero white startup flash, and clean memory behavior when switching apps and returning (Android background kill recovery).
+
+//8. LAUNCH, DISTRIBUTION & ROLLBACK PLAYBOOK
+ - **Pre-Release Sideload & Device QA**:
+   - Download the signed `.apk` directly from the GitHub Release on a real Android phone.
+   - Test **both** a **fresh install** and an **upgrade install** over the previous version (verifying `versionCode` bump, preserved login/local data, zero crash on migration).
+   - Test core flows end-to-end: cold launch, splash transition, hardware back button, offline mode -> reconnect sync, external payment/OAuth redirect return, file download/upload, push notifications.
+ - **Google Play vs. Direct GitHub Release**:
+   - **Direct GitHub Release (`.apk`)**: fast private/beta/public distribution with zero store review wait; include exact `SHA-256` checksum and clear release notes.
+   - **Google Play Store (`.aab`)**: requires Play App Signing (add **Play's** SHA-256 fingerprint alongside your upload key in `/.well-known/assetlinks.json`), public Privacy Policy URL, in-app + web Account Deletion flow, and accurate Data Safety declaration.
+ - **Fast Rollback Strategy**:
+   - Keep the previous stable signed `.apk` / `.aab` attached on GitHub Releases.
+   - If a bad release ships, **never** lower `versionCode` — instead, fix or `git revert` on `main`, bump `versionCode` to the next higher integer (e.g., `102`), tag a hotfix (`v1.2.1`), and publish a new signed build via GitHub Actions.
+ - **Post-Launch Monitoring**:
+   - Track crash reports, JS errors, API failure rates, and user install feedback per `versionName` / `versionCode` so regressions are spotted immediately after release.
+
+//9. QUICK APK RELEASE CHECKLIST (RUN BEFORE TAGGING)
+ - [ ] `package.json` `version`, `versionName`, and incremented integer `versionCode` updated in sync
+ - [ ] `npx tsc --noEmit`, `npm run lint`, `npm test`, and `npm run build` all pass with zero errors
+ - [ ] Zero secrets, `.env`, or `.jks`/`.keystore` files tracked in Git
+ - [ ] `cleartextTrafficPermitted="false"`, `debuggable="false"`, R8 `minifyEnabled` + `shrinkResources` enabled
+ - [ ] `/.well-known/assetlinks.json` live at HTTP `200 OK` with matching `package_name` and SHA-256 fingerprint(s)
+ - [ ] Signed `.apk` / `.aab` verified on a real Android phone (fresh install + upgrade install + hardware back button + offline test)
+ - [ ] Release tag pushed (`git tag vX.Y.Z && git push origin vX.Y.Z`) and GitHub Release published with changelog + SHA-256 checksum
