@@ -29,12 +29,69 @@ export function listEntries(buf) {
   for (let i = 0; i < count; i++) {
     if (buf.readUInt32LE(at) !== 0x02014b50) throw new Error('corrupt central directory');
     const size = buf.readUInt32LE(at + 24);
+    const crc = buf.readUInt32LE(at + 16);
     const [n, e, c] = [28, 30, 32].map((o) => buf.readUInt16LE(at + o));
     const name = buf.toString('utf8', at + 46, at + 46 + n);
-    if (!name.endsWith('/')) out.push({ name, size });
+    if (!name.endsWith('/')) out.push({ name, size, crc });
     at += 46 + n + e + c;
   }
   return out;
+}
+
+export const skillKey = (name) => name.replace(/^.*\//, '').replace(/\.txt$/i, '').toUpperCase()
+  .replace(/SKILLS|[^A-Z0-9]/g, '');
+
+const section = (text, heading) => text.split(/^\/\/(?=\S)/m).find((s) => s.startsWith(heading))?.split('\n').slice(1) ?? [];
+const bullets = (lines) => lines.map((l) => l.match(/^ - (.+?): (.+)$/)).filter(Boolean);
+const upperFirst = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+export function parseBrain(text) {
+  const skills = Object.fromEntries(bullets(section(text, 'SKILL INDEX'))
+    .map(([, name, about]) => [skillKey(name), upperFirst(about.replace(/^ALWAYS\. /, 'Always loaded. '))]));
+  skills[skillKey('BRAIN')] ??= 'Read first. Decides which other skill files Claude needs.';
+  const recipes = bullets(section(text, 'TASK RECIPES'))
+    .filter(([, task]) => !task.startsWith('Small question'))
+    .map(([, task, loads]) => ({ task, loads }));
+  return { skills, recipes };
+}
+
+export function parseCommands(text) {
+  const groups = [];
+  let command;
+  for (const line of text.split('\n')) {
+    const head = line.match(/^\/\/\d+\.\s*(.+?)\s*$/);
+    const name = line.match(/^ - `(\/[^`]+)`/);
+    const about = line.match(/^\s{3}- (.+)$/);
+    if (head) {
+      const title = upperFirst(head[1].toLowerCase()).replace('ui/ux', 'UI/UX').replace(/\bqa\b/, 'QA');
+      groups.push({ title, commands: [] });
+    } else if (name && groups.length) {
+      command = { name: name[1], about: '' };
+      groups.at(-1).commands.push(command);
+    } else if (about && command && !command.about) {
+      command.about = about[1].replace(/\*\*|`/g, '');
+    }
+  }
+  return groups.filter((g) => g.commands.length);
+}
+
+// What differs between a release and the one before it, read from the archives.
+export function diffEntries(now, before) {
+  const old = new Map(before.map((e) => [e.name, e.crc]));
+  const names = new Set(now.map((e) => e.name));
+  return {
+    added: now.filter((e) => !old.has(e.name)).map((e) => e.name),
+    updated: now.filter((e) => old.has(e.name) && old.get(e.name) !== e.crc).map((e) => e.name),
+    removed: before.filter((e) => !names.has(e.name)).map((e) => e.name),
+  };
+}
+
+function readGuide(root) {
+  const read = (file) => {
+    try { return readFileSync(join(root, 'ULTRA SKILLS', file), 'utf8').replace(/\r/g, ''); }
+    catch (e) { if (e.code !== 'ENOENT') throw e; console.warn(`Not found: ${file}`); return ''; }
+  };
+  return { ...parseBrain(read('BRAIN SKILLS.txt')), commands: parseCommands(read('COMMAND SKILLS.txt')) };
 }
 
 function findZips(dir) {
@@ -66,7 +123,10 @@ export function buildManifest(root = repoDir, notes = {}) {
     seen.add(r.version);
   }
   if (!releases.length) throw new Error('No versioned ZIP files found in the repository');
-  return { repository: process.env.GITHUB_REPOSITORY ?? null, releases };
+  releases.forEach((r, i) => {
+    r.changes = releases[i + 1] ? { since: releases[i + 1].version, ...diffEntries(r.entries, releases[i + 1].entries) } : null;
+  });
+  return { repository: process.env.GITHUB_REPOSITORY ?? null, releases, guide: readGuide(root) };
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {

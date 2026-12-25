@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { statSync } from 'node:fs';
 import { join } from 'node:path';
-import { buildManifest, compareVersions, parseVersion, repoDir } from '../scripts/manifest.mjs';
+import { buildManifest, compareVersions, diffEntries, parseVersion, repoDir, skillKey } from '../scripts/manifest.mjs';
 import { formatBytes, safeZipUrl } from '../src/lib/format.js';
 
 test('versions parse and sort numerically', () => {
@@ -22,4 +22,13 @@ test('unsafe paths are rejected', () => {
   assert.equal(safeZipUrl('a b/x_V1.0.zip', base), base + 'a%20b/x_V1.0.zip');
   for (const bad of ['../x.zip', '//evil.com/x.zip', 'javascript:x.zip', '/x.zip', 'x.exe'])
     assert.throws(() => safeZipUrl(bad, base));
+});
+test('guide is read from the skill files', () => {
+  const { guide, releases } = buildManifest();
+  assert.ok(guide.recipes.length && guide.commands.length);
+  for (const e of releases[0].entries) assert.ok(guide.skills[skillKey(e.name)], `no description for ${e.name}`);
+});
+test('release differences are found by content', () => {
+  const d = diffEntries([{ name: 'a', crc: 2 }, { name: 'b', crc: 1 }], [{ name: 'a', crc: 1 }, { name: 'c', crc: 1 }]);
+  assert.deepEqual(d, { added: ['b'], updated: ['a'], removed: ['c'] });
 });
