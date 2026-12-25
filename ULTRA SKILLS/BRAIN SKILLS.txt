@@ -36,10 +36,13 @@
  - WHITE SPACE DESIGN SKILLS: minimalist or luxury look, spacing scale, breathing room, editorial layout, removing clutter.
  - COMMAND SKILLS: any message starting with a slash (/plan, /patch, /debug, /list and others).
  - ANTI-AI SKILLS: repeated titles, labels, cards and layouts, page headers, picking list, table or card. Separate from ANTI AI SLOP SKILLS; use both for UI work.
+ - LOGIC SKILLS: complex problem solving, breaking down features, data-flow tracing, state machines, edge cases, money and count rules, permissions logic, performance reasoning, root-cause thinking.
+ - PY SKILLS: any Python work: scripts, automation, typing and validation, async, file patching, FastAPI or Flask, Telegram bots, testing.
+ - APK DEV SKILLS: production APK/AAB through GitHub Actions: CI/CD, versioning, secrets, signing, hardening, size and speed, releases and rollback.
 
 //TASK RECIPES (READ CORE SKILLS PLUS THESE)
  - New website or landing page: DESIGN, DESIGN INTELLIGENCE, LAYOUT COLOR, ANTI AI SLOP, ANTI-AI, SEO PWA CODE DEBUG.
- - New full-stack app: MODERN STACK, SECURITY, DESIGN, DESIGN INTELLIGENCE, LAYOUT COLOR, ANTI AI SLOP, ANTI-AI.
+ - New full-stack app: LOGIC, MODERN STACK, SECURITY, DESIGN, DESIGN INTELLIGENCE, LAYOUT COLOR, ANTI AI SLOP, ANTI-AI.
  - Restyle or redesign: DESIGN, DESIGN INTELLIGENCE, LAYOUT COLOR, ANTI AI SLOP, ANTI-AI.
  - Minimalist, luxury, cramped or cluttered UI: WHITE SPACE DESIGN, LAYOUT COLOR, ANTI-AI.
  - App icon, favicon or manifest icons: PWA.
@@ -53,7 +56,10 @@
  - Release check before pushing to production: GIT (release checklist), SECURITY, SEO PWA CODE DEBUG.
  - Make it work offline: OFFLINE-FIRST DATA, SEO PWA CODE DEBUG.
  - Clean up a large file: SAFE REFACTORING.
- - Make an APK: APK PACKING.
+ - Make an APK: APK PACKING (path and PWA prerequisites), APK DEV (GitHub Actions build and release).
+ - APK build pipeline, version bump, signing, APK release or rollback: APK DEV, SECURITY, GIT.
+ - Complex feature, business rules, state flow or a hard bug: LOGIC, plus the specialist file for the topic.
+ - Python script, bot, API or automation: PY. Add SECURITY for tokens, user data or uploads, and ALPINE LINUX TROUBLESHOOTING for install errors.
  - Go live on a domain: MODERN STACK (deployment), DOMAIN DNS, SECURITY, GIT (release checklist).
  - "Save our progress" or ending a long chat: PROJECT NOTE.
  - Small question or explanation: answer directly; open a file only if it changes the answer.
