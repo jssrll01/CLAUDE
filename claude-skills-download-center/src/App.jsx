@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowDownToLine, Check, FileText, Link2, Search, X } from 'lucide-react';
+import { ArrowDownToLine, Check, FileText, Search, X } from 'lucide-react';
 import manifest from './generated/manifest.json';
 import { formatBytes, safeZipUrl } from './lib/format.js';
 import { useDownload } from './lib/useDownload.js';
@@ -43,15 +43,6 @@ function Feedback({ release, dl }) {
   );
 }
 
-function CopyButton({ value, label }) {
-  const [result, setResult] = useState(null);
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(value); setResult('Copied'); }
-    catch { setResult('Copy blocked by browser'); }
-    setTimeout(() => setResult(null), 2200);
-  };
-  return <button className="text" onClick={copy}>{result === 'Copied' ? <Check size={15} /> : <Link2 size={15} />}<span aria-live="polite">{result ?? label}</span></button>;
-}
 
 export default function App() {
   const dl = useDownload();
@@ -66,7 +57,7 @@ export default function App() {
     <>
       <div className="progressline" aria-hidden="true" />
       <header className="bar">
-        <a href="#top" className="brand"><img src="./favicon.svg" alt="" width="26" height="26" />Claude Skills Download Center</a>
+        <a href="#top" className="brand">Claude Skills Download Center</a>
         <nav><a href="#releases">Releases</a><a href="#contents">Contents</a>{repoUrl && <a href={repoUrl}>GitHub</a>}</nav>
       </header>
 
@@ -77,7 +68,6 @@ export default function App() {
             <p>Pick a release, check its size and contents, and save the ZIP straight from the repository.</p>
             <DownloadButton release={latest} dl={dl} label={`Download version ${latest.version}`} />
             <Feedback release={latest} dl={dl} />
-            <p className="fine">Latest release, {formatBytes(latest.size)}, {latest.entries.length} files</p>
           </div>
           <div className="stage" onPointerMove={tilt} onPointerLeave={untilt} aria-hidden="true">
             <div className="halo" data-depth="0.22" />
@@ -126,15 +116,10 @@ export default function App() {
                   <div><dt>Download size</dt><dd>{formatBytes(current.size)}<small>{exact(current.size)}</small></dd></div>
                   <div><dt>Space once unzipped</dt><dd>{formatBytes(current.unpackedSize)}<small>{exact(current.unpackedSize)}</small></dd></div>
                   {current.date && <div><dt>Released</dt><dd><time dateTime={current.date}>{current.date}</time></dd></div>}
-                  <div className="wide"><dt>SHA-256</dt><dd><code>{current.sha256}</code></dd></div>
                 </dl>
                 {current.notes.length > 0 && <ul className="notes">{current.notes.map((n) => <li key={n}>{n}</li>)}</ul>}
                 <DownloadButton release={current} dl={dl} label="Download ZIP" />
                 <Feedback release={current} dl={dl} />
-                <div className="actions">
-                  <CopyButton value={urlOf(current)} label="Copy download link" />
-                  <CopyButton value={current.sha256} label="Copy checksum" />
-                </div>
               </div>
             </article>
           </div>
@@ -156,8 +141,7 @@ export default function App() {
       </main>
 
       <footer>
-        <p>A static download page for the Claude Skills repository. No accounts, tracking or server.</p>
-        {repoUrl && <a href={repoUrl}>{repository}</a>}
+        <p>A Download Page For The Claude Skill</p>
       </footer>
     </>
   );
