@@ -1,0 +1,113 @@
+# BROWSER QA & TESTING SKILLS
+
+## Purpose
+Serve as the universal, end-to-end quality assurance standard for web applications, SPAs, PWAs, dashboards, e-commerce storefronts, admin panels, and mobile-responsive interfaces. Never declare a UI change, route update, API integration, or bug fix complete solely by reading source code—prove it works in a real browser environment with concrete, reproducible evidence.
+
+## Scope & Triggers
+- **Use when:** Verifying new features, UI/UX changes, responsive layouts, routing updates, form validations, authentication flows, state persistence, PWA/offline behavior, or bug fixes in any web project.
+- **Do NOT use when:** Auditing purely backend CLI scripts, static Markdown docs, or non-browser database migrations with no UI surface.
+
+## 1. Pre-Flight Environment & Build Readiness
+- **Clean Build & Typecheck:** Run the production build (`npm run build` / `vite build`) and typecheck (`tsc --noEmit` when TypeScript is used) to catch broken imports, dead exports, syntax errors, and missing types before launching browser tests.
+- **Server Boot Verification:** Start the dev or preview server (`npm run dev` or `npm run preview`) and confirm it listens cleanly on the expected port with HTTP 200 on the root route.
+- **Environment & Secrets Audit:** Verify all required client-safe variables (`VITE_*`, `NEXT_PUBLIC_*`) exist and are loaded properly, while confirming private server keys, database passwords, or service-role tokens are **never** bundled into browser-accessible JS.
+- **Clean Test State:** Before testing PWA manifests, offline caches, or updated JS bundles, unregister stale service workers and clear Cache Storage / leftover `localStorage` / `sessionStorage` keys so you never test cached legacy code.
+
+## 2. Full Browser Audit Matrix
+Execute every relevant section on all modified routes and connected user journeys:
+
+### A. Console, Runtime & Network Health
+- Zero uncaught `TypeError`, `ReferenceError`, `SyntaxError`, or unhandled promise rejections.
+- Zero React hydration mismatches, invalid DOM nesting warnings, duplicate/missing `key` prop warnings, or infinite `useEffect` render loops.
+- Zero unexpected `4xx` / `5xx` network failures, CORS blocks, mixed-content errors, or stalled pending requests.
+- Verify API responses return the expected JSON shape, handle `400`, `401`, `403`, `404`, `429`, and `500` gracefully, and never expose raw stack traces or database errors to end users.
+
+### B. Interactive Flows & Four-State Coverage
+- Exercise every modified **button, link, tab, accordion, custom dropdown, modal, drawer, toggle, filter, search input, sort control, pagination control, and form**.
+- Verify all **four UI states** on every data-driven view:
+  1. **Loading State:** Skeleton loaders or subtle spinners appear cleanly without jarring layout shifts (CLS).
+  2. **Populated State:** Real and edge-case data renders cleanly with no truncation, overlap, or broken images.
+  3. **Empty State:** Friendly, actionable message when lists, carts, notifications, search results, or filters return zero items.
+  4. **Error State:** Clear inline error message or toast with a working retry action when requests fail.
+- **Double-Submit & Race-Condition Guards:** Rapidly double-click submit buttons on forms, checkouts, vouchers, and mutations to confirm controls disable/debounce and prevent duplicate database records.
+- **Back/Forward Browser History:** Navigate across routes, open detail views, and click browser Back/Forward to verify scroll position, filters, and modal/drawer states behave predictably.
+
+### C. Forms, Validation & Edge-Case Inputs
+- Submit empty required fields, whitespace-only values, malformed emails/URLs, negative/zero numbers, and out-of-range quantities.
+- Test extreme inputs: 100+ character unbroken strings, emojis, accented/unicode characters, leading/trailing spaces, and harmless XSS probes (`<script>alert(1)</script>`, `"><img src=x onerror=alert(1)>`) to confirm proper escaping.
+- Confirm validation errors appear inline near the offending field, announce clearly to screen readers, and clear immediately once the user corrects the input.
+- Confirm file uploads enforce MIME type, extension, and max file-size limits with readable error feedback.
+
+### D. Responsive Viewport & Visual Geometry Sweep
+Inspect rendered layout across standard breakpoints:
+- **Small Mobile:** `360x800` & `375x812`
+- **Large Mobile:** `412x915`
+- **Tablet Portrait:** `768x1024`
+- **Laptop:** `1280x720`
+- **Desktop Wide:** `1440x900`
+
+Confirm at every breakpoint:
+- Zero horizontal overflow (`document.documentElement.scrollWidth <= window.innerWidth`).
+- No clipped text, overlapping sticky headers/footers, or primary CTAs pushed off-screen.
+- Interactive touch targets measure at least `44x44px` on mobile with comfortable spacing between adjacent buttons.
+- Modals, drawers, and dropdown menus stay scrollable and fully usable inside short mobile viewports (using `dvh` and respecting safe-area insets).
+- Verify images use proper `aspect-ratio` and `object-fit` rules so nothing stretches or squishes.
+
+### E. Accessibility (A11y) & Keyboard Navigation
+- Complete the core user journey using **only** `Tab`, `Shift+Tab`, `Enter`, `Space`, `Arrow` keys, and `Escape`.
+- Verify a crisp, visible focus ring appears on every focused control (`:focus-visible`).
+- Confirm custom modals trap focus while open, close on `Escape`, and restore focus to the triggering element on close.
+- Check icon-only buttons, inputs, and images for meaningful `aria-label`, associated `<label>`, or descriptive `alt` text.
+- Verify heading hierarchy (`h1` → `h2` → `h3`) is logical and does not skip levels arbitrarily.
+- Confirm readable contrast ratios on body text, muted labels, placeholders, disabled states, and badges.
+
+### F. Storage, Auth & Session Persistence
+- Hard-refresh (`F5`) mid-flow to verify persistent state (auth session, cart items, active tab, URL query filters) survives reloads cleanly.
+- Verify role-based access control: unauthenticated or non-admin users cannot access protected/admin routes via direct URL entry.
+- Log out and hit browser Back to confirm protected views do not flash cached private data.
+- Simulate expired/revoked tokens to verify clean redirect to login without infinite reload loops.
+
+### G. Offline, Slow Network & PWA Resilience
+- Throttle network to **Slow 3G / Fast 3G** to verify skeleton loaders, request timeouts, optimistic UI rollbacks, and image fallbacks.
+- Toggle **Offline** mode in DevTools to verify offline banners, graceful failure handling (no white screens), and cached app-shell rendering when PWA/offline-first features are enabled.
+- Verify `manifest.json` icons, `theme_color`, `display: standalone`, and service worker update prompts work without trapping users on stale builds.
+
+### H. Performance & Core Web Vitals Sanity
+- Watch for sluggish scrolling, input lag, or excessive React re-renders on low-power mobile devices.
+- Confirm `LCP` (Largest Contentful Paint) hero images load eagerly, below-the-fold images use `loading="lazy"`, and explicit width/height or aspect ratios prevent `CLS`.
+- Check Network payload sizes to catch accidentally unoptimized multi-megabyte images, duplicate font loads, or massive unused JS chunks.
+
+## 3. Automated Testing Strategy (Unit, Integration & E2E)
+- **Test Structure:** Write every test using **Arrange → Act → Assert**. Keep tests deterministic, fast, isolated, and readable.
+- **Locator Priority (Playwright / Testing Library):**
+  1. `getByRole` (with accessible name)
+  2. `getByLabel` / `getByPlaceholder`
+  3. `getByText`
+  4. `getByTestId` (last resort only)
+  - Never depend on fragile CSS utility chains, generated class hashes, or absolute XPaths.
+- **Web-First Auto-Retrying Assertions:** Always use `await expect(locator).toBeVisible()`, `toHaveText()`, `toHaveURL()`, or `toHaveCount()`. Never use hardcoded `waitForTimeout(ms)` / `sleep`.
+- **Network & Side-Effect Isolation:** Mock external payment gateways, SMS/email providers, analytics beacons, and destructive webhooks. Never run automated tests against live production customer data.
+- **Regression Locking:** Every confirmed bug fix should include at least one targeted regression test proving the issue cannot silently return.
+
+## 4. Visual & Cross-Browser Quirks Checklist
+- **iOS Safari:** Use `100dvh` instead of `100vh` to avoid address-bar clipping; keep `<input>` `font-size >= 16px` to stop forced auto-zoom.
+- **Android Chrome:** Check soft-keyboard resizing behavior so fixed bottom buttons and modal footers remain reachable while typing.
+- **Firefox:** Check custom scrollbars, sticky positioning inside `overflow-x: hidden` containers, and `scrollbar-gutter` shifts.
+- **Dark/Light & High-Contrast:** Verify custom SVG icons, borders, and focus rings remain legible if theme variants exist.
+
+## 5. QA Verification Report Template
+After completing verification, always provide a structured summary:
+- **Routes Tested:** Exact URLs/paths checked.
+- **Viewports Tested:** Mobile, tablet, and desktop sizes verified.
+- **Console / Network:** `Clean (0 errors)` or exact error count, status code, and root cause.
+- **Flows Verified:** Bullet list of `PASS` / `FAIL` per user journey.
+- **Evidence:** Relevant log output, DOM checks, screenshot notes, or automated test command output.
+- **Residual Risks:** Any external integration not tested live (e.g., live payment webhook or third-party OAuth).
+
+## Gotchas
+- **False Passes from Cached Bundles:** Service workers and aggressive HTTP caching can make broken new code appear to pass because the browser executed the old bundle. Always hard-reload or verify in a clean incognito context.
+- **Desktop-Only Blindness:** Layouts frequently pass at `1440px` and break on `360px`/`375px` due to `min-width`, unbreakable long words/URLs, or `100vw` ignoring scrollbar width.
+- **Input Auto-Zoom on Mobile:** Inputs with `font-size < 16px` trigger forced pinch-zoom on mobile browsers, breaking modal framing and horizontal alignment.
+- **Timing & Hydration Flakes:** Clicking immediately on page load races with client-side JS mounting. Wait for interactive readiness rather than guessing delays.
+- **Silent Broken Assets:** Missing fonts, favicons, or wrong relative image paths rarely throw JS exceptions—always inspect the Network tab for `404` responses.
+- **Sticky Position Killers:** Placing `overflow: hidden` on an ancestor element silently breaks `position: sticky` headers and sidebars; use `overflow: clip` where supported instead.

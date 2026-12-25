@@ -1,0 +1,53 @@
+# SKILL CREATOR & GOTCHAS SKILLS
+
+## Purpose
+Serve as the master blueprint for designing, writing, auditing, refactoring, versioning, and scaling modular AI coding-agent skill files across any technology stack, repository, or mobile/desktop workflow. Ensure every skill delivers maximum signal, zero contradiction, and minimal context-window waste.
+
+## Scope & Triggers
+- **Use when:** Creating a new skill file, expanding an existing skill, merging overlapping skills, auditing a skill library for contradictions, or documenting recurring AI failure modes ("Gotchas").
+- **Do NOT use when:** Writing one-off task prompts, application READMEs, end-user marketing copy, or project-specific code documentation.
+
+## 1. Core Architecture Principles
+- **Single Responsibility Principle (SRP):** One skill file owns exactly one clear domain (e.g., security, Git, browser QA, motion, database/RLS, Alpine troubleshooting). Never mix unrelated rules across multiple files.
+- **Context-Window Efficiency:** Target **150–450 lines** per core skill file (hard ceiling: **500 lines**). Agents follow dense, scannable rules reliably; verbose essays dilute attention and bury critical guardrails.
+- **Imperative, Verifiable Rules:** Write direct commands that can be checked objectively rather than vague principles.
+  - *Weak:* "Make sure your code is secure and handles errors well."
+  - *Strong:* "Enable Row Level Security (`ALTER TABLE ... ENABLE ROW LEVEL SECURITY`) on every exposed table, avoid `user_metadata` for admin checks, and verify anonymous queries cannot read private rows."
+- **Progressive Disclosure:** Order every skill from highest priority to deepest reference:
+  1. Purpose & scope boundaries (when to load / when NOT to load)
+  2. Non-negotiable guardrails
+  3. Step-by-step execution workflow
+  4. Patterns, defaults, and templates
+  5. Verification checklist
+  6. Gotchas, edge cases, and failure traps
+- **Split Static References:** Move massive lookup tables, full boilerplate configs, long JSON schemas, or multi-page examples into separate reference files instead of bloating the core skill.
+- **Tool & Environment Awareness:** Account for real execution environments—POSIX/Alpine/BusyBox shell limits, Android paths with spaces, desktop vs. mobile viewports, and missing optional CLI tools.
+
+## 2. Universal Skill File Blueprint
+Every new skill file should follow this consistent Markdown structure:
+
+```markdown
+# <DOMAIN> SKILLS
+
+## Purpose
+1–2 sentences defining what domain this skill covers, when an agent must apply it, and what a verified result looks like.
+
+## Scope & Triggers
+- **Use when:** Specific tasks, file types, frameworks, commands, or symptoms that activate this skill.
+- **Do NOT use when:** Adjacent domains owned by another skill (prevents overlap and conflicting rules).
+
+## 1. Non-Negotiable Guardrails
+- Hard rules that must never be violated (security, data loss prevention, build integrity, destructive shell flags).
+
+## 2. Standard Workflow
+1. Ordered execution procedure from discovery/planning through implementation.
+2. Exact commands, patterns, or architectural defaults.
+
+## 3. Patterns & Best Practices
+- Recommended approaches, naming conventions, and concise reusable templates.
+
+## 4. Verification Checklist
+- Objective pass/fail checks the agent must confirm before declaring the task complete.
+
+## Gotchas
+- **Bold Failure Label:** What breaks → Why it happens → Exact prevention or fix.

@@ -39,9 +39,11 @@
  - LOGIC SKILLS: complex problem solving, breaking down features, data-flow tracing, state machines, edge cases, money and count rules, permissions logic, performance reasoning, root-cause thinking.
  - PY SKILLS: any Python work: scripts, automation, typing and validation, async, file patching, FastAPI or Flask, Telegram bots, testing.
  - APK DEV SKILLS: production APK/AAB through GitHub Actions: CI/CD, versioning, secrets, signing, hardening, size and speed, releases and rollback.
+ - BROWSER QA & TESTING SKILLS: verifying web UI in a real browser: flows, forms, responsive sizes, accessibility, auth persistence, offline, performance, automated tests, QA report. The user runs the checks and reports the results.
+ - SKILL CREATOR & GOTCHAS SKILLS: creating, editing, merging or auditing skill files and recording recurring AI mistakes.
 
 //TASK RECIPES (READ CORE SKILLS PLUS THESE)
- - New website or landing page: DESIGN, DESIGN INTELLIGENCE, LAYOUT COLOR, ANTI AI SLOP, ANTI-AI, SEO PWA CODE DEBUG.
+ - New website or landing page: DESIGN, DESIGN INTELLIGENCE, LAYOUT COLOR, ANTI AI SLOP, ANTI-AI, SEO PWA CODE DEBUG, BROWSER QA.
  - New full-stack app: LOGIC, MODERN STACK, SECURITY, DESIGN, DESIGN INTELLIGENCE, LAYOUT COLOR, ANTI AI SLOP, ANTI-AI.
  - Restyle or redesign: DESIGN, DESIGN INTELLIGENCE, LAYOUT COLOR, ANTI AI SLOP, ANTI-AI.
  - Minimalist, luxury, cramped or cluttered UI: WHITE SPACE DESIGN, LAYOUT COLOR, ANTI-AI.
@@ -53,13 +55,15 @@
  - Bug or error message: SEO PWA CODE DEBUG. Add ALPINE LINUX TROUBLESHOOTING for terminal, npm or build environment errors.
  - Git push rejected, conflict, undo a commit or lost work: GIT.
  - Leaked key or committed .env: GIT and SECURITY. Rotate the key first.
- - Release check before pushing to production: GIT (release checklist), SECURITY, SEO PWA CODE DEBUG.
+ - Release check before pushing to production: GIT (release checklist), SECURITY, SEO PWA CODE DEBUG, BROWSER QA.
  - Make it work offline: OFFLINE-FIRST DATA, SEO PWA CODE DEBUG.
  - Clean up a large file: SAFE REFACTORING.
  - Make an APK: APK PACKING (path and PWA prerequisites), APK DEV (GitHub Actions build and release).
  - APK build pipeline, version bump, signing, APK release or rollback: APK DEV, SECURITY, GIT.
  - Complex feature, business rules, state flow or a hard bug: LOGIC, plus the specialist file for the topic.
  - Python script, bot, API or automation: PY. Add SECURITY for tokens, user data or uploads, and ALPINE LINUX TROUBLESHOOTING for install errors.
+ - Verify a new feature, UI change or bug fix, or write tests: BROWSER QA. Skip it for backend-only scripts and plain Markdown.
+ - Create, update or audit a skill file, including this one: SKILL CREATOR.
  - Go live on a domain: MODERN STACK (deployment), DOMAIN DNS, SECURITY, GIT (release checklist).
  - "Save our progress" or ending a long chat: PROJECT NOTE.
  - Small question or explanation: answer directly; open a file only if it changes the answer.
