@@ -61,7 +61,7 @@ function Prompt({ name, text }) {
   const [result, setResult] = useState('');
   const copy = async () => {
     try { await navigator.clipboard.writeText(text); setResult('Copied'); }
-    catch { setResult('Copy blocked. Select the text instead.'); }
+    catch { setResult('Your browser blocked copying.'); }
     setTimeout(() => setResult(''), 2500);
   };
   return (

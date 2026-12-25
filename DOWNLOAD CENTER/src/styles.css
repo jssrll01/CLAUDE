@@ -165,3 +165,8 @@ section.block { padding: clamp(4rem, 9vw, 8rem) var(--pad); }
 .more dd { font-weight: 500; color: var(--graphite); font-size: .88rem; max-width: 46rem; }
 .motion .steps li[data-reveal] { transform: translateY(40px); }
 .motion .steps li[data-reveal].in { transform: none; }
+
+html { touch-action: pan-x pan-y; }
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input { -webkit-user-select: text; user-select: text; }
+img, a { -webkit-user-drag: none; }

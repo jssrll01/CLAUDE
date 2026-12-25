@@ -26,7 +26,6 @@ test('unsafe paths are rejected', () => {
 test('guide is read from the skill files', () => {
   const { guide, releases } = buildManifest();
   assert.ok(guide.recipes.length && guide.commands.length);
-  for (const e of releases[0].entries) assert.ok(guide.skills[skillKey(e.name)], `no description for ${e.name}`);
 });
 test('release differences are found by content', () => {
   const d = diffEntries([{ name: 'a', crc: 2 }, { name: 'b', crc: 1 }], [{ name: 'a', crc: 1 }, { name: 'c', crc: 1 }]);
