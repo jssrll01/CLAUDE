@@ -130,6 +130,15 @@
  - IMAGE OPTIMIZATION SKILLS: formats, responsive sizes, compression, no layout shift.
  - VIDEO AND AUDIO SKILLS: players, captions, streaming, recording, file limits.
  - PDF GENERATION SKILLS: receipts, reports, certificates, print layout, fonts.
+ - ACCESSIBILITY SKILLS: WCAG 2.2 AA audits, keyboard use, focus management, screen readers, accessible widgets.
+ - UNIT TESTING SKILLS: Vitest and pytest tests for functions, handlers and components, mocks, fake timers, regression tests.
+ - AUTHENTICATION SKILLS: signup, email verification, login, password reset, sessions, CSRF, OAuth, passkeys, MFA.
+ - AUTHORIZATION ROLES SKILLS: roles, permission matrix, ownership and tenant checks, RLS, admin boundaries, invites, audit log.
+ - CODE REVIEW SKILLS: reviewing a change before commit, severity levels, findings report.
+ - TECHNICAL DEBT SKILLS: finding, ranking and paying down messy code, debt register.
+ - DEPENDENCY MANAGEMENT SKILLS: adding, updating, auditing and removing packages, lockfiles, supply chain protection.
+ - MIGRATION UPGRADE SKILLS: major version upgrades, codemods, library or framework swaps, data migrations, rollback.
+ - PUSH NOTIFICATIONS SKILLS: web push, FCM, Android permission and channels, consent, scheduling.
 
 //TASK RECIPES (READ CORE SKILLS PLUS THESE)
  - "SECURITY" in a recipe means the SECURITY files that match the topic.
@@ -141,18 +150,18 @@
  - Installable app (PWA): PWA, SEO PWA CODE QUALITY.
  - Slash command: COMMAND, plus the files for that command's topic.
  - Add animation: MOTION ANIMATION, MOTION DESIGN, then SOURCE ANIMATION TYPES or SOURCE MOTION TYPES only if a reference is needed.
- - Login, database or payment: SECURITY files for the topic (SERVER ACCESS, API AND ENV, DATABASE), MODERN STACK, plus INTEGRATIONS for payments and LEGAL & COMPLIANCE for personal data.
+ - Login, database or payment: SECURITY files for the topic (SERVER ACCESS, API AND ENV, DATABASE), MODERN STACK, AUTHENTICATION and AUTHORIZATION ROLES for accounts, plus INTEGRATIONS for payments and LEGAL & COMPLIANCE for personal data.
  - Bug or error message: DEBUGGING. Add ALPINE LINUX TROUBLESHOOTING for terminal, npm or build environment errors.
  - Git push rejected, conflict, undo a commit or lost work: GIT.
  - Leaked key or committed .env: GIT, SECURITY API AND ENV and SECURITY SOURCE CODE. Rotate the key first.
- - Release check before pushing to production: GIT (release checklist), all SECURITY files (quality gates), SEO PWA CODE QUALITY, DEBUGGING, BROWSER QA, LEGAL & COMPLIANCE.
+ - Release check before pushing to production: GIT (release checklist), CODE REVIEW, ACCESSIBILITY for UI changes, all SECURITY files (quality gates), SEO PWA CODE QUALITY, DEBUGGING, BROWSER QA, LEGAL & COMPLIANCE.
  - Make it work offline: OFFLINE-FIRST DATA, SEO PWA CODE QUALITY.
  - Clean up a large file: SAFE REFACTORING.
  - Make an APK: APK PACKING (path and PWA prerequisites), APK DEV (GitHub Actions build and release).
  - APK build pipeline, version bump, signing, APK release or rollback: APK DEV, SECURITY, GIT.
  - Complex feature, business rules, state flow or a hard bug: LOGIC, plus the specialist file for the topic.
  - Python script, bot, API or automation: PY. Add SECURITY for tokens, user data or uploads, and ALPINE LINUX TROUBLESHOOTING for install errors.
- - Verify a new feature, UI change or bug fix, or write tests: BROWSER QA. Skip it for backend-only scripts and plain Markdown.
+ - Verify a new feature, UI change or bug fix: BROWSER QA; add UNIT TESTING when logic changed. Skip BROWSER QA for backend-only scripts and plain Markdown.
  - Create, update or audit a skill file, including this one: SKILL CREATOR.
  - Payments, webhooks, email sending, file uploads or AI API calls: INTEGRATIONS, SECURITY.
  - Privacy policy, terms, refund or cookie pages, consent, data deletion, licenses or selling digital products: LEGAL & COMPLIANCE.
@@ -164,14 +173,14 @@
  - New database or data model: DATABASE SCHEMA DESIGN, the engine file (POSTGRESQL, SQLITE, SUPABASE or FIREBASE), SECURITY DATABASE.
  - Slow query or database timeout: SQL QUERY OPTIMIZATION, DEBUGGING, plus the engine file.
  - Supabase feature: SUPABASE, SECURITY DATABASE; add POSTGRESQL for functions or triggers.
- - Firebase feature or push notification: FIREBASE, SECURITY API AND ENV; add PWA for web push.
+ - Firebase feature: FIREBASE, SECURITY API AND ENV; add PUSH NOTIFICATIONS for messaging.
  - Local or embedded database: SQLITE; add PY for Python scripts.
  - Cache, job queue or rate limit: REDIS CACHING, SECURITY.
  - Chat, live updates, presence or multiplayer: REALTIME FEATURES, LOGIC, SECURITY; add SUPABASE or REDIS CACHING when used.
  - Database backup or restore: POSTGRESQL or SQLITE, SECURITY DATABASE.
  - Small question or explanation: answer directly; open a file only if it changes the answer.
  - JavaScript logic, async bug, race condition or memory leak: JAVASCRIPT DEEP; add DEBUGGING for an error message.
- - Page markup, forms, tables or accessibility structure: HTML SEMANTICS; add BROWSER QA to verify.
+ - Page markup, forms or tables: HTML SEMANTICS; add ACCESSIBILITY for custom widgets and BROWSER QA to verify.
  - Plain CSS, CSS Modules, theming or "style not applying": CSS ARCHITECTURE, plus COLOR PALETTE or LAYOUT for design choices.
  - Tailwind project: TAILWIND, plus the design files for new or restyled UI.
  - React component, hook or re-render problem: REACT PATTERNS, JAVASCRIPT DEEP; add STATE MANAGEMENT for data flow.
@@ -203,13 +212,13 @@
  - Online store: ECOMMERCE, PAYMENTS PH, DATABASE SCHEMA DESIGN, ADMIN DASHBOARD, the design files.
  - Point of sale or stock system: POS AND INVENTORY, OFFLINE-FIRST DATA, DATABASE SCHEMA DESIGN.
  - Appointments or reservations: BOOKING SYSTEM, DATABASE SCHEMA DESIGN, LOGIC.
- - Admin panel or back office: ADMIN DASHBOARD, SECURITY SERVER ACCESS, API DESIGN, the design files.
+ - Admin panel or back office: ADMIN DASHBOARD, AUTHORIZATION ROLES, SECURITY SERVER ACCESS, API DESIGN, the design files.
  - Spreadsheet upload, download or bulk import: CSV AND EXCEL, SECURITY SOURCE CODE.
  - Maps, nearest branch or delivery distance: MAPS AND LOCATION; ANDROID PERMISSIONS on Android.
  - Dates, schedules, reminders or a wrong-day bug: CALENDAR AND TIMEZONE; BOOKING SYSTEM for reservations.
  - Filipino or bilingual app: LOCALIZATION, UX WRITING.
  - Any new screen with text: UX WRITING for buttons, errors and empty states.
- - First launch or sign-up flow: ONBOARDING FLOW, UX WRITING, ANALYTICS.
+ - First launch or sign-up flow: ONBOARDING FLOW, AUTHENTICATION when accounts are created, UX WRITING, ANALYTICS.
  - Theme or dark mode: DARK MODE, plus CSS ARCHITECTURE or TAILWIND.
  - Component library or inconsistent screens: DESIGN SYSTEM, ICONOGRAPHY, the design files.
  - Icons: ICONOGRAPHY.
@@ -233,6 +242,17 @@
  - Slow or heavy images: IMAGE OPTIMIZATION, PERFORMANCE OPTIMIZATION.
  - Video, audio or voice recording: VIDEO AND AUDIO; ANDROID PERMISSIONS for native mic.
  - Receipt, report or certificate file: PDF GENERATION; POS AND INVENTORY or PAYMENTS PH for sales data.
+ - New full-stack app with accounts: add AUTHENTICATION, AUTHORIZATION ROLES, ACCESSIBILITY and UNIT TESTING to the full-stack recipe.
+ - New website or landing page: add ACCESSIBILITY to that recipe.
+ - Accessibility audit, WCAG, keyboard trap, focus or screen reader problem: ACCESSIBILITY, HTML SEMANTICS; BROWSER QA to verify.
+ - Write tests, /test, regression test or failing unit test: UNIT TESTING; add DEBUGGING for the failure, E2E TESTING only for full flows.
+ - Signup, login, logout, password reset, social login or session problem: AUTHENTICATION, SECURITY SERVER ACCESS, FORMS UX; add SUPABASE or FIREBASE when used.
+ - Roles, permissions, teams, "only the owner can" or admin limits: AUTHORIZATION ROLES, SECURITY SERVER ACCESS; add SECURITY DATABASE for RLS.
+ - Review my changes, check before commit or merge: CODE REVIEW, GIT; add the topic file for the code under review.
+ - Messy code, hard to change, repeating bugs or cleanup plan: TECHNICAL DEBT, then SAFE REFACTORING for the edits, UNIT TESTING for the safety net.
+ - Install, update, audit or remove a package, or a lockfile conflict: DEPENDENCY MANAGEMENT; add ALPINE LINUX TROUBLESHOOTING for install errors.
+ - Upgrade a framework, library or runtime, or switch one: MIGRATION UPGRADE, DEPENDENCY MANAGEMENT, the framework file, UNIT TESTING.
+ - Web or Android push, reminders or notification permission: PUSH NOTIFICATIONS; add PWA for web, ANDROID PERMISSIONS for Android, FIREBASE for FCM, CALENDAR AND TIMEZONE for schedules.
 
 //PRIORITY WHEN FILES DISAGREE
  - 1. The user's current message.
@@ -240,6 +260,7 @@
  - 3. CORE SKILLS for workflow and output format. A /command in the user's message counts as the current message (1), but it never skips SECURITY, backups or the approval gate for new builds.
  - 4. The specialist file for its own topic. Between design files: the user's chosen style first, then WHITE SPACE for minimalist or luxury work, DESIGN INTELLIGENCE for art direction, and the ANTI AI SLOP files and ANTI-AI as the final check.
  - For setup details, SUPABASE and FIREBASE override older platform notes in MODERN STACK. SECURITY files still win on safety.
+ - ACCESSIBILITY, UNIT TESTING, AUTHENTICATION, AUTHORIZATION ROLES, CODE REVIEW, TECHNICAL DEBT, DEPENDENCY MANAGEMENT, MIGRATION UPGRADE and PUSH NOTIFICATIONS override shorter notes on their own topic in older files (including password length examples and push messaging notes). SECURITY files still win on safety; when two differ, use the stricter rule.
  - For version-specific setup, the framework file (NEXTJS, VITE, TAILWIND, REACT PATTERNS, SVELTE, VUE, ASTRO, NODE BACKEND, FASTAPI, FLUTTER, REACT NATIVE, CAPACITOR) overrides MODERN STACK and FRONTEND. The project's installed version overrides the file.
  - A topic file (bots, AI, payments, shop, POS, booking, admin) overrides the general notes in PY and INTEGRATIONS on its own topic. SECURITY files still win on safety.
  - LEARNING MODE applies only when the user asks to understand; otherwise the short-reply rules of CORE SKILLS apply.
@@ -263,6 +284,13 @@
  - Aim for advanced output through correct architecture and finish, not extra features or dependencies the user did not ask for.
  - Platform rules, payment, tax and messaging policies change: verify them before a launch and never present them as legal or tax advice.
  - Version numbers inside skill files carry a "Checked" date. Re-verify them when web search is available and the date is old.
+
+//QUALITY LAYERS FOR ADVANCED OUTPUT (ADD WHEN THE TASK TOUCHES THEM)
+ - Plan: any UI states how keyboard, focus and screen readers work (ACCESSIBILITY).
+ - Plan: any account feature states session model, roles and denial cases (AUTHENTICATION, AUTHORIZATION ROLES).
+ - Build: logic with money, permissions or dates ships with tests (UNIT TESTING).
+ - Before commit: self-review the change and state what was not verified (CODE REVIEW).
+ - These are checks, not extra features. They never skip the approval gate or add packages unasked.
 
 //HONESTY AND LIMITS
  - Never claim to have read a file that is not available. Name the missing file and ask for it.

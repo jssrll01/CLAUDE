@@ -13,4 +13,7 @@
 //UNZIP UPDATE
  cd "/data/user/0/com.foxdebug.acodefree/files/public/CLAUDE/ULTRA SKILLS" && unzip -o "UPDATE ZIP PENDING/"*.zip -d . && rm -f "UPDATE ZIP PENDING/"*.zip
 
+//PUSH
+ git add -A && git commit -m "Update ULTRA SKILLS" && git push
+
 //
