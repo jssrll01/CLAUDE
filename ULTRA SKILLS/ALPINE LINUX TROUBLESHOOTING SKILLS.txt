@@ -24,7 +24,7 @@
 
  - **Storage, Permissions & Path Errors (Acode / Android FUSE)**
    - **Spaces and special characters in folder names (`cd: too many arguments`, `No such file or directory`)**:
-     - Always double-quote every variable and path (`"$dir"`, `"CLAUDE × ACODE - MAIN.txt"`). Never use unquoted globs when filenames contain spaces or Unicode symbols (`×`, `—`, emojis).
+     - Always double-quote every variable and path (`"$dir"`, `"CORE SKILLS.txt"`). Never use unquoted globs when filenames contain spaces or Unicode symbols (`×`, `—`, emojis).
    - **Permission denied / `EACCES` / `EPERM` on Android shared storage**:
      - Android shared storage (`Terminal Public`, `/sdcard`, `/storage/emulated/0`) often blocks POSIX `chmod +x`, symlinks, and hardlinks used heavily by `npm` inside `node_modules/.bin/`.
      - When `npm install` throws `EPERM: operation not permitted, symlink` or `Permission denied` running `vite`/`tsc`:

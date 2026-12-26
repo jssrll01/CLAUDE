@@ -68,6 +68,6 @@
 > Continue working on **[Project Name]** using the Project Notes above.
 > We stopped at **`[exact file + function/line]`**.
 > Start directly with: **`[exact next step]`**.
-> Follow all constraints in `CLAUDE × ACODE - MAIN.txt` (POSIX `sh`, no `set -e` / `exit`, custom UI controls, skeleton loaders, zero-error & zero-overlap check before push). Do not re-explain completed items.
+> Follow all constraints in `CORE SKILLS.txt` (POSIX `sh`, no `set -e` / `exit`, custom UI controls, skeleton loaders, zero-error & zero-overlap check before push). Do not re-explain completed items.
 
 //--- COPY-PASTE TEMPLATE END ---

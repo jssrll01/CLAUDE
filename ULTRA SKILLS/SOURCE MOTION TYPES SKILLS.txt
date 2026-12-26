@@ -1,0 +1,531 @@
+//MOTION TYPES (REFERENCE SOURCE — FILE 2 OF SKILLS)
+//PURPOSE: Broad, authentic motion vocabulary and concrete usage examples so interfaces move with intent, physical realism, and zero boring or robotic AI-slop behavior.
+
+//LINEAR MOTION
+ - Horizontal Motion
+ - Vertical Motion
+ - Diagonal Motion
+ - Straight-Line Motion
+ - Forward Motion
+ - Backward Motion
+ - Upward Motion
+ - Downward Motion
+ - Leftward Motion
+ - Rightward Motion
+ - Inward Motion
+ - Outward Motion
+ - Bidirectional Motion
+ - Unidirectional Motion
+ - Linear Translation
+ - Constant-Speed Motion
+ - Variable-Speed Motion
+ - Example: Tab underline slides cleanly with horizontal motion (`translateX`); mobile drawers glide straight up (`translateY(100% -> 0)`); loading spinners rotate continuously at constant speed.
+ - Anti-Boring Rule: Pair linear axis movement with subtle acceleration/deceleration—avoid pure linear easing on UI entrances or exits.
+
+//CURVED MOTION
+ - Curved Motion
+ - Arc Motion
+ - Circular Motion
+ - Elliptical Motion
+ - Spiral Motion
+ - Helical Motion
+ - S-Curve Motion
+ - Bezier Curve Motion
+ - Organic Curve Motion
+ - Motion Path
+ - Orbiting Motion
+ - Looping Path Motion
+ - Figure-Eight Motion
+ - Wave Path Motion
+ - Example: Flying "add-to-cart" badge travels along a gentle arc motion path (`offset-path`) into the cart icon instead of a stiff straight diagonal line.
+ - Anti-Boring Rule: Reserve orbital or figure-eight paths strictly for visual showcases or empty-state illustrations—never behind text tables.
+
+//NATURAL AND PHYSICAL MOTION
+ - Gravity-Based Motion
+ - Inertial Motion
+ - Momentum-Based Motion
+ - Friction-Based Motion
+ - Resistance-Based Motion
+ - Spring Motion
+ - Elastic Motion
+ - Pendulum Motion
+ - Oscillating Motion
+ - Vibrational Motion
+ - Rebound Motion
+ - Collision Motion
+ - Impact Motion
+ - Falling Motion
+ - Dropping Motion
+ - Rolling Motion
+ - Sliding Motion
+ - Bouncing Motion
+ - Swinging Motion
+ - Swaying Motion
+ - Wobbling Motion
+ - Floating Motion
+ - Drifting Motion
+ - Settling Motion
+ - Suspension Motion
+ - Weight-Based Motion
+ - Example: Horizontal mobile carousels coast with inertial momentum and soft edge resistance; bottom sheets settle into place with damped spring motion (`stiffness: 380, damping: 32`) instead of abruptly stopping.
+ - Anti-Boring Rule: Keep damping tight so elements feel weighted and real—zero floppy cartoon bounce on serious dashboards or forms.
+
+//SPEED AND ACCELERATION
+ - Constant Velocity
+ - Acceleration
+ - Deceleration
+ - Gradual Acceleration
+ - Gradual Deceleration
+ - Sudden Acceleration
+ - Sudden Deceleration
+ - Speed Ramping
+ - Speed Variation
+ - Ease-In Motion
+ - Ease-Out Motion
+ - Ease-In-Out Motion
+ - Slow-In Motion
+ - Slow-Out Motion
+ - Fast-In Motion
+ - Fast-Out Motion
+ - Overshoot Motion
+ - Anticipatory Motion
+ - Delayed Motion
+ - Momentum Carry-Through
+ - Motion Damping
+ - Motion Stabilization
+ - Example: Entering modals decelerate smoothly (`cubic-bezier(0.2, 0.8, 0.2, 1)`); closing tooltips accelerate out quickly (`cubic-bezier(0.4, 0, 1, 1)`) so the UI never feels sluggish.
+ - Anti-Boring Rule: Always make exits noticeably faster (`120ms–160ms`) than entrances (`180ms–260ms`).
+
+//DIRECTIONAL MOTION
+ - Directional Movement
+ - Multi-Directional Movement
+ - Radial Movement
+ - Centripetal Motion
+ - Centrifugal Motion
+ - Converging Motion
+ - Diverging Motion
+ - Approaching Motion
+ - Receding Motion
+ - Following Motion
+ - Leading Motion
+ - Chasing Motion
+ - Opposing Motion
+ - Parallel Motion
+ - Perpendicular Motion
+ - Crossing Motion
+ - Intersecting Motion
+ - Sequential Directional Motion
+ - Example: Wizard/checkout steps slide left when moving forward and right when going back so spatial direction matches user intent.
+ - Anti-Boring Rule: Maintain consistent directional grammar across the whole app—back always reverses the forward path.
+
+//SPATIAL MOTION
+ - 2D Motion
+ - 3D Motion
+ - X-Axis Motion
+ - Y-Axis Motion
+ - Z-Axis Motion
+ - Depth Motion
+ - Perspective Motion
+ - Parallax Motion
+ - Camera-Space Motion
+ - World-Space Motion
+ - Local-Space Motion
+ - Relative Motion
+ - Absolute Motion
+ - Layered Spatial Motion
+ - Multi-Plane Motion
+ - Foreground Motion
+ - Midground Motion
+ - Background Motion
+ - Near-to-Far Motion
+ - Far-to-Near Motion
+ - Example: Background hero imagery moves at 0.85x scroll speed while crisp foreground copy scrolls at 1x, creating calm depth separation without nausea.
+ - Anti-Boring Rule: Keep multi-plane parallax subtle (`8px–24px` max travel) and disable completely under `prefers-reduced-motion`.
+
+//ROTATIONAL MOTION
+ - Clockwise Rotation
+ - Counterclockwise Rotation
+ - Continuous Rotation
+ - Partial Rotation
+ - Full Rotation
+ - Axial Rotation
+ - Orbital Rotation
+ - Pivot Rotation
+ - Center-Based Rotation
+ - Off-Center Rotation
+ - Multi-Axis Rotation
+ - Synchronized Rotation
+ - Independent Rotation
+ - Alternating Rotation
+ - Oscillating Rotation
+ - Spinning Motion
+ - Tumbling Motion
+ - Rolling Rotation
+ - Precession Motion
+ - Rotation with Translation
+ - Example: Accordion chevron pivots cleanly `0deg -> 180deg` on expand; refresh button spins smoothly strictly while fetching data.
+ - Anti-Boring Rule: Never tumble or endlessly spin decorative UI elements—rotation should always signal state, direction, or loading.
+
+//SCALE AND DIMENSIONAL MOTION
+ - Expansion Motion
+ - Contraction Motion
+ - Scaling Motion
+ - Uniform Scaling
+ - Non-Uniform Scaling
+ - Proportional Scaling
+ - Horizontal Expansion
+ - Vertical Expansion
+ - Depth Expansion
+ - Compression Motion
+ - Stretching Motion
+ - Squashing Motion
+ - Pulsating Motion
+ - Breathing Motion
+ - Growing Motion
+ - Shrinking Motion
+ - Morphing Motion
+ - Dimensional Transition
+ - Perspective Scaling
+ - Example: Primary button compresses slightly (`scale(0.98)`) on tap; notification dot pulses softly (`1 -> 1.15 -> 1`) only when unread activity arrives.
+ - Anti-Boring Rule: Keep UI scale shifts within `0.95–1.05` so controls feel engineered and crisp instead of rubbery.
+
+//ORGANIC AND FLUID MOTION
+ - Fluid Motion
+ - Liquid Motion
+ - Organic Motion
+ - Soft-Body Motion
+ - Deformable Motion
+ - Flowing Motion
+ - Wavy Motion
+ - Rippling Motion
+ - Undulating Motion
+ - Swirling Motion
+ - Flow-Field Motion
+ - Turbulent Motion
+ - Vortex Motion
+ - Blobby Motion
+ - Gooey Motion
+ - Morphing Motion
+ - Cellular Motion
+ - Irregular Motion
+ - Naturalistic Motion
+ - Procedural Organic Motion
+ - Example: Subtle radial press ripple on touch cards or smooth SVG blob morph inside an empty-state hero frame.
+ - Anti-Boring Rule: Keep organic gooey/fluid motion isolated to expressive hero moments—never slow down utilitarian data tables or checkouts.
+
+//REPETITIVE AND CYCLICAL MOTION
+ - Continuous Motion
+ - Cyclic Motion
+ - Periodic Motion
+ - Repeating Motion
+ - Oscillating Motion
+ - Alternating Motion
+ - Reciprocal Motion
+ - Back-and-Forth Motion
+ - Looping Motion
+ - Circular Loop Motion
+ - Wave Cycle Motion
+ - Breathing Cycle Motion
+ - Pulse Cycle Motion
+ - Repeating Path Motion
+ - Synchronized Cyclical Motion
+ - Asynchronous Cyclical Motion
+ - Example: Calm horizontal skeleton shimmer (`1.4s ease-in-out infinite`) while data loads; gentle live-status indicator dot breathing subtly on active connections.
+ - Anti-Boring Rule: Stop all looping animations immediately when loading completes or when the element scrolls offscreen.
+
+//GROUP AND COLLECTIVE MOTION
+ - Group Motion
+ - Collective Motion
+ - Swarm Motion
+ - Flocking Motion
+ - Cluster Motion
+ - Formation Motion
+ - Grid-Based Motion
+ - Wave-Based Group Motion
+ - Staggered Group Motion
+ - Sequential Group Motion
+ - Synchronized Group Motion
+ - Distributed Motion
+ - Cascading Motion
+ - Ripple Propagation
+ - Chain-Reaction Motion
+ - Particle Flow Motion
+ - Crowd Motion
+ - Follow-the-Leader Motion
+ - Example: Product grid cards stagger into view across rows (`35ms` step, capped at `210ms` total) so large catalogs load crisply without making users wait.
+ - Anti-Boring Rule: Never stagger 20 items individually—cap group stagger delay so the last visible card settles promptly.
+
+//RELATIVE AND CONNECTED MOTION
+ - Relative Motion
+ - Parent-Child Motion
+ - Linked Motion
+ - Attached Motion
+ - Follow Motion
+ - Follow-Through Motion
+ - Lead-and-Follow Motion
+ - Delayed Follow Motion
+ - Spring-Connected Motion
+ - Constraint-Based Motion
+ - Anchored Motion
+ - Magnetic Motion
+ - Orbiting Relationship
+ - Shared Motion
+ - Coordinated Motion
+ - Dependent Motion
+ - Independent Motion
+ - Synchronized Movement
+ - Counter-Movement
+ - Example: Floating tooltip anchors directly to its trigger button while moving slightly inward on open; modal backdrop fades in sync with panel scale-up.
+ - Anti-Boring Rule: Keep parent-child timing tightly linked so overlays and labels never visibly lag behind their anchors.
+
+//INTERACTIVE MOTION
+ - Cursor-Driven Motion
+ - Pointer-Driven Motion
+ - Hover-Driven Motion
+ - Click-Driven Motion
+ - Tap-Driven Motion
+ - Drag-Driven Motion
+ - Swipe-Driven Motion
+ - Scroll-Driven Motion
+ - Gesture-Driven Motion
+ - Touch-Responsive Motion
+ - Tilt-Responsive Motion
+ - Device-Motion-Responsive Motion
+ - Proximity-Based Motion
+ - Focus-Responsive Motion
+ - Input-Responsive Motion
+ - State-Responsive Motion
+ - Velocity-Responsive Motion
+ - Direction-Responsive Motion
+ - Magnetic Interaction Motion
+ - Physics-Based Interaction Motion
+ - Example: Drag-to-dismiss mobile sheet tracks finger 1:1 on swipe and snaps closed or rebounds based on release velocity; desktop showcase cards tilt subtly (`max 4deg`).
+ - Anti-Boring Rule: Scope pointer/hover reactions strictly to `@media (hover: hover)` so touch screens stay responsive and glitch-free.
+
+//UI AND INTERFACE MOTION
+ - Interface Transition Motion
+ - Navigation Motion
+ - Page Transition Motion
+ - Screen Transition Motion
+ - Component Transition Motion
+ - Layout Transition Motion
+ - Content Transition Motion
+ - Element Entrance Motion
+ - Element Exit Motion
+ - Element Repositioning Motion
+ - Element Expansion Motion
+ - Element Collapse Motion
+ - Shared-Element Motion
+ - Container Transformation Motion
+ - Modal Presentation Motion
+ - Drawer Presentation Motion
+ - Menu Expansion Motion
+ - Tab Transition Motion
+ - Scroll Position Motion
+ - Sticky Element Motion
+ - Floating Interface Motion
+ - Contextual Motion
+ - State Transition Motion
+ - Example: Clicking a compact product thumbnail smoothly expands or crossfades into the full detail view with shared visual continuity.
+ - Anti-Boring Rule: Every UI motion must answer "where did this come from, and where did it go?"—never animate randomly just for flash.
+
+//MOTION HIERARCHY
+ - Primary Motion
+ - Secondary Motion
+ - Tertiary Motion
+ - Main-Element Motion
+ - Supporting-Element Motion
+ - Background Motion
+ - Foreground Motion
+ - Accent Motion
+ - Attention-Directed Motion
+ - Focus-Directed Motion
+ - Parent Motion
+ - Child Motion
+ - Sequential Hierarchy Motion
+ - Independent Hierarchy Motion
+ - Layered Motion Hierarchy
+ - Example: On modal open, the dialog panel is Primary (`0ms`), backdrop scrim fades softly as Secondary (`0ms`), and subtle inner form fields settle as Tertiary (`40ms` delay).
+ - Anti-Boring Rule: One clear focal motion at a time—when everything screams for attention, nothing feels polished.
+
+//MOTION RELATIONSHIPS
+ - Synchronized Motion
+ - Asynchronized Motion
+ - Coordinated Motion
+ - Independent Motion
+ - Sequential Motion
+ - Simultaneous Motion
+ - Overlapping Motion
+ - Staggered Motion
+ - Cascading Motion
+ - Delayed Motion
+ - Anticipatory Motion
+ - Reactive Motion
+ - Responsive Motion
+ - Complementary Motion
+ - Contrasting Motion
+ - Counter-Motion
+ - Mirrored Motion
+ - Symmetrical Motion
+ - Asymmetrical Motion
+ - Call-and-Response Motion
+ - Example: Closing one open accordion row simultaneously collapses the old item while smoothly expanding the newly clicked item so height stays balanced.
+
+//MOTION PRINCIPLES
+ - Squash and Stretch
+ - Anticipation
+ - Staging
+ - Straight-Ahead Action
+ - Pose-to-Pose Action
+ - Follow-Through
+ - Overlapping Action
+ - Slow In and Slow Out
+ - Ease In and Ease Out
+ - Arcs
+ - Secondary Action
+ - Timing
+ - Spacing
+ - Exaggeration
+ - Solid Drawing
+ - Appeal
+ - Weight and Mass
+ - Balance
+ - Rhythm
+ - Flow
+ - Continuity
+ - Visual Hierarchy
+ - Motion Clarity
+ - Purposeful Movement
+ - Example: Follow-through keeps a badge or icon settling `30ms` after its parent card lands; clean staging dims background distractions so the user's eye lands on the active modal.
+
+//MOTION BEHAVIORS
+ - Smooth Motion
+ - Snappy Motion
+ - Subtle Motion
+ - Dramatic Motion
+ - Playful Motion
+ - Heavy Motion
+ - Lightweight Motion
+ - Soft Motion
+ - Rigid Motion
+ - Elastic Motion
+ - Mechanical Motion
+ - Robotic Motion
+ - Organic Motion
+ - Natural Motion
+ - Artificial Motion
+ - Fluid Motion
+ - Abrupt Motion
+ - Gradual Motion
+ - Responsive Motion
+ - Expressive Motion
+ - Restrained Motion
+ - Energetic Motion
+ - Calm Motion
+ - Aggressive Motion
+ - Deliberate Motion
+ - Unpredictable Motion
+ - Example: Choose *one* signature behavior per product—e.g., snappy & restrained for XMARKET/admin dashboards, calm & fluid for editorial portfolios.
+
+//MOTION PERCEPTION
+ - Apparent Motion
+ - Relative Movement
+ - Optical Flow
+ - Motion Parallax
+ - Motion Blur
+ - Directional Blur
+ - Speed Perception
+ - Depth Perception
+ - Visual Momentum
+ - Motion Continuity
+ - Motion Tracking
+ - Motion Persistence
+ - Spatial Awareness
+ - Temporal Perception
+ - Visual Weight
+ - Motion Emphasis
+ - Motion Contrast
+ - Motion Rhythm
+ - Motion Density
+ - Motion Legibility
+ - Example: Consistent motion speed across similar cards reinforces visual momentum and predictability without tiring the reader's eyes.
+
+//MOTION DESIGN STYLES
+ - Minimal Motion
+ - Micro Motion
+ - Ambient Motion
+ - Expressive Motion
+ - Cinematic Motion
+ - Editorial Motion
+ - Kinetic Motion
+ - Geometric Motion
+ - Organic Motion
+ - Fluid Motion
+ - Experimental Motion
+ - Abstract Motion
+ - Futuristic Motion
+ - Sci-Fi Motion
+ - Luxury Motion
+ - Playful Motion
+ - Mechanical Motion
+ - Material Motion
+ - Physics-Based Motion
+ - Neumorphic Motion
+ - Skeuomorphic Motion
+ - Brutalist Motion
+ - Motion Graphics Style
+ - Interface-Driven Motion
+ - Example: Default to **Minimal + Micro Motion** for high-trust web apps and marketplaces; use **Editorial** or **Luxury** pacing strictly for curated showcase landing pages.
+
+//MOTION CONTROL AND IMPLEMENTATION
+ - Timeline-Based Motion
+ - Keyframe-Based Motion
+ - Physics-Based Motion
+ - Spring-Based Motion
+ - Gesture-Based Motion
+ - Scroll-Linked Motion
+ - Scroll-Triggered Motion
+ - Path-Based Motion
+ - Constraint-Based Motion
+ - State-Based Motion
+ - Event-Driven Motion
+ - Procedural Motion
+ - Data-Driven Motion
+ - Real-Time Motion
+ - Frame-Based Motion
+ - Time-Based Motion
+ - Velocity-Based Motion
+ - Position-Based Motion
+ - Transform-Based Motion
+ - Sensor-Based Motion
+ - Motion Capture
+ - Motion Tracking
+ - Motion Blending
+ - Motion Interpolation
+ - Motion Sequencing
+ - Motion Choreography
+ - Example: Use CSS Transitions & Keyframes for state-based micro-motion, `IntersectionObserver` for scroll-triggered reveals, and `requestAnimationFrame` strictly for live scroll/pointer tracking.
+
+//MOTION QUALITY AND OPTIMIZATION
+ - Motion Smoothness
+ - Motion Consistency
+ - Motion Responsiveness
+ - Motion Stability
+ - Motion Precision
+ - Motion Predictability
+ - Motion Continuity
+ - Motion Fluidity
+ - Motion Performance
+ - Frame Rate Consistency
+ - Frame Pacing
+ - Low-Latency Motion
+ - Reduced Motion Support
+ - Motion Accessibility
+ - Motion Interruption
+ - Motion Cancellation
+ - Motion Reversal
+ - Motion Recovery
+ - Motion Synchronization
+ - Motion Cleanup
+ - Example: Animate exclusively GPU-composited `transform` and `opacity`, interrupt/reverse cleanly when users click mid-transition, and honor `@media (prefers-reduced-motion: reduce)` everywhere.
+

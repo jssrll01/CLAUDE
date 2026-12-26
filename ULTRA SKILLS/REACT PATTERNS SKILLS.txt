@@ -1,0 +1,168 @@
+# REACT PATTERNS SKILLS
+Checked: 2026-12-26. Current line is React 19.3. Check the project's version before using 19-only APIs.
+
+## Purpose
+Build React components that render predictably, compose well and stay fast: correct hooks, few effects, stable identity and measured memoization. A verified result has no hook lint errors, no effect loops and no stale UI.
+
+## Scope & Triggers
+- **Use when:** React or React Native components, hooks, re-render problems, component API design.
+- **Do NOT use when:** where state should live (STATE MANAGEMENT), Next.js server behavior (NEXTJS), build setup (VITE).
+
+## 1. Non-Negotiable Guardrails
+- Call hooks only at the top level of components and custom hooks (the `use` API is the one that may be conditional).
+- Render is pure: no network calls, storage writes or mutation of props and state.
+- Never define a component inside another component.
+- Keys are stable ids, never `Math.random()`; index only for static lists.
+- State is immutable.
+- Every effect that subscribes, times or fetches has a cleanup.
+
+## 2. Standard Workflow
+1. Sketch the component tree from the screen.
+2. Identify the minimal state; derive the rest.
+3. Put state at the lowest common parent.
+4. Handle user actions in event handlers.
+5. Add effects only to synchronize with something outside React.
+6. Render loading, error, empty and success.
+
+## 3. You Might Not Need an Effect
+| Goal | Do |
+|---|---|
+| compute from props/state | calculate during render |
+| reset all state for a new item | give the component `key={item.id}` |
+| respond to a click or submit | event handler |
+| expensive calculation | `useMemo` (or let the compiler) |
+| subscribe to an external store | `useSyncExternalStore` |
+| fetch server data | TanStack Query or framework loader |
+
+```jsx
+// Wrong: extra render and a chance to go stale
+const [total, setTotal] = useState(0);
+useEffect(() => setTotal(items.reduce((s, i) => s + i.price * i.qty, 0)), [items]);
+
+// Right
+const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+```
+
+## 4. Correct Effects
+```jsx
+useEffect(() => {
+  const controller = new AbortController();
+  window.addEventListener("resize", onResize, { signal: controller.signal });
+  return () => controller.abort();
+}, [onResize]);
+```
+- List every reactive value in the dependency array. Do not silence the lint rule.
+- `useEffectEvent` (19.2+) reads latest values inside an effect without re-subscribing:
+```jsx
+const onMessage = useEffectEvent((msg) => notify(msg, theme));
+useEffect(() => {
+  const room = connect(roomId);
+  room.on("message", onMessage);
+  return () => room.close();
+}, [roomId]);
+```
+- Strict Mode runs effects twice in development. Fix the cleanup, do not remove Strict Mode.
+
+## 5. State Updates
+```jsx
+setCount((c) => c + 1);
+setUser((u) => ({ ...u, address: { ...u.address, city } }));
+setItems((list) => list.map((it) => (it.id === id ? { ...it, done: true } : it)));
+```
+- Group related fields in `useReducer` when transitions matter:
+```jsx
+function reducer(state, action) {
+  switch (action.type) {
+    case "submit": return { ...state, status: "saving", error: null };
+    case "success": return { ...state, status: "saved" };
+    case "failure": return { ...state, status: "idle", error: action.error };
+    default: return state;
+  }
+}
+```
+
+## 6. Composition
+- Pass `children` and slot props instead of many booleans.
+```jsx
+<Card>
+  <Card.Header title="Orders" action={<Button>Export</Button>} />
+  <Card.Body>{rows}</Card.Body>
+</Card>
+```
+- Compound components share state through a small context.
+- Custom hooks hold logic; components hold markup.
+- Controlled and uncontrolled: support `value`+`onChange` or `defaultValue`, never switch during a lifetime.
+- React 19: `ref` is a normal prop for function components; `<Context value={...}>` acts as the provider.
+
+## 7. Rendering and Performance
+- A component re-renders when its state changes, its parent renders, or a context it reads changes.
+- Fix order:
+  1. Move state down to the part that uses it.
+  2. Pass slow subtrees as `children`.
+  3. Split contexts by change frequency.
+  4. Virtualize long lists (`@tanstack/react-virtual`).
+  5. Lazy load routes and heavy widgets.
+  6. Only then memoize.
+- React Compiler memoizes automatically when enabled. Check the build config before hand-writing `useMemo`, `useCallback` or `memo`.
+- With `@vitejs/plugin-react` 6 the compiler runs through Babel as an extra plugin; follow that package's README for the installed version.
+- Measure with the React DevTools profiler or `<Profiler>`; never guess.
+- `useTransition` and `useDeferredValue` keep typing responsive while heavy views update.
+
+## 8. Modern React 19 Features
+```jsx
+function ProfileForm({ save }) {
+  const [state, submit, pending] = useActionState(async (_prev, formData) => {
+    const name = String(formData.get("name") ?? "").trim();
+    if (!name) return { error: "Name is required", name };
+    await save({ name });
+    return { error: null, name };
+  }, { error: null, name: "" });
+
+  return (
+    <form action={submit}>
+      <label htmlFor="name">Name</label>
+      <input id="name" name="name" defaultValue={state.name} />
+      {state.error && <p role="alert">{state.error}</p>}
+      <button type="submit" disabled={pending}>{pending ? "Saving" : "Save"}</button>
+    </form>
+  );
+}
+```
+- `useOptimistic` shows the expected result while an action runs.
+- `useFormStatus` reads pending state from a child of a form.
+- `use(promise)` suspends; the promise must be cached, not created during render.
+- `<Activity mode="hidden">` (19.2+) keeps tab state while hiding it.
+- `<title>` and `<meta>` can be rendered inside components.
+
+## 9. Suspense and Errors
+```jsx
+<ErrorBoundary fallback={<RetryPanel />}>
+  <Suspense fallback={<OrdersSkeleton />}>
+    <Orders />
+  </Suspense>
+</ErrorBoundary>
+```
+- Use `react-error-boundary`; boundaries do not catch event-handler or async errors.
+- Place boundaries per region so one failure does not blank the app.
+
+## 10. Folder Shape
+```text
+src/features/orders/
+  OrdersPage.jsx
+  OrderRow.jsx
+  useOrders.js
+  orders.api.js
+```
+
+## 11. Verification Checklist
+- [ ] `npm run build` and lint (with `eslint-plugin-react-hooks`) pass.
+- [ ] No console warnings about keys, updates during render or controlled inputs.
+- [ ] Rapid clicks and fast navigation cause no duplicate or stale results.
+- [ ] All four data states render.
+
+## Gotchas
+- **`0` on screen:** `{count && <List />}` → `{count > 0 && <List />}`.
+- **Input loses focus on every key:** component declared inside a component → move it out.
+- **Infinite loop:** effect sets state that changes its own dependency → derive or restructure.
+- **Stale state after set:** the variable updates on the next render → use the updater form or the local value.
+- **Context causes app-wide renders:** provider value recreated → split or memoize the value.

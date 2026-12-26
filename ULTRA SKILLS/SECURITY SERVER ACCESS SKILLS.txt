@@ -1,0 +1,483 @@
+//SECURITY (SERVER)
+
+//SERVER SECURITY STANDARD
+ - Server Security Standard
+ - Server Security Architecture
+ - Server Security Principles
+ - Server Security Guidelines
+ - Server Security Best Practices
+ - Secure Server Design
+ - Secure Server Configuration
+ - Secure Server Implementation
+ - Server Threat Modeling
+ - Server Attack Surface Analysis
+ - Server Vulnerability Assessment
+ - Server Security Auditing
+ - Server Hardening
+ - Secure-by-Default Configuration
+ - Defense-in-Depth Architecture
+ - Least-Privilege Principle
+ - Zero-Trust Security Model
+ - Fail-Secure Design
+ - Secure Failure Handling
+ - Production Security Enforcement
+
+//Server Security Standard:
+ - Enforce hardened, production-grade security on every backend route, script, and API—never ship "temporary" insecure shortcuts.
+
+//Defense-in-Depth & Zero-Trust:
+ - Layer independent protections (network -> auth -> validation -> database RLS -> output encoding) and never trust client payloads or internal network origin alone.
+
+//Least-Privilege & Fail-Secure:
+ - Grant every process, user, and token the minimum permissions required; deny access by default whenever a check fails or errors occur.
+
+//Production Security Enforcement:
+ - Disable debug modes, stack traces, directory listings, and test endpoints in production builds automatically.
+
+//SERVER ACCESS CONTROL
+ - Server Access Control
+ - Server Authentication
+ - Server Authorization
+ - Server Identity Verification
+ - Server Account Restrictions
+ - Administrative Access Restrictions
+ - Privileged Account Protection
+ - Role-Based Access Control
+ - Permission-Based Access Control
+ - Resource-Level Authorization
+ - Function-Level Authorization
+ - Ownership Verification
+ - Privilege Escalation Prevention
+ - Unauthorized Access Prevention
+ - Anonymous Access Restrictions
+ - Default Account Restrictions
+ - Default Credential Removal
+ - Account Lockout Protection
+ - Session Access Control
+ - Service Account Restrictions
+ - Least-Privilege Permissions
+ - No Trust in Client-Supplied Roles
+ - No Frontend-Only Authorization
+
+//Server Access Control:
+ - Verify authentication (`who are you`) and authorization (`can you touch this exact record`) strictly on the server for every protected route.
+
+//Ownership Verification & RBAC:
+ - Check `record.owner_id === session.user_id` or verified server-side role claims before reading, updating, or deleting any resource.
+
+//No Client-Supplied Roles or Frontend-Only Auth:
+ - Never trust `role`, `isAdmin`, `price`, or `userId` sent in the request body; derive identity and privileges strictly from verified server sessions/JWTs.
+
+//Account Lockout & Default Credentials:
+ - Remove all default/demo admin credentials and throttle repeated failed login attempts to prevent brute-force privilege escalation.
+
+//SERVER AUTHENTICATION
+ - Secure Server Authentication
+ - Password Hashing
+ - Strong Password Hashing Algorithms
+ - Password Salt Management
+ - Password Verification Security
+ - Multi-Factor Authentication
+ - Authentication Token Validation
+ - JWT Signature Verification
+ - Token Expiration Validation
+ - Token Issuer Validation
+ - Token Audience Validation
+ - Token Revocation
+ - Session Authentication
+ - Session Expiration
+ - Session Rotation
+ - Session Fixation Prevention
+ - Brute-Force Protection
+ - Credential Stuffing Prevention
+ - Password Spraying Prevention
+ - Authentication Bypass Prevention
+ - Secure Password Reset
+ - Secure Account Recovery
+ - Login Attempt Monitoring
+ - No Plaintext Password Storage
+ - No Passwords in Server Logs
+
+//Password Hashing:
+ - Hash passwords exclusively with `argon2id`, `scrypt`, or `bcrypt` (cost >= 10) using unique per-user salts; never use `md5`, `sha1`, or plaintext.
+
+//JWT & Token Validation:
+ - Verify cryptographic signature, allowed algorithm (prevent `alg: none`), `exp`, `iss`, and `aud` on every incoming token.
+
+//Session Rotation & Revocation:
+ - Regenerate session IDs on login/privilege change, expire idle sessions, and invalidate all active tokens on password reset or logout.
+
+//Brute-Force & Enumeration Defense:
+ - Return generic login/reset errors ("Invalid email or password"), enforce rate limits, and never log submitted passwords.
+
+//SERVER REQUEST SECURITY
+ - Server Request Validation
+ - Request Schema Validation
+ - Request Body Validation
+ - Request Header Validation
+ - Query Parameter Validation
+ - Path Parameter Validation
+ - HTTP Method Validation
+ - Content-Type Validation
+ - Request Origin Validation
+ - Request Size Restrictions
+ - Payload Size Restrictions
+ - Request Timeout Enforcement
+ - Request Rate Limiting
+ - Request Throttling
+ - Request Queue Restrictions
+ - Request Flood Protection
+ - Malformed Request Rejection
+ - Unexpected Parameter Rejection
+ - Duplicate Request Prevention
+ - Idempotency Validation
+ - Request Replay Prevention
+ - HTTP Request Smuggling Prevention
+ - HTTP Header Injection Prevention
+ - Parameter Pollution Prevention
+ - Mass Assignment Prevention
+
+//Request Schema & Method Validation:
+ - Validate exact HTTP method, `Content-Type`, body schema, query params, and path params with strict allowlists (Zod/Pydantic/JSON Schema).
+
+//Mass Assignment Prevention:
+ - Explicitly pick allowed fields when saving to the database—never pass raw `req.body` directly into ORM `.create()` or `.update()`.
+
+//Rate Limiting & Payload Caps:
+ - Enforce strict body size limits, request timeouts, and per-IP/per-user rate limits on auth, search, upload, and checkout endpoints.
+
+//Idempotency & Replay Defense:
+ - Require idempotency keys on payment/order mutations to prevent duplicate charges from retries or double-clicks.
+
+//SERVER INPUT & OUTPUT SECURITY
+ - Server-Side Input Validation
+ - Server-Side Input Sanitization
+ - Server-Side Output Encoding
+ - Server-Side Response Validation
+ - Data Type Validation
+ - Data Length Validation
+ - Data Format Validation
+ - Data Range Validation
+ - Character Encoding Validation
+ - Unicode Normalization
+ - Null Byte Injection Prevention
+ - Control Character Injection Prevention
+ - HTML Injection Prevention
+ - JavaScript Injection Prevention
+ - Command Injection Prevention
+ - SQL Injection Prevention
+ - NoSQL Injection Prevention
+ - Template Injection Prevention
+ - Expression Injection Prevention
+ - Path Injection Prevention
+ - Header Injection Prevention
+ - Unsafe Deserialization Prevention
+ - Prototype Pollution Prevention
+ - Regular Expression Denial of Service Prevention
+ - No Blind Trust in Client Input
+
+//Server-Side Validation:
+ - Validate type, length, format, numeric bounds, and Unicode encoding on every input; reject null bytes and unexpected control characters.
+
+//Injection Prevention:
+ - Always use parameterized SQL queries (`$1`, `?`), never string concatenation; escape/encode HTML output and never evaluate untrusted templates or code.
+
+//Prototype Pollution & ReDoS:
+ - Block `__proto__`, `constructor`, and `prototype` keys in JSON merges, and avoid catastrophic backtracking regexes on user strings.
+
+//Unsafe Deserialization:
+ - Parse untrusted data strictly as plain JSON—never use Python `pickle`, `eval()`, `exec()`, or unsafe YAML loaders on client input.
+
+//SERVER-SIDE ATTACK PREVENTION
+ - Remote Code Execution Prevention
+ - Command Injection Prevention
+ - SQL Injection Prevention
+ - NoSQL Injection Prevention
+ - Server-Side Request Forgery Prevention
+ - Cross-Site Scripting Prevention
+ - Cross-Site Request Forgery Prevention
+ - XML External Entity Prevention
+ - Directory Traversal Prevention
+ - Path Traversal Prevention
+ - Local File Inclusion Prevention
+ - Remote File Inclusion Prevention
+ - Arbitrary File Read Prevention
+ - Arbitrary File Write Prevention
+ - Insecure Deserialization Prevention
+ - Prototype Pollution Prevention
+ - Open Redirect Prevention
+ - HTTP Request Smuggling Prevention
+ - HTTP Response Splitting Prevention
+ - Denial-of-Service Prevention
+ - Resource Exhaustion Prevention
+ - Race Condition Prevention
+ - Time-of-Check to Time-of-Use Prevention
+ - Privilege Escalation Prevention
+ - Information Disclosure Prevention
+
+//SSRF & Open Redirect Prevention:
+ - Allowlist permitted outbound domains/schemes (`https:`) and block private/loopback/metadata IPs (`127.0.0.1`, `10.0.0.0/8`, `169.254.169.254`).
+
+//CSRF & XSS Prevention:
+ - Enforce `SameSite=Lax/Strict` cookies, anti-CSRF tokens on cookie-auth mutations, and strict HTML escaping/CSP policies.
+
+//Race Condition & TOCTOU Prevention:
+ - Wrap balance, stock, and coupon mutations inside atomic database transactions with row-level locks or conditional updates (`WHERE stock >= qty`).
+
+//SERVER FILE SYSTEM SECURITY
+ - File System Access Restrictions
+ - Server Directory Access Restrictions
+ - File Permission Management
+ - Directory Permission Management
+ - File Ownership Validation
+ - File Path Validation
+ - File Name Sanitization
+ - Path Traversal Prevention
+ - Symbolic Link Attack Prevention
+ - Arbitrary File Access Prevention
+ - Sensitive File Protection
+ - Configuration File Protection
+ - Private Key File Protection
+ - Temporary File Security
+ - Temporary File Cleanup
+ - Secure File Creation
+ - Secure File Deletion
+ - File Upload Restrictions
+ - File Download Authorization
+ - File Type Validation
+ - File Signature Validation
+ - MIME Type Validation
+ - File Size Restrictions
+ - Malicious File Detection
+ - Archive Extraction Security
+ - Archive Bomb Prevention
+ - Executable File Restrictions
+ - No Public Access to Private Directories
+ - No Execution of Untrusted Uploaded Files
+
+//Path Traversal Prevention:
+ - Normalize paths with `path.resolve()` / `Path.resolve()` and assert the resolved path strictly starts with the intended base directory before reading or writing.
+
+//Upload Hardening:
+ - Enforce file size caps, allowlisted extensions + magic-byte signature verification, randomized server filenames, and store outside executable public roots.
+
+//Archive & Temp File Safety:
+ - Guard zip/tar extraction against zip-slip (`../` paths) and zip bombs (max uncompressed size), and delete temporary files reliably in `finally` blocks.
+
+//SERVER PROCESS SECURITY
+ - Process Isolation
+ - Process Permission Restrictions
+ - Process Ownership Restrictions
+ - Process Execution Restrictions
+ - Secure Process Initialization
+ - Secure Process Termination
+ - Child Process Restrictions
+ - Command Execution Restrictions
+ - Shell Execution Restrictions
+ - Subprocess Input Validation
+ - Subprocess Timeout Enforcement
+ - Process Resource Limits
+ - Memory Usage Restrictions
+ - CPU Usage Restrictions
+ - File Descriptor Restrictions
+ - Background Process Monitoring
+ - Zombie Process Prevention
+ - Orphan Process Management
+ - Privilege Dropping
+ - No Unnecessary Root Execution
+ - No Unrestricted Shell Commands
+ - No Execution of Untrusted Code
+
+//Subprocess & Shell Safety:
+ - Avoid spawning shells (`shell=True` / `exec()`) with user input; pass explicit argument arrays (`spawn`/`subprocess.run([...])`) with timeouts enforced.
+
+//Least-Privilege Processes:
+ - Run servers as unprivileged non-root users with tight memory, CPU, and execution time limits.
+
+//SERVER RUNTIME SECURITY
+ - Runtime Security Standard
+ - Runtime Environment Validation
+ - Runtime Permission Restrictions
+ - Runtime Dependency Validation
+ - Runtime Configuration Validation
+ - Runtime Isolation
+ - Runtime Resource Limits
+ - Runtime Error Handling
+ - Runtime Exception Handling
+ - Runtime Memory Protection
+ - Runtime Process Monitoring
+ - Runtime Integrity Verification
+ - Runtime Vulnerability Monitoring
+ - Runtime Patch Management
+ - Runtime Version Management
+ - Production Debug Mode Restrictions
+ - Production Stack Trace Restrictions
+ - Unhandled Exception Protection
+ - Unhandled Promise Rejection Handling
+ - Secure Application Shutdown
+ - Graceful Shutdown Handling
+
+//Runtime Validation & Shutdown:
+ - Validate required env variables on startup (fail fast if missing), catch unhandled rejections/exceptions cleanly, and handle `SIGTERM`/`SIGINT` with graceful drain.
+
+//SERVER NETWORK SECURITY
+ - Network Security Standard
+ - Network Access Control
+ - Network Segmentation
+ - Firewall Configuration
+ - Inbound Traffic Restrictions
+ - Outbound Traffic Restrictions
+ - Port Access Restrictions
+ - Service Exposure Restrictions
+ - Private Network Isolation
+ - Internal Service Protection
+ - Internal Network Access Control
+ - DNS Security
+ - DNS Rebinding Prevention
+ - IP Address Validation
+ - IP Allowlisting
+ - IP Denylisting
+ - Private IP Access Restrictions
+ - Localhost Access Restrictions
+ - Internal Metadata Endpoint Protection
+ - Secure Proxy Configuration
+ - Reverse Proxy Security
+ - Load Balancer Security
+ - Network Traffic Monitoring
+ - Suspicious Connection Detection
+ - Unnecessary Port Closure
+ - No Unrestricted Internal Network Access
+
+//Network Exposure:
+ - Expose only required public ports (`80`/`443` via reverse proxy); keep databases, caches, and internal admin services bound privately.
+
+//SERVER CONNECTION SECURITY
+ - HTTPS Enforcement
+ - TLS Encryption
+ - TLS Version Restrictions
+ - TLS Certificate Validation
+ - Certificate Expiration Monitoring
+ - Secure Cipher Configuration
+ - Secure Connection Handling
+ - Secure Socket Configuration
+ - Connection Timeout Enforcement
+ - Connection Pool Restrictions
+ - Keep-Alive Configuration
+ - Secure Proxy Headers
+ - Trusted Proxy Configuration
+ - Client IP Verification
+ - Secure WebSocket Connections
+ - WebSocket Authentication
+ - WebSocket Authorization
+ - WebSocket Origin Validation
+ - WebSocket Message Validation
+ - WebSocket Rate Limiting
+ - WebSocket Connection Limits
+ - Unauthenticated Connection Prevention
+
+//TLS & WebSocket Hardening:
+ - Enforce HTTPS/TLS 1.2+ everywhere, trust proxy headers (`X-Forwarded-For`) only from known reverse proxies, and authenticate/validate WebSocket upgrades, origins, and message rates.
+
+//SERVER HTTP SECURITY
+ - HTTP Security Header Configuration
+ - Strict-Transport-Security
+ - Content-Security-Policy
+ - X-Content-Type-Options
+ - X-Frame-Options
+ - Referrer-Policy
+ - Permissions-Policy
+ - Cache-Control Configuration
+ - Secure Cookie Configuration
+ - HttpOnly Cookie Attribute
+ - Secure Cookie Attribute
+ - SameSite Cookie Attribute
+ - Clickjacking Prevention
+ - MIME Sniffing Prevention
+ - HTTP Method Restrictions
+ - Secure Redirect Handling
+ - Server Banner Restrictions
+ - Server Fingerprint Exposure Prevention
+ - HTTP Error Information Restrictions
+ - Sensitive Response Caching Prevention
+
+//HTTP Security Headers:
+ - Set `Strict-Transport-Security`, `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy`.
+
+//Cookies & Cache-Control:
+ - Mark auth cookies `HttpOnly; Secure; SameSite=Lax/Strict`; set `Cache-Control: no-store` on private/authenticated API responses; strip `X-Powered-By` server banners.
+
+//SERVER SESSION SECURITY
+ - Secure Session Management
+ - Session Identifier Randomization
+ - Session Identifier Rotation
+ - Session Expiration
+ - Session Invalidation
+ - Session Revocation
+ - Session Fixation Prevention
+ - Session Hijacking Prevention
+ - Session Replay Prevention
+ - Concurrent Session Restrictions
+ - Device Session Management
+ - Secure Cookie-Based Sessions
+ - Session Ownership Validation
+ - Session Permission Validation
+ - Session Activity Monitoring
+ - Inactive Session Termination
+ - Secure Logout Handling
+ - Password Change Session Revocation
+ - Account Compromise Session Revocation
+ - No Sensitive Session Data in URLs
+
+//Session Security:
+ - Generate cryptographically random session IDs, store them strictly in `HttpOnly` cookies (never URL query strings), and revoke immediately on logout or password change.
+
+//SERVER API & ENDPOINT SECURITY
+ - Server API Authentication
+ - Server API Authorization
+ - Endpoint Access Restrictions
+ - Endpoint Ownership Validation
+ - Endpoint Permission Validation
+ - Endpoint Input Validation
+ - Endpoint Output Sanitization
+ - Endpoint Rate Limiting
+ - Endpoint Request Size Restrictions
+ - Endpoint Timeout Enforcement
+ - Endpoint Abuse Prevention
+ - Endpoint Enumeration Prevention
+ - Endpoint Information Disclosure Prevention
+ - API Version Restrictions
+ - API Key Validation
+ - Token Validation
+ - API Scope Validation
+ - API Error Sanitization
+ - API Response Filtering
+ - API Resource Quotas
+ - Unauthenticated Endpoint Restrictions
+ - Sensitive Endpoint Protection
+ - No Unnecessary Public Endpoints
+
+//API Response Filtering:
+ - Explicitly select/whitelist returned JSON fields—never leak `password_hash`, internal flags, or other users' emails/metadata in API responses.
+
+//SERVER-TO-SERVER COMMUNICATION
+ - Service-to-Service Authentication
+ - Service-to-Service Authorization
+ - Mutual TLS Where Appropriate
+ - Internal API Authentication
+ - Internal API Authorization
+ - Service Identity Verification
+ - Internal Token Validation
+ - Internal Network Restrictions
+ - Secure Service Discovery
+ - Secure Message Transmission
+ - Internal Request Validation
+ - Internal Response Validation
+ - Service Account Isolation
+ - Credential Rotation
+ - Internal Service Rate Limiting
+ - No Trust in Internal Network Location
+ - No Unauthenticated Internal Services
+
+//Service-to-Service Security:
+ - Authenticate internal webhooks and microservice calls using signed tokens/HMAC secrets with constant-time signature comparison.
+

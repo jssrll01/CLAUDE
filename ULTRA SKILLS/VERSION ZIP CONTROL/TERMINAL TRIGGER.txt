@@ -6,4 +6,11 @@
 
 //PATCH UPDATE
  cd "/data/user/0/com.foxdebug.acodefree/files/public/CLAUDE/ULTRA SKILLS" && V=$(python3 -c "import re,os; f=os.listdir('SKILLS ZIP VERSIONS'); vs=[tuple(map(int,m.groups())) for x in f if (m:=re.match(r'^ULTRA_SKILLS_V(\d+)\.(\d+)\.(\d+)\.zip$',x))]; cur=max(vs) if vs else (1,0,0); print(f'{cur[0]}.{cur[1]}.{cur[2]+1}')") && find . -maxdepth 1 -type f -print | zip -@ "SKILLS ZIP VERSIONS/ULTRA_SKILLS_V${V}.zip"
- 
+
+//DELETE SKILLS FILE - UPDATE
+ rm -f "/data/user/0/com.foxdebug.acodefree/files/public/CLAUDE/ULTRA SKILLS/"*.txt
+
+//UNZIP UPDATE
+ cd "/data/user/0/com.foxdebug.acodefree/files/public/CLAUDE/ULTRA SKILLS" && unzip -o "UPDATE ZIP PENDING/"*.zip -d . && rm -f "UPDATE ZIP PENDING/"*.zip
+
+//

@@ -1,0 +1,395 @@
+//SERVER DATABASE CONNECTION SECURITY
+ - Secure Database Connections
+ - Database Connection Authentication
+ - Database Connection Authorization
+ - Database Credential Protection
+ - Database Connection Encryption
+ - Database Connection Pool Restrictions
+ - Database Connection Timeout
+ - Database Query Timeout
+ - Database Permission Restrictions
+ - Database Account Isolation
+ - Database Transaction Security
+ - Database Error Sanitization
+ - Database Connection Monitoring
+ - Database Connection Leak Prevention
+ - Database Connection Exhaustion Prevention
+ - No Database Credentials in Source Code
+ - No Direct Database Access From Untrusted Clients
+
+//Database Connection Safety:
+ - Connect over encrypted TLS using least-privilege credentials loaded strictly from env vars; enforce pool limits, query timeouts, and sanitized error responses.
+
+//SERVER ENVIRONMENT & SECRET SECURITY
+ - Server Environment Variable Protection
+ - Server Secret Management
+ - Server API Key Protection
+ - Server Database Credential Protection
+ - Server Token Secret Protection
+ - Server Signing Key Protection
+ - Server Encryption Key Protection
+ - Environment Variable Validation
+ - Environment Variable Isolation
+ - Secret Access Restrictions
+ - Secret Rotation
+ - Secret Revocation
+ - Secret Expiration
+ - Secret Leakage Detection
+ - Secret Redaction
+ - Secret Permission Management
+ - Production Secret Isolation
+ - No Hardcoded Credentials
+ - No Secrets in Logs
+ - No Secrets in Error Responses
+ - No Secrets in Build Artifacts
+ - No Secrets in Public Files
+ - No Secrets in Git Repositories
+ - No Secrets in Client-Side Bundles
+
+//Secret Protection:
+ - Never hardcode API keys, JWT secrets, service-role keys, or DB passwords in code, git repos, logs, error responses, or client bundles; keep `.env` strictly in `.gitignore`.
+
+//SERVER CONFIGURATION SECURITY
+ - Secure Server Defaults
+ - Production Configuration Validation
+ - Development and Production Isolation
+ - Debug Mode Restrictions
+ - Directory Listing Restrictions
+ - Unnecessary Service Disabling
+ - Unnecessary Module Disabling
+ - Unnecessary Endpoint Disabling
+ - Unnecessary Permission Removal
+ - Default Credential Removal
+ - Configuration File Protection
+ - Configuration Integrity Validation
+ - Secure Error Page Configuration
+ - Secure Temporary Directory Configuration
+ - Secure File Permission Configuration
+ - Secure Process Permission Configuration
+ - Server Banner Restriction
+ - Server Status Endpoint Protection
+ - Administrative Panel Protection
+ - Management Interface Restrictions
+
+//Secure Defaults:
+ - Separate dev/staging/prod configs cleanly, disable unused modules/admin endpoints, restrict file permissions (`chmod 600` for secrets), and hide server version fingerprints.
+
+//SERVER DEPENDENCY SECURITY
+ - Dependency Security Standard
+ - Dependency Vulnerability Scanning
+ - Dependency Version Validation
+ - Dependency Update Management
+ - Dependency Patch Management
+ - Dependency Lockfile Enforcement
+ - Dependency Integrity Verification
+ - Package Signature Verification
+ - Software Supply Chain Security
+ - Malicious Package Detection
+ - Dependency Confusion Prevention
+ - Typosquatting Prevention
+ - Transitive Dependency Auditing
+ - Unused Dependency Removal
+ - Abandoned Package Detection
+ - Unmaintained Dependency Detection
+ - License Compliance Verification
+ - Runtime Dependency Restrictions
+ - Development Dependency Isolation
+ - Secure Package Installation
+ - No Unverified Dependencies
+ - No Unnecessary Runtime Packages
+
+//Supply Chain Safety:
+ - Commit lockfiles (`package-lock.json`), audit regularly (`npm audit` / `pip-audit`), remove unused packages, and avoid installing unverified typosquatted dependencies.
+
+//SERVER MEMORY & RESOURCE SECURITY
+ - Memory Usage Restrictions
+ - Memory Leak Prevention
+ - Memory Exhaustion Prevention
+ - CPU Usage Restrictions
+ - CPU Exhaustion Prevention
+ - Disk Usage Restrictions
+ - Disk Exhaustion Prevention
+ - File Descriptor Restrictions
+ - Connection Limit Enforcement
+ - Request Queue Limits
+ - Worker Thread Restrictions
+ - Process Count Restrictions
+ - Payload Size Restrictions
+ - Execution Time Restrictions
+ - Recursion Depth Restrictions
+ - Background Task Limits
+ - Resource Quota Enforcement
+ - Resource Consumption Monitoring
+ - Denial-of-Service Prevention
+ - Regular Expression Denial of Service Prevention
+ - Unbounded Loop Prevention
+ - Unbounded Query Prevention
+ - Unbounded File Processing Prevention
+
+//Resource Bounds:
+ - Always paginate database queries (`LIMIT`/`OFFSET` or cursor), cap upload/body sizes, limit recursion depth, and bound concurrent worker queues.
+
+//SERVER ERROR & EXCEPTION SECURITY
+ - Secure Error Handling
+ - Global Exception Handling
+ - Unhandled Exception Protection
+ - Unhandled Promise Rejection Handling
+ - Internal Error Sanitization
+ - Database Error Sanitization
+ - API Error Sanitization
+ - File System Error Sanitization
+ - Authentication Error Sanitization
+ - Authorization Error Sanitization
+ - Secure Fallback Responses
+ - Error Logging Restrictions
+ - Stack Trace Exposure Prevention
+ - Debug Information Exposure Prevention
+ - Internal Path Exposure Prevention
+ - Environment Detail Exposure Prevention
+ - Credential Exposure Prevention
+ - Secure Process Recovery
+ - Fail-Secure Error Handling
+ - No Sensitive Information in Error Responses
+
+//Error Sanitization:
+ - Return clean generic messages (`"Something went wrong"`, `"Unauthorized"`, `"Invalid input"`) + opaque request ID to clients while logging redacted details strictly server-side.
+
+//SERVER LOGGING & AUDITING
+ - Secure Server Logging
+ - Authentication Event Logging
+ - Authorization Event Logging
+ - Administrative Action Logging
+ - Privilege Change Logging
+ - Configuration Change Logging
+ - Server Access Logging
+ - API Request Logging
+ - Suspicious Activity Logging
+ - Failed Login Monitoring
+ - Unusual Traffic Monitoring
+ - Resource Usage Monitoring
+ - Process Activity Monitoring
+ - Security Event Monitoring
+ - Log Access Restrictions
+ - Log Integrity Protection
+ - Log Retention Management
+ - Log Rotation
+ - Log Storage Protection
+ - Audit Trail Management
+ - Sensitive Data Redaction
+ - Password Redaction
+ - Token Redaction
+ - API Key Redaction
+ - No Credentials in Logs
+ - No Unnecessary Personal Data in Logs
+
+//Audit Logging & Redaction:
+ - Log auth events, admin actions, and permission failures with timestamps and request IDs; automatically scrub passwords, JWTs, cookies, and API keys before writing logs.
+
+//SERVER BACKUP & RECOVERY SECURITY
+ - Secure Backup Management
+ - Backup Encryption
+ - Backup Access Restrictions
+ - Backup Integrity Verification
+ - Backup Retention Management
+ - Backup Rotation
+ - Backup Restoration Testing
+ - Disaster Recovery Planning
+ - Recovery Point Objective Definition
+ - Recovery Time Objective Definition
+ - Server Configuration Backup
+ - Database Backup Protection
+ - Secret Backup Protection
+ - Backup Isolation
+ - Ransomware Protection
+ - Unauthorized Backup Access Prevention
+ - Secure Data Restoration
+ - Backup Deletion Security
+ - Recovery Procedure Documentation
+
+//Backup Security:
+ - Encrypt backups at rest, restrict access tightly, isolate from live write access, and periodically test restoration to verify integrity.
+
+//SERVER UPDATE & PATCH SECURITY
+ - Server Patch Management
+ - Operating System Updates
+ - Runtime Security Updates
+ - Framework Security Updates
+ - Dependency Security Updates
+ - Web Server Updates
+ - Security Patch Verification
+ - Vulnerability Remediation
+ - Critical Patch Prioritization
+ - Unsupported Software Detection
+ - End-of-Life Software Detection
+ - Update Integrity Verification
+ - Secure Update Installation
+ - Update Rollback Planning
+ - Server Version Monitoring
+ - Security Advisory Monitoring
+ - No Unpatched Critical Vulnerabilities
+ - No Unsupported Production Runtime
+
+//Patch Management:
+ - Stay on supported LTS runtimes, prioritize critical CVE patches promptly, verify integrity, and keep clean rollback steps ready.
+
+//SERVER CONTAINER SECURITY
+ - Container Security Standard
+ - Container Image Scanning
+ - Container Image Integrity Verification
+ - Minimal Base Image Usage
+ - Trusted Base Image Usage
+ - Container User Restrictions
+ - Non-Root Container Execution
+ - Container Capability Restrictions
+ - Container Resource Limits
+ - Container Network Isolation
+ - Container Filesystem Restrictions
+ - Read-Only Filesystem Where Appropriate
+ - Secret Mount Restrictions
+ - Container Runtime Monitoring
+ - Container Escape Prevention
+ - Container Privilege Escalation Prevention
+ - Container Patch Management
+ - Container Registry Access Control
+ - Container Image Version Pinning
+ - No Privileged Containers Without Justification
+
+//Container Hardening:
+ - Use minimal pinned base images (e.g., Alpine), drop privileges to a non-root `USER`, avoid `--privileged`, and cap container memory/CPU.
+
+//SERVER DEPLOYMENT SECURITY
+ - Secure Deployment Pipeline
+ - Deployment Access Control
+ - Deployment Authentication
+ - Deployment Authorization
+ - Build Artifact Verification
+ - Deployment Integrity Verification
+ - Production Environment Isolation
+ - Production Secret Injection
+ - Deployment Approval Restrictions
+ - Secure Rollback Procedures
+ - Deployment Audit Logging
+ - Release Integrity Verification
+ - Infrastructure Configuration Validation
+ - Post-Deployment Security Testing
+ - Production Debug Mode Verification
+ - No Unverified Production Artifacts
+ - No Development Credentials in Production
+
+//Deployment Safety:
+ - Inject production secrets at runtime/platform level (never baked into images), verify builds before promotion, and confirm debug mode is off post-deploy.
+
+//SERVER AVAILABILITY & RESILIENCE
+ - Server Availability Monitoring
+ - Health Check Protection
+ - Readiness Check Protection
+ - Liveness Check Protection
+ - Graceful Shutdown
+ - Graceful Restart
+ - Service Recovery
+ - Process Restart Policies
+ - Request Timeout Enforcement
+ - Connection Timeout Enforcement
+ - Retry Limits
+ - Exponential Backoff
+ - Circuit Breaker Implementation
+ - Queue Overflow Protection
+ - Traffic Spike Protection
+ - Load Management
+ - Failover Planning
+ - Resource Exhaustion Prevention
+ - Denial-of-Service Mitigation
+ - Dependency Failure Handling
+ - Secure Maintenance Mode
+ - Controlled Service Degradation
+
+//Resilience Controls:
+ - Keep health endpoints lightweight and free of internal secrets; enforce timeouts, bounded retries with exponential backoff, and graceful degradation when dependencies stall.
+
+//SERVER MONITORING & INCIDENT RESPONSE
+ - Server Security Monitoring
+ - Intrusion Detection
+ - Suspicious Process Detection
+ - Unauthorized Access Detection
+ - Configuration Drift Detection
+ - File Integrity Monitoring
+ - Malware Detection
+ - Vulnerability Monitoring
+ - Security Alert Management
+ - Incident Response Plan
+ - Security Incident Classification
+ - Credential Compromise Response
+ - Server Compromise Response
+ - Unauthorized Access Investigation
+ - Evidence Preservation
+ - Security Log Review
+ - Secret Rotation During Incidents
+ - Compromised Session Revocation
+ - Service Isolation During Incidents
+ - Recovery Verification
+ - Post-Incident Security Review
+
+//Incident Response:
+ - On suspected breach: isolate affected service, revoke active sessions, rotate compromised secrets immediately, preserve logs, verify clean state, and patch root cause.
+
+//SERVER SECURITY TESTING
+ - Server Security Testing
+ - Server Configuration Auditing
+ - Server Permission Auditing
+ - Server Authentication Testing
+ - Server Authorization Testing
+ - Privilege Escalation Testing
+ - Network Exposure Testing
+ - Port Scanning
+ - Vulnerability Scanning
+ - Dependency Vulnerability Scanning
+ - Static Application Security Testing
+ - Dynamic Application Security Testing
+ - Runtime Security Testing
+ - Penetration Testing
+ - API Security Testing
+ - File System Security Testing
+ - Session Security Testing
+ - Resource Exhaustion Testing
+ - Denial-of-Service Resilience Testing
+ - Backup Restoration Testing
+ - Security Regression Testing
+ - Production Security Verification
+
+//Security Verification:
+ - Explicitly test unauthenticated access, cross-user resource tampering (IDOR), malformed payloads, missing env vars, and oversized uploads before shipping.
+
+//SERVER SECURITY QUALITY GATE
+ - Never Run Untrusted Code on the Server
+ - Never Execute Unvalidated Shell Commands
+ - Never Trust Client-Supplied Permissions
+ - Never Expose Private Server Files
+ - Never Expose Internal Server Paths
+ - Never Expose Stack Traces in Production
+ - Never Expose Server Credentials
+ - Never Store Plaintext Passwords
+ - Never Run Unnecessary Processes as Root
+ - Never Allow Unrestricted File System Access
+ - Never Allow Unrestricted Network Access
+ - Never Allow Unrestricted Resource Consumption
+ - Never Allow Unauthenticated Sensitive Operations
+ - Never Allow Unauthorized Administrative Actions
+ - Never Disable Security Controls to Fix Errors
+ - Never Ignore Critical Security Vulnerabilities
+ - Never Use Unverified Dependencies
+ - Never Deploy Unverified Build Artifacts
+ - Never Expose Development Configuration in Production
+ - Never Trust Internal Network Location Alone
+ - Always Enforce Server-Side Authorization
+ - Always Validate Incoming Requests
+ - Always Sanitize Sensitive Error Responses
+ - Always Restrict Server Permissions
+ - Always Protect Server Secrets
+ - Always Enforce Secure Connections
+ - Always Monitor Suspicious Activity
+ - Always Apply Security Patches
+ - Always Audit Server Dependencies
+ - Always Test Backup Restoration
+ - Always Verify Production Configuration
+ - Always Perform a Final Server Security Audit
+

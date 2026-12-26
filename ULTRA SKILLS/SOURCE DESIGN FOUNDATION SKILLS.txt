@@ -1,0 +1,471 @@
+//RULES — FILE 2 (DESIGN, ANIMATION, MOTION & INTERACTIVITY)
+ - Select With Restraint (Never Stack Everything)
+ - Match the Project's Brand & Purpose
+ - GPU-Only Motion Discipline
+ - Respect Reduced Motion Always
+ - Mobile-First Performance (360px+)
+ - Zero AI-Slop Visuals
+ - One Cohesive Motion Language
+ - Purposeful Micro-Interactions Only
+ - Scope Hover to Pointer Devices
+ - Preserve Accessibility & Readability
+ - Zero Layout Shift & Zero Dead Controls
+ - Reference Only — File 1 Always Overrides
+
+//Select With Restraint (Never Stack Everything):
+ - Pull only the specific design elements, animations, motion types, and interactions that directly improve usability or visual clarity.
+ - Never cram multiple flashy effects onto one card, section, or page—calm restraint always looks more expensive than clutter.
+
+//Match the Project's Brand & Purpose:
+ - Admin dashboards, POS tools, and utilities: crisp, fast, minimal motion (`120ms–180ms`), solid surfaces, high contrast.
+ - Portfolios, landing pages, and editorial sites: refined pacing (`240ms–400ms`), intentional typography, restrained scroll reveals.
+ - Consumer/marketplace apps: snappy tactile feedback (`150ms–220ms`), smooth drawers/tabs, instant state confirmation.
+
+//GPU-Only Motion Discipline:
+ - Animate exclusively `transform` and `opacity` (and lightweight `clip-path` only when genuinely needed).
+ - Never animate `width`, `height`, `top`, `left`, `margin`, or heavy `box-shadow` loops that trigger layout thrashing or mobile frame drops.
+
+//Respect Reduced Motion Always:
+ - Wrap non-essential transitions and scroll animations inside `@media (prefers-reduced-motion: reduce)`.
+ - Ensure every interface remains 100% readable and functional even when all motion is disabled.
+
+//Mobile-First Performance (360px+):
+ - Design, size, and test motion and interactivity on small mobile viewports first (`360px` width, `44x44px` touch targets, `16px` minimum input font size).
+ - Never rely on heavy continuous canvas/WebGL/particle loops that drain phone batteries or stutter in mobile browsers.
+
+//Zero AI-Slop Visuals:
+ - Ban default purple-blue gradients, glowing neon orbs, glassmorphism spam, rainbow buttons, fake traffic-light dots, and cookie-cutter 3-column icon rows.
+ - Favor solid honest surfaces, hairline borders, disciplined spacing, and authentic typography pairings.
+
+//One Cohesive Motion Language:
+ - Reuse shared timing curves (e.g., entrance `cubic-bezier(0.2, 0.8, 0.2, 1)`, exit `cubic-bezier(0.4, 0, 1, 1)`) and consistent travel distances (`8px–12px`) across the entire app.
+ - Always make exit animations noticeably faster (`120ms–160ms`) than entrance animations (`180ms–260ms`).
+
+//Purposeful Micro-Interactions Only:
+ - Every animation must communicate feedback, hierarchy, spatial direction, or loading status—never animate just to prove it can move.
+ - Stop looping indicators the moment loading finishes or when scrolled offscreen.
+
+//Scope Hover to Pointer Devices:
+ - Wrap hover lift, underline, and image-zoom effects inside `@media (hover: hover)` so touch taps never get stuck in phantom hover states.
+
+//Preserve Accessibility & Readability:
+ - Never sacrifice color contrast, keyboard navigation, visible `:focus-visible` rings, screen reader labels, or readable line length for visual style.
+ - Never block core reading behind slow typewriter effects or permanently hide sections at `opacity: 0`.
+
+//Zero Layout Shift & Zero Dead Controls:
+ - Lock aspect ratios on images/media, match skeleton loader dimensions to real content, and avoid jumping elements on hover or load.
+ - Every interactive element must respond visibly and execute a real action (or display a clear disabled state).
+
+//Reference Only — File 1 Always Overrides:
+ - This file is a creative toolbox, never a mandatory checklist.
+ - Whenever a visual or motion idea conflicts with File 1's security rules, terminal workflow, truncation prevention, or user-approved add-ons, File 1 wins immediately.
+
+
+//GOAL
+ - Help Claude consistently craft clean, distinct, and genuinely engaging frontend interfaces that look engineered by a senior product designer—not generated from a generic AI template.
+ - Keep every design, animation, motion, and interaction choice purposeful: fast on mobile (`360px`+), accessible, GPU-smooth (`transform` and `opacity`), and proportional to the app's real brand and user flow.
+ - Eliminate boring, stiff, or lifeless screens through restrained, tactile micro-interactions and cohesive visual hierarchy without sacrificing speed, readability, or usability.
+ - Maintain a reusable, scalable reference foundation that complements File 1's mandatory security, coding workflow, anti-AI-slop, and truncation-prevention rules.
+
+//PURPOSE
+ - Serve as a comprehensive, real-world visual, motion, and interactivity reference library so frontend interfaces feel alive, intentional, cohesive, and human-crafted—never flat, boring, robotic, or AI-slop.
+ - Give Claude a broad vocabulary of design elements, animation types, motion behaviors, and interaction patterns to pull from selectively based on what fits each project's real purpose, brand tone, and target device.
+ - Bridge the gap between clean utility and engaging polish: fast load times, 60fps mobile responsiveness (360px+), crisp micro-interactions, and purposeful motion without visual clutter or gimmicks.
+ - Prevent repetitive "template" output by encouraging varied layouts, grounded color systems, disciplined typography, and natural physical movement tailored to the specific app being built.
+
+//NOTICE — REFERENCE USAGE ONLY (NOT MANDATORY)
+ - Treat File 2 (Design Elements, Animation Types, Motion Types, and Interactivity Types) strictly as a **reference catalog and creative toolbox**, not a mandatory checklist.
+ - Never force every element, animation, motion, or interaction into a single project.
+ - Select **only** the specific patterns that genuinely fit the project's purpose, brand tone, screen size, and user flow.
+ - Prioritize simplicity, speed, clarity, and real-world polish over stacking unnecessary effects.
+ - Security rules, terminal workflow rules, truncation prevention, and anti-AI-slop standards remain **mandatory**; items in this reference catalog are **optional** and chosen with judgment.
+ - When unsure, choose fewer, sharper, well-executed interactions over busy or bloated ones.
+
+//TYPOGRAPHY
+ - Font Family
+ - Font Size
+ - Font Weight
+ - Font Style
+ - Font Width
+ - Font Height
+ - Font Color
+ - Font Opacity
+ - Font Alignment
+ - Font Decoration
+ - Font Transformation
+ - Font Variant
+ - Font Stretch
+ - Font Kerning
+ - Font Smoothing
+ - Font Rendering
+ - Font Feature Settings
+ - Font Variation Settings
+ - Line Height
+ - Letter Spacing
+ - Word Spacing
+ - Text Indentation
+ - Text Wrapping
+ - Text Overflow
+ - Text Alignment
+ - Text Justification
+ - Text Direction
+ - Text Orientation
+ - Text Shadow
+ - Text Stroke
+ - Text Fill
+ - Text Emphasis
+ - Text Underline
+ - Text Overline
+ - Text Strikethrough
+ - Text Decoration Thickness
+ - Text Decoration Style
+ - Text Decoration Color
+ - Text Decoration Offset
+ - Text Transform
+ - Text Clamping
+ - Text Ellipsis
+ - Text Selection
+ - Text Highlighting
+ - Text Rendering
+ - Text Balance
+ - Text Pretty Wrapping
+ - Hyphenation
+ - Word Breaking
+ - Whitespace Handling
+ - Tabular Numerals (prices, tables, counters, timers)
+ - Optical Sizing
+ - Hanging Punctuation
+ - Drop Caps (editorial only)
+ - Small Caps (restrained legal/meta only)
+ - Baseline Grid Alignment
+ - Modular Type Scale (12, 13, 14, 15, 16, 18, 20, 24, 32, 40, 48px)
+
+//FONT CATEGORIES & AUTHENTIC PAIRINGS
+ - Sans Serif
+ - Serif
+ - Monospace
+ - Display
+ - Handwriting
+ - Script
+ - Slab Serif
+ - Geometric Sans
+ - Humanist Sans
+ - Grotesque Sans
+ - Neo-Grotesque Sans
+ - Variable Fonts
+ - Web Fonts
+ - System Fonts
+ - Custom Fonts
+ - Icon Fonts
+ - Font Fallbacks
+ - Font Pairing
+ - Font Hierarchy
+ - Font Loading
+ - Font Subsetting
+ - Clean Utility Pairing: Inter + JetBrains Mono (IDs/code/prices)
+ - Modern Product Pairing: Geist + Geist Mono
+ - Crisp SaaS Pairing: Plus Jakarta Sans + Inter
+ - Editorial Pairing: Newsreader / Source Serif 4 + Inter (articles/blogs only)
+ - Minimalist Commerce Pairing: DM Sans / Manrope + tabular-nums
+ - Native Zero-Latency Stack: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif
+ - Avoid Overused AI Defaults: never slap Instrument Serif on utilitarian dashboards or mix 3+ fonts
+
+//COLOR & SURFACE SYSTEMS
+ - Primary Color
+ - Secondary Color
+ - Tertiary Color
+ - Accent Color
+ - Neutral Color
+ - Background Color
+ - Surface Color
+ - Foreground Color
+ - Text Color
+ - Heading Color
+ - Muted Text Color
+ - Border Color
+ - Outline Color
+ - Shadow Color
+ - Icon Color
+ - Link Color
+ - Hover Color
+ - Active Color
+ - Focus Color
+ - Selected Color
+ - Disabled Color
+ - Success Color
+ - Warning Color
+ - Error Color
+ - Information Color
+ - Gradient Color
+ - Transparent Color
+ - Color Opacity
+ - Color Contrast
+ - Color Harmony
+ - Color Temperature
+ - Color Saturation
+ - Color Brightness
+ - Color Tint
+ - Color Shade
+ - Color Tone
+ - Color Mixing
+ - Color Interpolation
+ - Color Palette
+ - Color Tokens
+ - Semantic Colors
+ - Dark Mode Colors
+ - Light Mode Colors
+ - Authentic Palette Archetype (Clean White + Blue): #FFFFFF canvas, #F8FAFC surface, #E2E8F0 border, #0F172A ink, #475569 muted, #2563EB accent
+ - Authentic Palette Archetype (Warm Minimal): #FAF9F6 canvas, #FFFFFF card, #E7E5E4 border, #1C1917 ink, #57534E muted, #0F766E accent
+ - Authentic Palette Archetype (Crisp Slate Admin): #F1F5F9 canvas, #FFFFFF panel, #CBD5E1 input border, #0F172A ink, #64748B muted, #1D4ED8 accent
+ - Authentic Palette Archetype (True Dark Utility): #090D16 canvas, #0F172A surface, #1E293B border, #F8FAFC ink, #94A3B8 muted, #3B82F6 accent
+ - Authentic Semantic Pairs: Success (#ECFDF5/#065F46), Warning (#FFFBEB/#92400E), Error (#FEF2F2/#991B1B), Info (#EFF6FF/#1E40AF)
+ - 60-30-10 Rule: 60% neutral canvas, 30% structural ink/surfaces/borders, 10% primary accent
+ - Zero AI Slop Color: ban neon purple-indigo gradients, cyan-magenta glows, rainbow buttons, and murky stacked opacities
+
+//BACKGROUND
+ - Background Color
+ - Background Image
+ - Background Gradient
+ - Linear Gradient
+ - Radial Gradient
+ - Conic Gradient
+ - Mesh Gradient
+ - Gradient Overlay
+ - Background Size
+ - Background Position
+ - Background Repeat
+ - Background Attachment
+ - Background Clip
+ - Background Origin
+ - Background Blend Mode
+ - Background Opacity
+ - Background Pattern
+ - Background Texture
+ - Background Noise
+ - Background Blur
+ - Background Mask
+ - Background Shape
+ - Background Decoration
+ - Background Layering
+ - Background Image Overlay
+ - Background Transition
+ - Solid Flat Canvas (preferred default for trust & clarity)
+ - Subtle Tonal Band Shift (#FFFFFF alternating with #F8FAFC)
+ - Restrained Hairline Grid Pattern (very low opacity, technical docs/tools only)
+ - Clean Image Scrim (linear-gradient transparent to rgba(15,23,42,0.7) for white text over photos)
+
+//SPACING
+ - Margin
+ - Margin Top
+ - Margin Right
+ - Margin Bottom
+ - Margin Left
+ - Padding
+ - Padding Top
+ - Padding Right
+ - Padding Bottom
+ - Padding Left
+ - Gap
+ - Row Gap
+ - Column Gap
+ - Element Spacing
+ - Section Spacing
+ - Content Spacing
+ - Text Spacing
+ - Component Spacing
+ - Layout Spacing
+ - Inline Spacing
+ - Block Spacing
+ - Negative Margin
+ - Auto Margin
+ - Safe Area Spacing
+ - Responsive Spacing
+ - Spacing Scale (4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96px)
+ - Spacing Tokens
+ - Internal vs External Proximity (inner gap always visibly smaller than outer section gap)
+ - Mobile Gutter Standard (16px side padding on 360px phones)
+ - Section Rhythm Standard (48px–64px vertical spacing mobile; 72px–96px desktop)
+
+//SIZING & DIMENSIONS
+ - Width
+ - Height
+ - Min Width
+ - Max Width
+ - Min Height
+ - Max Height
+ - Fixed Width
+ - Fixed Height
+ - Fluid Width
+ - Fluid Height
+ - Auto Width
+ - Auto Height
+ - Fit Content
+ - Min Content
+ - Max Content
+ - Aspect Ratio
+ - Viewport Width
+ - Viewport Height
+ - Container Width
+ - Content Width
+ - Content Height
+ - Element Size
+ - Icon Size
+ - Font Size
+ - Border Width
+ - Outline Width
+ - Shadow Size
+ - Responsive Sizing
+ - Intrinsic Sizing
+ - Dynamic Sizing
+ - Relative Sizing
+ - Absolute Sizing
+ - Sizing Constraints
+ - Touch Target Minimum (44x44px clickable area on mobile)
+ - Reading Column Cap (60ch–70ch max-width)
+ - App Shell Cap (1280px–1440px max-width)
+ - Sidebar Width Standard (240px–260px desktop)
+ - Input & Button Heights (36px compact, 40px standard, 44px touch-friendly)
+
+//BORDERS & OUTLINES
+ - Border
+ - Border Width
+ - Border Style
+ - Border Color
+ - Border Opacity
+ - Border Radius
+ - Border Top
+ - Border Right
+ - Border Bottom
+ - Border Left
+ - Border Top Left Radius
+ - Border Top Right Radius
+ - Border Bottom Left Radius
+ - Border Bottom Right Radius
+ - Outline
+ - Outline Width
+ - Outline Style
+ - Outline Color
+ - Outline Offset
+ - Focus Outline
+ - Inner Border
+ - Outer Border
+ - Double Border
+ - Dashed Border
+ - Dotted Border
+ - Gradient Border
+ - Transparent Border
+ - Divider Line
+ - Separator Line
+ - Border Image
+ - Border Collapse
+ - Border Spacing
+ - Hairline Card Border (1px solid #E2E8F0)
+ - Input Border Progression (default #CBD5E1 -> hover #94A3B8 -> focus #2563EB)
+ - Radius Nesting Formula (outer_radius = inner_radius + padding)
+ - Disciplined Radius Scale (4px micro, 6px input/button, 8px–12px card/modal, 9999px true pills/avatars only)
+
+//SHADOWS & DEPTH
+ - Box Shadow
+ - Text Shadow
+ - Drop Shadow
+ - Inner Shadow
+ - Outer Shadow
+ - Ambient Shadow
+ - Contact Shadow
+ - Layered Shadow
+ - Soft Shadow
+ - Hard Shadow
+ - Colored Shadow
+ - Directional Shadow
+ - Shadow Blur
+ - Shadow Spread
+ - Shadow Offset X
+ - Shadow Offset Y
+ - Shadow Opacity
+ - Elevation
+ - Surface Elevation
+ - Depth
+ - Z-Index
+ - Stacking Context
+ - Layer Order
+ - Depth Perception
+ - Level 0 (flat canvas, no shadow)
+ - Level 1 (border hairline only for standard cards)
+ - Level 2 (subtle popover/dropdown: 0 4px 12px rgba(15,23,42,0.08))
+ - Level 3 (modal/dialog: 0 16px 40px rgba(15,23,42,0.14))
+ - Z-Index Scale (base 0, sticky 10, header 20, dropdown 30, overlay 40, modal 50, toast 60)
+
+//OPACITY & TRANSPARENCY
+ - Element Opacity
+ - Background Opacity
+ - Text Opacity
+ - Border Opacity
+ - Shadow Opacity
+ - Image Opacity
+ - Overlay Opacity
+ - Gradient Opacity
+ - Transparency
+ - Transparent Surfaces
+ - Semi-Transparent Surfaces
+ - Alpha Channel
+ - Alpha Blending
+ - Color Alpha
+ - Opacity Transition
+ - Modal Backdrop Scrim (rgba(15,23,42,0.45))
+ - Disabled Control Opacity (0.5)
+ - Subtle Hover Wash (rgba(15,23,42,0.04))
+
+//LAYOUT, POSITIONING & REAL-WORLD PAGE STRUCTURES
+ - Display
+ - Position
+ - Static Position
+ - Relative Position
+ - Absolute Position
+ - Fixed Position
+ - Sticky Position
+ - Top
+ - Right
+ - Bottom
+ - Left
+ - Inset
+ - Z-Index
+ - Flexbox
+ - Grid
+ - Inline Layout
+ - Block Layout
+ - Inline Block
+ - Table Layout
+ - Multi-Column Layout
+ - Float
+ - Clear
+ - Alignment
+ - Justification
+ - Flex Direction
+ - Flex Wrap
+ - Flex Grow
+ - Flex Shrink
+ - Flex Basis
+ - Grid Template Columns
+ - Grid Template Rows
+ - Grid Auto Flow
+ - Grid Gap
+ - Grid Area
+ - Grid Column
+ - Grid Row
+ - Overflow
+ - Overflow X
+ - Overflow Y
+ - Object Fit
+ - Object Position
+ - Isolation
+ - Containment
+ - Sticky Top Header + Clean Main Content + Minimal Footer
+ - Fixed Left Sidebar + Top Utility Bar + Workspace Grid (admin/dashboard)
+ - Mobile Bottom Tab Bar (max 5 items) + Slide-Over Drawer
+ - Filter Sidebar + Sortable Responsive Product Grid (commerce/catalog)
+ - Centered Single-Column Focused Flow (auth, checkout, settings)
+ - Split Detail View (media left, details/CTA right; stacks cleanly on mobile)
+ - Clean Data Table with Horizontal Scroll Wrapper + Sticky Action Column
+ - Master-Detail Inbox/List View (list left, active record right)
+ - Avoid Cookie-Cutter AI Cadence: never repeat the exact same 3-column icon-box row down every section
+

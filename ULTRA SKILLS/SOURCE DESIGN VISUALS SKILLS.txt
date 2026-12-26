@@ -1,0 +1,449 @@
+//SHAPES & GEOMETRY
+ - Rectangle
+ - Square
+ - Circle
+ - Ellipse
+ - Rounded Rectangle
+ - Pill Shape
+ - Capsule Shape
+ - Triangle
+ - Polygon
+ - Trapezoid
+ - Parallelogram
+ - Diamond
+ - Custom Shape
+ - Blob Shape
+ - Organic Shape
+ - Abstract Shape
+ - Clipped Shape
+ - Masked Shape
+ - CSS Clip Path
+ - Border Radius Shape
+ - Squircle Shape
+ - Superellipse
+ - Shape Outline
+ - Shape Fill
+ - Shape Rotation
+ - Shape Scaling
+ - Shape Transformation
+ - Functional Restraint: skip decorative abstract blobs and fake squircle overkill
+
+//ICONOGRAPHY
+ - Icon Style
+ - Icon Family
+ - Icon Size
+ - Icon Color
+ - Icon Weight
+ - Icon Stroke Width
+ - Icon Fill
+ - Icon Opacity
+ - Icon Alignment
+ - Icon Spacing
+ - Icon Padding
+ - Icon Background
+ - Icon Container
+ - Icon Shape
+ - Icon Rotation
+ - Icon Scaling
+ - Icon Animation
+ - Icon Hover State
+ - Icon Active State
+ - Icon Disabled State
+ - Icon Consistency
+ - Icon Optical Alignment
+ - Single Library Lock (Lucide icons, stroke-width 1.5px–1.75px, sizes 16px/18px/20px/24px)
+ - Zero Emoji-as-UI-Icon Spam
+
+//IMAGES & VISUAL ASSETS
+ - Image Size
+ - Image Width
+ - Image Height
+ - Image Ratio
+ - Image Resolution
+ - Image Quality
+ - Image Cropping
+ - Image Scaling
+ - Image Position
+ - Image Alignment
+ - Image Fitting
+ - Image Masking
+ - Image Clipping
+ - Image Border
+ - Image Radius
+ - Image Shadow
+ - Image Overlay
+ - Image Opacity
+ - Image Filter
+ - Image Blur
+ - Image Brightness
+ - Image Contrast
+ - Image Saturation
+ - Image Grayscale
+ - Image Sepia
+ - Image Colorization
+ - Image Duotone
+ - Image Blend Mode
+ - Image Loading
+ - Image Placeholder
+ - Image Optimization
+ - Image Responsiveness
+ - Uniform Aspect Ratio Locks (aspect-square products, aspect-video media, aspect-[4/3] cards)
+ - Smart Focal Framing (object-cover object-top for portraits, object-center for products)
+ - Graceful Error Fallback (clean initial avatar or muted neutral frame on broken image)
+
+//VISUAL EFFECTS
+ - Blur
+ - Backdrop Blur
+ - Backdrop Filter
+ - Brightness
+ - Contrast
+ - Saturation
+ - Grayscale
+ - Sepia
+ - Hue Rotation
+ - Invert
+ - Opacity
+ - Drop Shadow
+ - Color Overlay
+ - Gradient Overlay
+ - Noise Overlay
+ - Grain Effect
+ - Frosted Glass
+ - Glassmorphism
+ - Neumorphism
+ - Skeuomorphism
+ - Transparency Effect
+ - Glow Effect
+ - Bloom Effect
+ - Reflection
+ - Refraction
+ - Masking
+ - Clipping
+ - Blend Modes
+ - Mix Blend Mode
+ - Background Blend Mode
+ - Filter Effects
+ - Layer Effects
+ - Restraint Rule: keep blur strictly for functional sticky headers/modal backdrops; ban glowing neon halos
+
+//ALIGNMENT & DISTRIBUTION
+ - Horizontal Alignment
+ - Vertical Alignment
+ - Center Alignment
+ - Left Alignment
+ - Right Alignment
+ - Top Alignment
+ - Bottom Alignment
+ - Text Alignment
+ - Baseline Alignment
+ - Optical Alignment
+ - Edge Alignment
+ - Center Distribution
+ - Space Between
+ - Space Around
+ - Space Evenly
+ - Equal Distribution
+ - Grid Alignment
+ - Flex Alignment
+ - Content Alignment
+ - Self Alignment
+ - Cross-Axis Alignment
+ - Main-Axis Alignment
+ - Card Bottom Parity (flex flex-col h-full + mt-auto on CTAs)
+ - Right-Aligned Numeric Columns (prices, totals, quantities, dates)
+
+//RESPONSIVE DESIGN PROPERTIES
+ - Breakpoints
+ - Mobile Layout
+ - Tablet Layout
+ - Desktop Layout
+ - Large Screen Layout
+ - Fluid Typography
+ - Fluid Spacing
+ - Responsive Width
+ - Responsive Height
+ - Responsive Padding
+ - Responsive Margin
+ - Responsive Grid
+ - Responsive Columns
+ - Responsive Images
+ - Responsive Navigation
+ - Responsive Font Scaling
+ - Container Queries
+ - Media Queries
+ - Viewport Units
+ - Dynamic Viewport Units
+ - Minimum Viewport Units
+ - Maximum Viewport Units
+ - Safe Area Insets
+ - Orientation Handling
+ - Device Pixel Ratio
+ - Content Adaptation
+ - Layout Adaptation
+ - Zero Horizontal Overflow at 360px Mobile
+ - Minimum 16px Input Font Size (stops iOS auto-zoom)
+ - Safe Bottom Padding (clear fixed mobile bottom bars)
+
+//ANIMATION, TRANSITIONS & MOTION CHOREOGRAPHY
+ - Animation Duration
+ - Animation Delay
+ - Animation Timing Function
+ - Animation Direction
+ - Animation Iteration Count
+ - Animation Fill Mode
+ - Animation Play State
+ - Animation Name
+ - Transition Property
+ - Transition Duration
+ - Transition Delay
+ - Transition Timing Function
+ - Transform
+ - Translate
+ - Rotate
+ - Scale
+ - Skew
+ - Transform Origin
+ - Transform Style
+ - Perspective
+ - Backface Visibility
+ - Motion Path
+ - Keyframes
+ - Easing Curve
+ - Spring Motion
+ - Stagger Timing
+ - Reduced Motion
+ - Scroll-Driven Animation
+ - View Transitions
+
+//MOTION TIMING & EASING LIBRARY
+ - Snappy UI Easing: cubic-bezier(0.2, 0.8, 0.2, 1) (entrances, drawers, tabs, dropdowns)
+ - Fast Exit Easing: cubic-bezier(0.4, 0, 1, 1) (always faster than entrance)
+ - Neutral State Easing: ease (color, border, opacity micro-shifts)
+ - Subtle Spring Feel: cubic-bezier(0.16, 1, 0.3, 1) (refined deceleration, zero cartoonish bounce)
+ - Duration Tier 1 (Micro-States): 120ms–150ms (hover border tint, icon swap, active press)
+ - Duration Tier 2 (Controls): 150ms–200ms (toggles, dropdowns, tooltips, tab indicators)
+ - Duration Tier 3 (Overlays): 200ms–260ms (modals, slide-over drawers, toasts)
+ - Duration Tier 4 (Page/Hero): 260ms–400ms (initial view fade-up, never sluggish 1s+ waits)
+ - Stagger Rule: 30ms–50ms step between siblings, capped at 250ms total delay
+
+//PRACTICAL ANIMATION & MICRO-INTERACTION CATALOG
+ - Button Press Feedback: transform: scale(0.98) on :active
+ - Button Loading Swap: locked width + compact inline SVG spinner
+ - Copy-to-Clipboard Confirmation: icon crossfade from Copy to Checkmark (1.5s reset)
+ - Tab Active Indicator: smooth sliding underline or pill background (transform translateX)
+ - Segmented Control Thumb: crisp horizontal slide between options
+ - Toggle Switch Thumb: smooth translateX(18px) + track color transition
+ - Custom Dropdown Menu: opacity 0->1 + translateY(-4px -> 0) + scale(0.98 -> 1)
+ - Accordion / Expandable Row: chevron rotate(180deg) + smooth content reveal
+ - Modal Dialog Entrance: backdrop opacity fade + panel scale(0.96 -> 1) + translateY(8px -> 0)
+ - Mobile Bottom Sheet / Drawer: slide up transform translateY(100% -> 0) with scrim fade
+ - Toast Notification: slide in from top/bottom edge + subtle fade out on dismiss
+ - Skeleton Shimmer Loader: calm horizontal linear-gradient sheen (GPU transform)
+ - Scroll Progress Bar: thin 2px top bar scaled horizontally via scaleX()
+ - Image Hover Zoom: subtle scale(1.03) inside overflow-hidden frame (desktop pointer only)
+ - Card Hover Polish: hairline border darken + faint tonal shift (never violent translateY(-12px) jump)
+ - Password Visibility Toggle: clean icon swap without layout shift
+ - Badge Count Update: tiny brief scale pulse (1 -> 1.12 -> 1) on real cart/notification increment
+ - Form Error Feedback: crisp inline border tint + brief 1-time 4px horizontal shake (optional)
+ - Smooth Focus Ring: instant visible 2px outline transition on keyboard Tab
+ - Exit Before Unmount: animate reverse path faster before removing DOM node
+ - GPU-Only Discipline: animate ONLY transform and opacity (never width, height, top, left, box-shadow loops)
+ - Reduced Motion Safeguard: always respect @media (prefers-reduced-motion: reduce)
+
+//INTERACTION STATES
+ - Default State
+ - Hover State
+ - Focus State
+ - Focus Visible State
+ - Active State
+ - Pressed State
+ - Selected State
+ - Checked State
+ - Disabled State
+ - Read-Only State
+ - Loading State
+ - Error State
+ - Success State
+ - Warning State
+ - Expanded State
+ - Collapsed State
+ - Dragging State
+ - Drag Over State
+ - Visited State
+ - Empty State
+ - Invalid State
+ - Valid State
+ - Required State
+ - Placeholder State
+ - Autofill State
+
+//CURSOR & POINTER
+ - Default Cursor
+ - Pointer Cursor
+ - Text Cursor
+ - Crosshair Cursor
+ - Move Cursor
+ - Grab Cursor
+ - Grabbing Cursor
+ - Not Allowed Cursor
+ - Wait Cursor
+ - Progress Cursor
+ - Resize Cursor
+ - Column Resize Cursor
+ - Row Resize Cursor
+ - Zoom In Cursor
+ - Zoom Out Cursor
+ - Cursor Size
+ - Cursor Color
+ - Pointer Events
+ - Touch Action
+ - User Select
+ - Caret Color
+ - Caret Width
+ - Caret Animation
+
+//SCROLL & OVERFLOW
+ - Scroll Behavior
+ - Scroll Snap
+ - Scroll Snap Type
+ - Scroll Snap Align
+ - Scroll Padding
+ - Scroll Margin
+ - Scrollbar Width
+ - Scrollbar Color
+ - Scrollbar Track
+ - Scrollbar Thumb
+ - Scrollbar Radius
+ - Scrollbar Visibility
+ - Overscroll Behavior
+ - Overflow Behavior
+ - Overflow Clipping
+ - Text Overflow
+ - Content Clipping
+ - Scroll Container
+ - Scroll Direction
+ - Scroll Restoration
+ - Custom Minimal Scrollbar (6px–8px width, subtle slate thumb, transparent track)
+ - Clean Inner Container Containment (overscroll-behavior: contain on modals/drawers)
+
+//DESIGN TOKENS & VARIABLES
+ - Color Tokens
+ - Typography Tokens
+ - Spacing Tokens
+ - Sizing Tokens
+ - Radius Tokens
+ - Shadow Tokens
+ - Border Tokens
+ - Opacity Tokens
+ - Elevation Tokens
+ - Motion Tokens
+ - Breakpoint Tokens
+ - Z-Index Tokens
+ - Component Tokens
+ - Semantic Tokens
+ - Global Variables
+ - CSS Custom Properties
+ - Theme Variables
+ - Light Theme Variables
+ - Dark Theme Variables
+ - Design Token Naming
+ - Design Token Consistency
+
+//THEMING & APPEARANCE
+ - Light Theme
+ - Dark Theme
+ - System Theme
+ - Custom Theme
+ - Theme Switching
+ - Theme Persistence
+ - Theme Variables
+ - Theme Color Palette
+ - Theme Typography
+ - Theme Spacing
+ - Theme Radius
+ - Theme Shadows
+ - Theme Borders
+ - Theme Transitions
+ - Theme Consistency
+ - Theme Contrast
+ - Theme Accessibility
+
+//TEXTURE & PATTERNS
+ - Noise Texture
+ - Grain Texture
+ - Paper Texture
+ - Fabric Texture
+ - Metallic Texture
+ - Glass Texture
+ - Plastic Texture
+ - Concrete Texture
+ - Gradient Mesh
+ - Dot Pattern
+ - Grid Pattern
+ - Line Pattern
+ - Geometric Pattern
+ - Diagonal Pattern
+ - Checkerboard Pattern
+ - Repeating Pattern
+ - SVG Pattern
+ - Pattern Scale
+ - Pattern Density
+ - Pattern Opacity
+ - Pattern Position
+ - Pattern Repetition
+
+//CSS RENDERING & COMPOSITION
+ - Box Model
+ - Box Sizing
+ - Margin Collapse
+ - Stacking Context
+ - Containing Block
+ - Formatting Context
+ - Inline Formatting
+ - Block Formatting
+ - Flex Formatting
+ - Grid Formatting
+ - Paint Order
+ - Compositing
+ - Layer Promotion
+ - Hardware Acceleration
+ - Subpixel Rendering
+ - Pixel Alignment
+ - Anti-Aliasing
+ - Font Rasterization
+ - Image Rendering
+ - Shape Rendering
+ - Overflow Clipping
+ - Rendering Performance
+
+//ACCESSIBILITY & READABILITY
+ - Text Contrast
+ - Color Contrast
+ - Font Legibility
+ - Font Readability
+ - Minimum Text Size
+ - Line Length
+ - Line Height
+ - Paragraph Spacing
+ - Focus Visibility
+ - Focus Contrast
+ - Non-Color Indicators
+ - Readable Text Hierarchy
+ - Scalable Typography
+ - Reduced Motion Support
+ - High Contrast Support
+ - Forced Colors Support
+ - Selection Visibility
+ - Accessible Color Palette
+ - Accessible Interactive States
+ - Responsive Text Scaling
+
+//ANTI-AI SLOP REAL-WORLD CHECKLIST (QUICK VISUAL FILTER)
+ - Real Typography & Tight Display Headings (no generic font soup, no forced Instrument Serif)
+ - Honest Solid Surfaces (no default purple-blue gradients or glowing blurred orbs)
+ - Purposeful Hairline Borders (no box-inside-box-inside-box cages)
+ - Calm Restraint (no floating pill spam, no fake traffic-light dots, no decorative code breadcrumbs)
+ - Grounded Micro-Motion (snappy 120–260ms ease-out GPU transitions, zero bouncing/wobbling/float loops)
+ - Authentic Copy & Data (no buzzwords like "Unleash/Elevate/Seamless", no fake metrics or countdowns)
+ - Mobile-First Craft (clean 360px layout, 44x44px touch targets, zero horizontal overflow)
+

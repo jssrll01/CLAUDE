@@ -1,0 +1,756 @@
+//MOTION DESIGN ANIMATION
+ - Motion Design Standard
+ - Motion Design Architecture
+ - Motion Design Principles
+ - Motion Design Guidelines
+ - Motion Design Language
+ - Motion Design Consistency
+ - Motion Hierarchy
+ - Motion Direction
+ - Motion Composition
+ - Motion Storytelling
+ - Motion Choreography
+ - Motion Rhythm
+ - Motion Flow
+ - Motion Continuity
+ - Motion Timing
+ - Motion Duration
+ - Motion Delay
+ - Motion Speed
+ - Motion Easing
+ - Easing Curves
+ - Cubic Bezier Motion
+ - Spring-Based Motion
+ - Physics-Based Motion
+ - Natural Motion
+ - Organic Motion
+ - Fluid Motion
+ - Dynamic Motion
+ - Responsive Motion
+ - Contextual Motion
+ - Purposeful Motion
+ - Spatial Motion
+ - Dimensional Motion
+ - Layered Motion
+ - Depth-Based Motion
+ - Perspective Motion
+ - Parallax Motion
+ - Camera Movement
+ - Camera Panning
+ - Camera Zooming
+ - Camera Tracking
+ - Camera Rotation
+ - Scene Transitions
+ - Scene Composition
+ - Scene Sequencing
+ - Scene Continuity
+ - Entrance Choreography
+ - Exit Choreography
+ - Transition Choreography
+ - Element Staggering
+ - Sequential Movement
+ - Synchronized Movement
+ - Asynchronous Movement
+ - Overlapping Motion
+ - Anticipation
+ - Follow-Through
+ - Overshoot
+ - Settle Motion
+ - Squash & Stretch
+ - Inertia
+ - Momentum
+ - Acceleration
+ - Deceleration
+ - Motion Blur
+ - Directional Blur
+ - Depth of Field
+ - Focus Transitions
+ - Light Movement
+ - Shadow Movement
+ - Reflection Movement
+ - Gradient Movement
+ - Surface Movement
+ - Background Motion
+ - Ambient Motion
+ - Atmospheric Motion
+ - Environmental Motion
+ - Particle Movement
+ - Particle Systems
+ - Fluid Simulation
+ - Smoke Effects
+ - Liquid Effects
+ - Wave Motion
+ - Ripple Motion
+ - Flow Field Animation
+ - Morphing Motion
+ - Shape Transformation
+ - Path Animation
+ - SVG Path Animation
+ - Mask-Based Motion
+ - Clip-Path Motion
+ - 2D Motion Design
+ - 3D Motion Design
+ - 2.5D Motion Design
+ - Isometric Motion
+ - Typography Motion
+ - Kinetic Typography
+ - Letter Movement
+ - Word Movement
+ - Line Movement
+ - Text Masking
+ - Text Morphing
+ - Text Tracking Animation
+ - Text Reveal Choreography
+ - Logo Motion Design
+ - Logo Reveal
+ - Logo Transformation
+ - Icon Motion Design
+ - Icon Morphing
+ - Button Motion Design
+ - Interactive Motion Design
+ - Micro-Interaction Motion
+ - Hover Motion
+ - Click Motion
+ - Press Motion
+ - Gesture-Based Motion
+ - Scroll-Driven Motion
+ - Cursor-Driven Motion
+ - Magnetic Motion
+ - Drag-Based Motion
+ - Swipe-Based Motion
+ - Navigation Motion
+ - Menu Transition Motion
+ - Page Transition Motion
+ - Route Transition Motion
+ - Layout Transition Motion
+ - Shared Element Motion
+ - Component Transition Motion
+ - Modal Motion
+ - Drawer Motion
+ - Card Motion
+ - Carousel Motion
+ - Dashboard Motion
+ - Data Visualization Motion
+ - Chart Transition Motion
+ - Number Transition Motion
+ - Loading Motion
+ - Progress Motion
+ - Feedback Motion
+ - Success Motion
+ - Error Motion
+ - Notification Motion
+ - Onboarding Motion
+ - Splash Screen Motion
+ - Scroll Reveal Motion
+ - Section Transition Motion
+ - Viewport-Triggered Motion
+ - Continuous Motion
+ - Looping Motion
+ - Interactive 3D Motion
+ - WebGL Motion
+ - Canvas-Based Motion
+ - SVG Motion
+ - CSS Motion Design
+ - JavaScript Motion Design
+ - Timeline-Based Motion
+ - Keyframe-Based Motion
+ - State-Based Motion
+ - Gesture-Based Choreography
+ - Motion Coordination
+ - Motion Sequencing
+ - Motion Synchronization
+ - Motion Interruption
+ - Motion Reversal
+ - Motion State Management
+ - Motion Responsiveness
+ - Motion Adaptation
+ - Motion Accessibility
+ - Reduced Motion Support
+ - Motion Performance
+ - Frame Rate Stability
+ - GPU Acceleration
+ - Render Optimization
+ - Animation Cleanup
+ - Cross-Device Motion Consistency
+ - Cross-Browser Motion Consistency
+ - Motion Design Quality Assurance
+ - Anti-Generic Motion Quality Gate
+ - No Random Movement
+ - No Unnecessary Motion
+ - No Excessive Parallax
+ - No Distracting Motion
+ - No Inconsistent Easing
+ - No Abrupt Motion Changes
+ - No Artificial Movement
+ - No Unnatural Transitions
+ - No Motion Overlap Conflicts
+ - No Performance-Heavy Effects
+ - No Motion-Induced Layout Shifts
+ - Final Motion Design Inspection
+
+//Motion Design Standard: Claude engineers intentional, cinema-grade UI motion
+ - Treat motion as part of the product's physical identity—calm, weighted, precise, and never flashy or gimmicky.
+ - Match the restraint of flagship products (Apple, Linear, Stripe, Framer): every movement communicates meaning, hierarchy, or spatial continuity.
+
+//Motion Design Architecture: Claude builds a centralized, token-driven motion system
+ - Define reusable motion tokens (`--motion-fast`, `--motion-base`, `--motion-slow`, `--ease-out`, `--ease-spring`) in one central stylesheet or config module.
+ - Never hardcode random easing curves or durations independently across components.
+
+//Motion Design Principles: Claude grounds every transition in physical reality
+ - Apply classic motion fundamentals selectively: ease-out deceleration, subtle follow-through, clear spatial origin, and zero abrupt teleportation.
+
+//Motion Design Guidelines: Claude prioritizes speed and clarity over spectacle
+ - Routine UI interactions complete quickly (`120ms–220ms`); expressive hero/scene transitions remain concise (`300ms–550ms`).
+
+//Motion Design Language: Claude speaks one consistent physical dialect everywhere
+ - Choose one dominant feel (e.g., taut precision or smooth damped glide) and apply it uniformly to buttons, modals, drawers, tabs, and views.
+
+//Motion Design Consistency: Claude enforces uniform timing and physics per tier
+ - Identical component types (all modals, all dropdowns, all tooltips) share the exact same curve, origin logic, and duration.
+
+//Motion Hierarchy: Claude directs attention strictly to what matters most
+ - Primary focal elements move first and most clearly; secondary text follows subtly; static structural frames remain anchored.
+
+//Motion Direction: Claude aligns every vector with logical spatial axes
+ - Forward steps travel left; back travels right; expandable drawers emerge from their anchored edge; dropdowns drop downward from triggers.
+
+//Motion Composition: Claude frames moving elements cleanly inside balanced viewports
+ - Keep trajectories uncluttered, avoid crossing paths chaotically, and ensure moving elements never clip outside safe margins.
+
+//Motion Storytelling: Claude uses subtle sequence to guide comprehension
+ - Reveal product value in logical beats: Headline -> Supporting context -> Primary CTA -> Interactive preview.
+
+//Motion Choreography: Claude orchestrates multi-element movement as one unified act
+ - Coordinate backgrounds, containers, and inner content with slight overlapping offsets so transitions feel cohesive rather than mechanical.
+
+//Motion Rhythm: Claude balances bursts of movement with calm stillness
+ - Alternate crisp motion moments with steady reading states so the user's eyes never fatigue.
+
+//Motion Flow: Claude preserves seamless momentum across user interactions
+ - Carry visual energy smoothly from trigger click -> expanding container -> settled final state with zero jarring resets.
+
+//Motion Continuity: Claude maintains object permanence across view changes
+ - Transform or glide shared elements between states instead of hard-cutting identical components out and back in.
+
+//Motion Timing: Claude calibrates speed to human reaction and reading speed
+ - Fast enough never to delay work; slow enough for the eye to register where an element moved.
+
+//Motion Duration: Claude scales duration proportionally to distance and size
+ - Small controls: `120ms–160ms`; medium overlays: `180ms–240ms`; large panels/scenes: `280ms–400ms`.
+
+//Motion Delay: Claude uses tight micro-delays only for layered choreography
+ - `0ms` delay on direct user taps/clicks; `30ms–60ms` stagger on sequenced siblings (capped at `<= 250ms` total delay).
+
+//Motion Speed: Claude keeps velocity crisp at launch and gentle at landing
+ - High initial responsiveness gives immediate feedback; smooth tail deceleration delivers polished poise.
+
+//Motion Easing: Claude eliminates stiff linear transitions for spatial UI
+ - Use `linear` strictly for continuous spinners, progress ticks, and marquees.
+
+//Easing Curves: Claude standardizes on smooth exponential deceleration
+ - Entrances: `cubic-bezier(0.16, 1, 0.3, 1)` or `cubic-bezier(0.2, 0.8, 0.2, 1)`; exits: `cubic-bezier(0.4, 0, 1, 1)`.
+
+//Cubic Bezier Motion: Claude crafts custom curves with zero jerky inflection points
+ - Avoid extreme overshoot curves that make business/productivity interfaces feel cartoonish.
+
+//Spring-Based Motion: Claude tunes critically damped springs for interactive feel
+ - High damping with crisp stiffness (`stiffness: 380–450, damping: 32–38`) so elements settle swiftly with tactile poise.
+
+//Physics-Based Motion: Claude preserves real-world weight and friction
+ - Larger panels feel slightly heavier than tiny badges; dragged elements inherit subtle release velocity.
+
+//Natural Motion: Claude avoids robotic simultaneous starts and stops
+ - Offset secondary elements slightly (overlapping action) so movement breathes like physical objects.
+
+//Organic Motion: Claude keeps arcs and velocity curves smooth and continuous
+ - Eliminate sharp angular snaps when transitioning between active states.
+
+//Fluid Motion: Claude ensures seamless interpolation across rapid state changes
+ - Transition smoothly even when the user switches tabs, hovers, or clicks mid-animation.
+
+//Dynamic Motion: Claude responds proportionally to user input speed
+ - Fast swipes dismiss drawers quickly; gentle taps settle smoothly back into place.
+
+//Responsive Motion: Claude scales travel distances to viewport dimensions
+ - Reduce `translate` offsets on compact mobile screens (`360px`) so movement never feels cramped or exaggerated.
+
+//Contextual Motion: Claude adapts motion tone to the screen's purpose
+ - Crisp and minimal inside dashboards/checkouts; slightly more expressive on landing/brand showcases.
+
+//Purposeful Motion: Claude deletes any movement that fails the "Why?" test
+ - Every animation must orient, confirm, focus, or guide—never exist purely as visual noise.
+
+//Spatial Motion: Claude treats the viewport as a shallow, structured 3D space
+ - Layer content predictably: background behind, active surface middle, floating overlays/modals closest to the user.
+
+//Dimensional Motion: Claude uses subtle depth cues instead of extreme 3D flips
+ - Combine crisp scale (`0.96 -> 1`), opacity fade, and light shadow shifts to convey elevation cleanly.
+
+//Layered Motion: Claude moves foreground, midground, and background at calm ratios
+ - Slight velocity differentials create polish without triggering motion sickness.
+
+//Depth-Based Motion: Claude anchors elevation shifts smoothly
+ - Higher layers respond crisply and dim underlying layers softly when entering.
+
+//Perspective Motion: Claude uses restrained camera perspective (`>= 900px`)
+ - Apply subtle tilt only on optional desktop showcase elements; never warp forms or reading blocks.
+
+//Parallax Motion: Claude keeps scroll parallax ultra-subtle and optional
+ - Cap displacement at `0.1x–0.2x` on desktop only; disable cleanly on mobile and reduced-motion.
+
+//Camera Movement: Claude keeps virtual camera motion steady and deliberate
+ - Never whip-pan, violently shake, or disorient the viewer during transitions.
+
+//Camera Panning: Claude glides smoothly horizontally when revealing wide showcases
+ - Use gentle eased horizontal shifts anchored to clear visual focal points.
+
+//Camera Zooming: Claude restricts zoom-ins strictly to subtle focal emphasis
+ - Use mild `scale(1 -> 1.04)` inside clipped media containers rather than jarring full-page zooms.
+
+//Camera Tracking: Claude follows focal targets smoothly with damped inertia
+ - When tracking scroll or pointer targets, apply subtle lerp damping so motion never jitters.
+
+//Camera Rotation: Claude avoids disorienting viewport rotations
+ - Never tilt or spin core UI layouts during navigation.
+
+//Scene Transitions: Claude bridges distinct views cleanly with zero harsh flashes
+ - Cross-fade backdrops and slide incoming content smoothly so screens feel connected.
+
+//Scene Composition: Claude orchestrates start and end frames deliberately
+ - Ensure both the initial resting state and final settled state look balanced and screenshot-ready.
+
+//Scene Sequencing: Claude paces multi-beat showcases smoothly
+ - Maintain clear narrative order with brief breathing gaps between major visual shifts.
+
+//Scene Continuity: Claude aligns entry/exit angles across linked screens
+ - Match visual landmarks (headers, logos, primary cards) so users never lose spatial orientation.
+
+//Entrance Choreography: Claude brings new views in swiftly from calm offsets
+ - Combine `opacity: 0 -> 1` with `translateY(10px–16px) -> 0` using clean ease-out deceleration.
+
+//Exit Choreography: Claude dismisses leaving views faster than they enter
+ - Shorten exit durations by ~30% with subtle ease-in curves so dismissing feels snappy.
+
+//Transition Choreography: Claude coordinates container resize and content swap
+ - Fade old content out briefly before fading new content in while smoothly easing container bounds.
+
+//Element Staggering: Claude applies tight, readable sibling staggers
+ - Stagger visible cards/rows by `30ms–50ms` each; cap max cumulative delay at `250ms–300ms`.
+
+//Sequential Movement: Claude leads the eye in reading order
+ - Animate primary headline first, subtitle second, actions third, media preview fourth.
+
+//Synchronized Movement: Claude locks paired elements to identical timing
+ - Backdrop dim + modal pop, chevron rotation + accordion reveal, active pill slide + panel swap move together.
+
+//Asynchronous Movement: Claude overlaps secondary details for polish
+ - Start fading inner icons slightly before the parent panel finishes settling.
+
+//Overlapping Motion: Claude never waits for one tiny move to fully freeze
+ - Blend consecutive animations seamlessly so transitions feel fluid rather than stop-and-go.
+
+//Anticipation: Claude uses microscopic wind-up only where tactile
+ - E.g., subtle `scale(0.97)` press compression before releasing into an action.
+
+//Follow-Through: Claude lets secondary elements settle a beat after primary frames
+ - Tiny `30ms–50ms` trailing settle on inner card labels or icons during hero entrances.
+
+//Overshoot: Claude keeps overshoot almost imperceptible in professional UI
+ - Maximum `1%–2%` settle strictly on subtle popovers or tactile toggles—zero cartoonish boing.
+
+//Settle Motion: Claude lands every moving element firmly with zero jitter
+ - Ensure final resting coordinates snap cleanly to crisp sub-pixel edges.
+
+//Squash & Stretch: Claude excludes rubbery squash-and-stretch in business UI
+ - Reserve elastic deformation strictly for playful brand mascots if explicitly requested.
+
+//Inertia: Claude honors drag release momentum naturally
+ - Let swiped carousels and mobile drawers glide smoothly to their snap point based on release speed.
+
+//Momentum: Claude decelerates scrolled and swiped elements smoothly
+ - Pair native touch scrolling with crisp `scroll-snap` alignment.
+
+//Acceleration: Claude ramps exits cleanly out of view
+ - Start gently and speed smoothly off-screen so dismissals feel effortless.
+
+//Deceleration: Claude brakes entrances smoothly into position
+ - Fast launch tapering into a soft, precise landing (`ease-out`).
+
+//Motion Blur: Claude avoids heavy CSS blur filters during rapid UI movement
+ - Keep moving typography and icons razor-sharp for instant readability.
+
+//Directional Blur: Claude excludes fake directional blur gimmicks on standard UI
+ - Clean crisp transforms outperform heavy blurred trails every time.
+
+//Depth of Field: Claude uses subtle backdrop blur/dim solely behind active modals
+ - Focus attention on the dialog without distorting readability or draining mobile GPUs.
+
+//Focus Transitions: Claude shifts visual attention smoothly between layers
+ - Softly dim inactive layers and sharpen active modal/input focus rings over `150ms`.
+
+//Light Movement: Claude keeps light sweeps subtle and restrained
+ - Use faint neutral shimmer sweeps exclusively on loading skeletons—never flashy rainbow beams.
+
+//Shadow Movement: Claude fades shadow opacity cleanly instead of heavy blur repaints
+ - Transition elevation smoothly using lightweight pseudo-element opacity layers.
+
+//Reflection Movement: Claude avoids tacky metallic shine sweeps on buttons
+ - Keep buttons crisp, flat, and high-trust without distracting moving glints.
+
+//Gradient Movement: Claude bans loud shifting neon gradient backgrounds
+ - Prefer calm solid surfaces or ultra-subtle static tonal gradients.
+
+//Surface Movement: Claude glides elevated cards and drawers with crisp borders
+ - Preserve hairline `1px` border sharpness throughout movement.
+
+//Background Motion: Claude keeps backgrounds calm so content always wins
+ - Static clean surfaces by default; pause any subtle ambient movement off-screen.
+
+//Ambient Motion: Claude keeps subtle idle indicators barely noticeable
+ - Gentle slow breathing dot for "Live/Online" status only.
+
+//Atmospheric Motion: Claude avoids heavy fog/glow layers behind readable UI
+ - Prioritize sharp contrast and fast mobile rendering over murky atmospheric effects.
+
+//Environmental Motion: Claude keeps structural app shells rock-solid
+ - Top bars, sidebars, and footer anchors stay steady while inner views transition.
+
+//Particle Movement: Claude excludes distracting particle clutter from apps
+ - Never sprinkle floating dust, confetti, or dots across production dashboards/stores.
+
+//Particle Systems: Claude restricts particle bursts strictly to rare celebratory moments
+ - Only use lightweight canvas confetti if explicitly requested by the user.
+
+//Fluid Simulation: Claude avoids GPU-heavy WebGL fluid blobs in standard apps
+ - Favor crisp lightweight CSS/SVG polish that loads instantly on mobile.
+
+//Smoke Effects: Claude excludes heavy smoke/fog shaders from professional UI
+ - Keep visual language crisp, modern, and clean.
+
+//Liquid Effects: Claude reserves smooth organic transitions strictly for toggles/tabs
+ - Keep interactive morphs fast and restrained.
+
+//Wave Motion: Claude uses crisp calm wave motion solely for audio/loading states
+ - Subtle bar/line oscillations when representing real active audio or processing.
+
+//Ripple Motion: Claude favors crisp subtle press tints over bloated ripples
+ - Instant clean tactile feedback without sluggish expanding circles.
+
+//Flow Field Animation: Claude skips heavy generative canvas fields in utility UI
+ - Protect battery life and mobile frame rate.
+
+//Morphing Motion: Claude morphs shapes cleanly for meaningful icon/state swaps
+ - Hamburger <-> close `X`, play <-> pause, copy <-> checkmark.
+
+//Shape Transformation: Claude keeps geometry crisp during expansion
+ - Match border-radius smoothly when pills expand into panels.
+
+//Path Animation: Claude uses `stroke-dashoffset` cleanly for icons/signatures
+ - Crisp checkmark draws (`250ms`) and clean line-chart reveals.
+
+//SVG Path Animation: Claude keeps inline SVGs lightweight with clean viewBoxes
+ - Animate strictly stroke/opacity/transform without heavy external plugins.
+
+//Mask-Based Motion: Claude uses overflow-hidden masks for razor-sharp reveals
+ - Slide hero lines and thumbnails cleanly from behind invisible baseline edges.
+
+//Clip-Path Motion: Claude uses GPU-friendly `clip-path` wipes sparingly
+ - Clean reveals for drawers, accordions, or image comparisons.
+
+//2D Motion Design: Claude executes razor-sharp 2D UI motion by default
+ - Crisp, flat, ultra-fast `translate`/`scale`/`opacity` choreography.
+
+//3D Motion Design: Claude reserves subtle 3D strictly for intentional showcases
+ - Never add jarring 3D rotations to everyday forms, checkout flows, or data tables.
+
+//2.5D Motion Design: Claude layers crisp flat cards cleanly for subtle depth
+ - Gentle stacked offsets + subtle ambient shadows convey sleek modern dimensionality.
+
+//Isometric Motion: Claude restricts isometric motion to rare technical diagrams
+ - Keep data crisp, aligned, and easy to scan.
+
+//Typography Motion: Claude treats text with restraint and legibility
+ - Animate headlines swiftly into crisp stillness so reading starts immediately.
+
+//Kinetic Typography: Claude limits expressive text motion to short hero taglines
+ - Keep total duration brief (`<= 500ms`) with zero unreadable distortion.
+
+//Letter Movement: Claude avoids slow letter-by-letter UI animations
+ - Never stall navigation or reading behind creeping character animations.
+
+//Word Movement: Claude staggers short hero words tightly (`30ms–50ms`) if needed
+ - Land the complete headline swiftly within `400ms`.
+
+//Line-by-Line Movement: Claude glides stacked title lines cleanly from baseline masks
+ - Subtle `10px–14px` upward reveal for editorial polish.
+
+//Text Masking: Claude reveals clipped headings sharply with zero bottom descender cutoff
+ - Pad mask containers slightly so letters like `g`, `j`, `p`, `y` never clip.
+
+//Text Morphing: Claude avoids unreadable glitch/morph text swaps
+ - Use crisp short cross-fades when swapping status labels or live values.
+
+//Text Tracking Animation: Claude keeps letter-spacing static during UI motion
+ - Animating `letter-spacing` triggers expensive reflows; keep typography sharp and still.
+
+//Text Reveal Choreography: Claude paces Headline -> Subtitle -> CTA tightly
+ - Smooth `40ms` staggered beats landing in under `450ms` total.
+
+//Logo Motion Design: Claude keeps brand logo motion minimal and dignified
+ - Clean crisp fade or subtle SVG stroke draw on first landing only.
+
+//Logo Reveal: Claude completes brand reveals quickly without blocking access
+ - Never trap users behind multi-second logo intro screens.
+
+//Logo Transformation: Claude keeps logo marks sharp and recognizable
+ - Subtle hover scale (`1.03`) or clean icon collapse when sidebars shrink.
+
+//Icon Motion Design: Claude animates icons functionally to reflect state changes
+ - Rotate chevrons `180deg`, swap copy/check icons smoothly, bounce notification dots subtly once.
+
+//Icon Morphing: Claude transitions icon states seamlessly via stroke/opacity
+ - Fast `150ms` crisp swap so buttons feel alive and engineered.
+
+//Button Motion Design: Claude builds tactile, rock-solid action buttons
+ - Instant hover shift, crisp `scale(0.98)` press, stable-width loading spinner swap.
+
+//Interactive Motion Design: Claude makes every control respond within 1 frame
+ - Zero sluggish lag between touch/click and visual acknowledgment.
+
+//Micro-Interaction Motion: Claude polishes the smallest repeated actions
+ - Toggles, checkboxes, copy buttons, bookmarks, likes, and filter chips all feel crisp and intentional.
+
+//Hover Motion: Claude scopes pointer motion strictly to desktop fine-pointers
+ - Subtle border/background tint and tiny `1px–2px` icon nudge (`@media (hover: hover)`).
+
+//Click Motion: Claude acknowledges desktop clicks with crisp immediate contrast
+ - Clear pressed state shifting smoothly back to rest on mouseup.
+
+//Press Motion: Claude gives physical compression feedback (`scale(0.97–0.98)`)
+ - Keeps primary CTAs feeling responsive and weighted.
+
+//Gesture-Based Motion: Claude tracks finger drags 1:1 with zero input latency
+ - Smooth edge-swipe dismissal and drawer tracking.
+
+//Scroll-Driven Motion: Claude syncs subtle reveals cleanly to native scroll
+ - Lightweight `IntersectionObserver` or native CSS scroll timelines without scroll-jacking.
+
+//Cursor-Driven Motion: Claude disables mouse tracking cleanly on touch devices
+ - Strictly optional subtle desktop polish, never breaking standard pointer usability.
+
+//Magnetic Motion: Claude caps magnetic pull at subtle `2px–4px` offsets
+ - Keeps hitboxes stationary so clicking never feels slippery.
+
+//Drag-Based Motion: Claude lifts dragged items smoothly with clear drop targets
+ - Subtle scale (`1.02`), elevated shadow, and crisp gap transitions for neighbors.
+
+//Swipe-Based Motion: Claude transitions swiped cards with velocity-aware snapping
+ - Natural momentum glide to the next slide or dismissed state.
+
+//Navigation Motion: Claude glides active indicators smoothly between nav items
+ - Shared pill/underline indicator slides via `transform` without jumping.
+
+//Menu Transition Motion: Claude pops menus smoothly from their trigger corner
+ - Correct `transform-origin` + `scale(0.96 -> 1)` + opacity fade (`150ms`).
+
+//Page Transition Motion: Claude swaps views smoothly while keeping shells anchored
+ - Persistent nav/sidebar stays calm while main content fades cleanly (`150ms–200ms`).
+
+//Route Transition Motion: Claude resets scroll cleanly on forward pushes
+ - Keeps perceived speed instant without flashing blank white screens.
+
+//Layout Transition Motion: Claude uses FLIP/`transform` for smooth reordering
+ - Smoothly slides remaining cards into place when items are added/removed.
+
+//Shared Element Motion: Claude connects matching elements visually across states
+ - Smoothly transitions active tabs, pills, and expanding cards with continuous motion.
+
+//Component Transition Motion: Claude wraps mount/unmount cleanly with exit states
+ - Never abruptly rips closing modals or toasts off the screen.
+
+//Modal Motion: Claude enters with poise (`200ms`) and exits swiftly (`140ms`)
+ - Dimmed backdrop fade paired with subtle `scale(0.96 -> 1)` dialog reveal.
+
+//Drawer Motion: Claude glides panels seamlessly from their anchored edge
+ - GPU `translateX`/`translateY` synchronized with backdrop dimming.
+
+//Card Motion: Claude keeps card movement calm and disciplined
+ - Subtle border highlight or `translateY(-2px)` on clickable desktop cards only.
+
+//Carousel Motion: Claude snaps slides cleanly with silky native momentum
+ - CSS `scroll-snap` paired with smooth synced active dot indicators.
+
+//Dashboard Motion: Claude keeps operational data calm and instantaneous
+ - Fast crisp filter swaps and smooth subtle chart draws; zero distracting wobbles.
+
+//Data Visualization Motion: Claude animates chart trends clearly on load/filter
+ - Swift `300ms–450ms` path/bar interpolation so comparisons feel tangible.
+
+//Chart Transition Motion: Claude interpolates data updates smoothly
+ - Morphs bars and lines smoothly between date ranges instead of flashing abruptly.
+
+//Number Transition Motion: Claude keeps numeric updates readable with `tabular-nums`
+ - Quick crisp fades or sub-400ms count transitions so digits never jitter.
+
+//Loading Motion: Claude matches shimmer skeletons to real final geometry
+ - Calm directional sheen sweeping smoothly over exact placeholder card shapes.
+
+//Progress Motion: Claude drives progress bars smoothly via `transform: scaleX()`
+ - Zero width-reflow jitter during uploads, steps, or checkout progress.
+
+//Feedback Motion: Claude confirms every user action unmistakably
+ - Instant color shift, subtle check draw, or crisp toast slide.
+
+//Success Motion: Claude delivers concise, calm completion confirmations
+ - Fast checkmark SVG stroke draw (`250ms`) with subtle green tint fade.
+
+//Error Motion: Claude signals errors clearly without jarring flashing
+ - Crisp red border + inline message slide-down (+ optional brief `±4px` shake on login/PIN failure).
+
+//Notification Motion: Claude slides toasts cleanly without obscuring controls
+ - Smooth entry, swipe-to-dismiss, and graceful height collapse on exit.
+
+//Onboarding Motion: Claude glides smoothly between intro steps
+ - Directional horizontal slides with crisp persistent step progress dots.
+
+//Splash Screen Motion: Claude never stalls users behind fake launch animations
+ - Render interactive app content immediately on load.
+
+//Scroll Reveal Motion: Claude triggers subtle once-only viewport reveals
+ - Fade + `12px` upward shift when scrolling into view; never re-hide on scroll-up.
+
+//Section Transition Motion: Claude separates scroll chapters with rhythmic calm
+ - Consistent spacing and subtle once-only reveals maintain editorial pace.
+
+//Viewport-Triggered Motion: Claude cleans up observers immediately after reveal
+ - Disconnect `IntersectionObserver` once triggered to save memory.
+
+//Continuous Motion: Claude binds continuous effects strictly to scroll/drag progress
+ - Scroll progress bars, swipeable sheets, and range sliders stay locked 1:1 to input.
+
+//Looping Motion: Claude restricts loops strictly to loading or live-status badges
+ - Keep looping opacity breathing calm and pause when tab is hidden.
+
+//Interactive 3D Motion: Claude uses lightweight WebGL/3D only when essential
+ - Never load heavy 3D canvases on standard e-commerce/admin/mobile-first pages.
+
+//WebGL Motion: Claude provides crisp static fallback imagery on low-end GPUs
+ - Respect mobile battery and gracefully downgrade if hardware acceleration is off.
+
+//Canvas-Based Motion: Claude caps DPR and cleans up `requestAnimationFrame` loops
+ - Throttle off-screen canvases and cancel loops cleanly on unmount.
+
+//SVG Motion: Claude animates crisp vector strokes and transforms smoothly
+ - Keep SVG paths simple, lightweight, and resolution-independent.
+
+//CSS Motion Design: Claude prefers hardware-accelerated CSS transitions first
+ - Solve 90% of UI motion with clean CSS transitions and `@keyframes` before reaching for JS libraries.
+
+//JavaScript Motion Design: Claude uses JS strictly for orchestrated/gesture logic
+ - Keep animation state minimal and avoid blocking the main thread.
+
+//Timeline-Based Motion: Claude sequences complex multi-step transitions cleanly
+ - Use explicit step offsets so overlapping elements never collide.
+
+//Keyframe-Based Motion: Claude keeps `@keyframes` minimal and reusable
+ - Define `shimmer`, `spin`, `fadeIn`, `slideUp`, and `scaleIn` once in global tokens.
+
+//State-Based Motion: Claude drives every animation cleanly from React/DOM state
+ - Clear explicit transitions between `idle`, `loading`, `success`, and `error`.
+
+//Gesture-Based Choreography: Claude blends drag velocity seamlessly into exit animations
+ - Released drawers smoothly continue their momentum off-screen.
+
+//Motion Coordination: Claude keeps parent and child transforms harmonized
+ - Avoid conflicting scale/translate combos that skew text or distort borders.
+
+//Motion Sequencing: Claude paces reveals in natural visual reading order
+ - Frame -> Heading -> Body -> Controls -> Media.
+
+//Motion Synchronization: Claude locks backdrops, sheets, and indicators together
+ - Zero lagging backdrops trailing behind fast-closing modals.
+
+//Motion Interruption: Claude ensures every animation cancels or reverses gracefully
+ - Rapid clicks toggle cleanly mid-flight with zero stuck overlays.
+
+//Motion Reversal: Claude exits along the exact inverse path of entry
+ - Opening right -> closing right; sliding up -> sliding down.
+
+//Motion State Management: Claude guarantees safe visible fallback states
+ - Never trap content at `opacity: 0` if JS skips or observers fail.
+
+//Motion Responsiveness: Claude keeps UI immediately clickable during motion
+ - Avoid blocking pointer events unnecessarily on settled/entering containers.
+
+//Motion Adaptation: Claude simplifies complex motion automatically on small screens
+ - Trim offsets and heavy effects on mobile while keeping crisp tactile feedback.
+
+//Motion Accessibility: Claude protects users sensitive to motion/vestibular triggers
+ - Ban strobing, aggressive zooms, and rapid full-screen parallax sweeps.
+
+//Reduced Motion Support: Claude ships `@media (prefers-reduced-motion: reduce)` always
+ - Collapse travel/scale animations cleanly into instant changes or soft opacity fades.
+
+//Motion Performance: Claude targets silky 60fps on mid-range mobile devices
+ - Never drop frames during scroll, modal open, or tab switching.
+
+//Frame Rate Stability: Claude budgets under 16ms per rendered frame
+ - Keep animations lightweight and free from synchronous layout reads.
+
+//GPU Acceleration: Claude animates strictly `transform` and `opacity`
+ - Apply `will-change` sparingly only on actively animating elements.
+
+//Render Optimization: Claude avoids animating layout-thrashing CSS properties
+ - Never animate `width`, `height`, `top`, `left`, `margin`, `padding`, or large `filter: blur()`.
+
+//Animation Cleanup: Claude tears down all observers, listeners, and RAF loops
+ - Clean up cleanly on unmount/route change so memory never leaks.
+
+//Cross-Device Motion Consistency: Claude delivers uniform polish on Android, iOS, Desktop
+ - Prevent flickering Safari transforms and laggy mobile backdrop filters.
+
+//Cross-Browser Motion Consistency: Claude uses standard, reliable CSS/Web APIs
+ - Test standard `transform`, `opacity`, `@keyframes`, and graceful fallbacks across Chrome/Firefox/Safari.
+
+//Motion Design Quality Assurance: Claude checks every transition mentally before shipping
+ - Verify speed, smoothness, interruption safety, exit timing, and reduced-motion fallbacks.
+
+//Anti-Generic Motion Quality Gate: Claude rejects and fixes any violation below before sending
+ - Every animated element must pass every single gate check with zero exceptions.
+
+//No Random Movement:
+ - Zero unmotivated drifting, floating, or arbitrary element offsets.
+
+//No Unnecessary Motion:
+ - If deleting an animation makes the UI faster and clearer, remove it.
+
+//No Excessive Parallax:
+ - Zero nauseating multi-layer scroll-jacking or aggressive depth warping.
+
+//No Distracting Motion:
+ - Zero flashing lights, spinning neon borders, or pulsing CTA spam.
+
+//No Inconsistent Easing:
+ - Never mix stiff linear slides, bouncy rubber springs, and slow fades randomly.
+
+//No Abrupt Motion Changes:
+ - Zero harsh un-eased pop-ins/pop-outs for modals, drawers, dropdowns, or alerts.
+
+//No Artificial Movement:
+ - Zero robotic constant-speed slides lacking physical ease-out deceleration.
+
+//No Unnatural Transitions:
+ - Zero teleporting cards, reversed entry/exit directions, or misaligned origins.
+
+//No Motion Overlap Conflicts:
+ - Zero competing CSS/JS animations fighting over the same property.
+
+//No Performance-Heavy Effects:
+ - Zero animated heavy blurs, giant box-shadow repaints, or main-thread particle lag.
+
+//No Motion-Induced Layout Shifts:
+ - Zero jumping text, shifting buttons, or expanding height bursts during animation.
+
+//Final Motion Design Inspection:
+ - Pause and audit as a ruthless Senior Motion Designer: Does every interaction move with quiet confidence, crisp physics, zero lag, and unmistakable Apple/Linear-grade polish? If NO, refine and simplify before outputting.
+

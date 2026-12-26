@@ -1,0 +1,758 @@
+//ANIMATION TYPES (REFERENCE SOURCE — FILE 2 OF SKILLS)
+//PURPOSE: Broad, authentic motion library to keep interfaces alive, responsive, and memorable—never boring, never robotic, never AI-slop.
+
+//BASIC ANIMATION TYPES
+ - Fade In Animation
+ - Fade Out Animation
+ - Fade In and Out Animation
+ - Appear Animation
+ - Disappear Animation
+ - Show Animation
+ - Hide Animation
+ - Reveal Animation
+ - Conceal Animation
+ - Enter Animation
+ - Exit Animation
+ - Intro Animation
+ - Outro Animation
+ - Loop Animation
+ - Reverse Animation
+ - Alternate Animation
+ - Continuous Animation
+ - Sequential Animation
+ - Random Animation
+ - Staggered Animation
+ - Delayed Animation
+ - Synchronized Animation
+ - Asynchronous Animation
+ - Example: Section content fades in cleanly (`opacity: 0 -> 1`, `240ms cubic-bezier(0.2, 0.8, 0.2, 1)`) while child cards stagger by `40ms` (capped at `240ms` total) so the screen feels crisp and alive without dragging.
+ - Anti-Boring Rule: Pair `opacity` with a subtle `translateY(10px -> 0)` on entrances—plain flat fades feel dated and stiff.
+
+//MOVEMENT ANIMATIONS
+ - Move In Animation
+ - Move Out Animation
+ - Slide In Animation
+ - Slide Out Animation
+ - Slide Up Animation
+ - Slide Down Animation
+ - Slide Left Animation
+ - Slide Right Animation
+ - Slide Across Animation
+ - Slide Through Animation
+ - Scroll In Animation
+ - Scroll Out Animation
+ - Scroll Reveal Animation
+ - Scroll Parallax Animation
+ - Float Animation
+ - Floating Animation
+ - Drift Animation
+ - Glide Animation
+ - Travel Animation
+ - Translate Animation
+ - Position Shift Animation
+ - Follow Path Animation
+ - Motion Path Animation
+ - Orbit Animation
+ - Circular Motion Animation
+ - Wave Motion Animation
+ - Pendulum Animation
+ - Swing Animation
+ - Sway Animation
+ - Bounce Movement Animation
+ - Elastic Movement Animation
+ - Example: Mobile bottom sheets slide up from `translateY(100% -> 0)` (`240ms`); sidebar drawers glide smoothly from the left edge; hero product thumbnails subtly drift on scroll (`translateY` bounded to `12px–24px`).
+ - Anti-Boring Rule: Use directional movement that matches where the element came from—never slide everything blindly from the exact same corner.
+
+//TRANSFORMATION ANIMATIONS
+ - Scale In Animation
+ - Scale Out Animation
+ - Scale Up Animation
+ - Scale Down Animation
+ - Zoom In Animation
+ - Zoom Out Animation
+ - Zoom Through Animation
+ - Rotate Animation
+ - Rotate In Animation
+ - Rotate Out Animation
+ - Spin Animation
+ - Flip Animation
+ - Flip In Animation
+ - Flip Out Animation
+ - Flip Horizontal Animation
+ - Flip Vertical Animation
+ - 3D Flip Animation
+ - Skew Animation
+ - Stretch Animation
+ - Compress Animation
+ - Expand Animation
+ - Shrink Animation
+ - Morph Animation
+ - Shape Morphing Animation
+ - Transform Animation
+ - Perspective Transform Animation
+ - Distortion Animation
+ - Example: Modals scale softly from `0.96 -> 1` while fading in; expand chevrons rotate `180deg` smoothly; product images zoom gently (`scale(1.03)`) inside an `overflow: hidden` frame on desktop hover.
+ - Anti-Boring Rule: Keep scale shifts subtle (`0.95–1.05`) so elements feel tactile and engineered rather than cartoonishly inflating.
+
+//BOUNCING AND PHYSICAL ANIMATIONS
+ - Bounce Animation
+ - Double Bounce Animation
+ - Soft Bounce Animation
+ - Hard Bounce Animation
+ - Infinite Bounce Animation
+ - Rubber Band Animation
+ - Elastic Animation
+ - Spring Animation
+ - Overshoot Animation
+ - Anticipation Animation
+ - Follow-Through Animation
+ - Squash and Stretch Animation
+ - Rebound Animation
+ - Drop and Bounce Animation
+ - Falling Animation
+ - Gravity Animation
+ - Weight Simulation Animation
+ - Collision Animation
+ - Impact Animation
+ - Shake Animation
+ - Wobble Animation
+ - Jiggle Animation
+ - Wiggle Animation
+ - Jello Animation
+ - Tumble Animation
+ - Roll Animation
+ - Example: Cart badge pops slightly (`scale(1 -> 1.14 -> 1)`) when an item is added; invalid form inputs run a crisp one-time `4px` horizontal shake (`220ms`); draggable cards rebound gently into place using `cubic-bezier(0.16, 1, 0.3, 1)`.
+ - Anti-Boring Rule: Reserve physical bounce/shake strictly for real user actions or validation events—never leave idle cards bouncing on a loop.
+
+//TEXT ANIMATIONS
+ - Text Fade Animation
+ - Text Reveal Animation
+ - Text Hide Animation
+ - Text Slide Animation
+ - Text Zoom Animation
+ - Text Scale Animation
+ - Text Rotate Animation
+ - Text Flip Animation
+ - Text Bounce Animation
+ - Text Wave Animation
+ - Text Wobble Animation
+ - Text Shake Animation
+ - Text Typewriter Animation
+ - Text Typing Animation
+ - Text Deletion Animation
+ - Text Scramble Animation
+ - Text Decode Animation
+ - Text Split Animation
+ - Text Stagger Animation
+ - Text Blur Animation
+ - Text Focus Animation
+ - Text Glow Animation
+ - Text Shadow Animation
+ - Text Gradient Animation
+ - Text Color Transition
+ - Text Highlight Animation
+ - Text Underline Animation
+ - Text Strike-Through Animation
+ - Text Mask Reveal Animation
+ - Text Clipping Animation
+ - Letter-by-Letter Animation
+ - Word-by-Word Animation
+ - Character-by-Character Animation
+ - Line-by-Line Animation
+ - Kinetic Typography
+ - Rotating Text Animation
+ - Morphing Text Animation
+ - Liquid Text Animation
+ - Glitch Text Animation
+ - Neon Text Animation
+ - Example: Hero headline lines slide up cleanly from behind an `overflow: hidden` mask (line-by-line, `60ms` stagger); nav links reveal a crisp bottom underline expanding from left to right on hover (`160ms`).
+ - Anti-Boring Rule: Never block readability with slow letter-by-letter typing or unreadable glitch loops on body text or dashboards.
+
+//UI INTERACTION ANIMATIONS
+ - Hover Animation
+ - Focus Animation
+ - Active State Animation
+ - Press Animation
+ - Click Animation
+ - Tap Animation
+ - Double-Tap Animation
+ - Long-Press Animation
+ - Drag Animation
+ - Drop Animation
+ - Swipe Animation
+ - Touch Feedback Animation
+ - Selection Animation
+ - Deselect Animation
+ - Toggle Animation
+ - Switch Animation
+ - Checkbox Animation
+ - Radio Button Animation
+ - Input Focus Animation
+ - Input Validation Animation
+ - Form Submission Animation
+ - Button Loading Animation
+ - Button Success Animation
+ - Button Error Animation
+ - Button Ripple Animation
+ - Button Magnetic Animation
+ - Cursor Follow Animation
+ - Cursor Trail Animation
+ - Magnetic Hover Animation
+ - Interactive Motion Animation
+ - Gesture-Based Animation
+ - Example: Primary buttons compress subtly on press (`scale(0.98)`), lock width when swapping into a compact spinner, and crossfade to a checkmark on success; toggle switches glide horizontally (`translateX(18px)`) with smooth track tinting.
+ - Anti-Boring Rule: Scope hover flourishes strictly to `@media (hover: hover)` so mobile taps feel crisp and never get stuck in weird hover states.
+
+//NAVIGATION ANIMATIONS
+ - Page Transition Animation
+ - Page Enter Animation
+ - Page Exit Animation
+ - Route Transition Animation
+ - Screen Transition Animation
+ - View Transition Animation
+ - Navigation Menu Animation
+ - Dropdown Animation
+ - Sidebar Animation
+ - Drawer Animation
+ - Tab Switching Animation
+ - Tab Indicator Animation
+ - Breadcrumb Animation
+ - Navigation Highlight Animation
+ - Active Link Animation
+ - Menu Reveal Animation
+ - Menu Collapse Animation
+ - Fullscreen Menu Animation
+ - Mobile Navigation Animation
+ - Back Navigation Animation
+ - Forward Navigation Animation
+ - Example: Active tab indicator slides smoothly horizontally across tabs (`transform: translateX(...)`); dropdown menus appear with `opacity 0 -> 1` + `translateY(-4px -> 0)` (`160ms`); route switches use a snappy crossfade (`180ms`) or native View Transitions.
+ - Anti-Boring Rule: Keep navigation transitions under `260ms` so switching tabs or routes always feels instantaneous and snappy.
+
+//LAYOUT ANIMATIONS
+ - Layout Transition Animation
+ - Layout Shift Animation
+ - Layout Reflow Animation
+ - Layout Expansion Animation
+ - Layout Collapse Animation
+ - Accordion Animation
+ - Expand and Collapse Animation
+ - Resize Animation
+ - Reposition Animation
+ - Reordering Animation
+ - Grid Rearrangement Animation
+ - Flexbox Layout Animation
+ - Container Resize Animation
+ - Dynamic Height Animation
+ - Dynamic Width Animation
+ - Content Replacement Animation
+ - Element Insertion Animation
+ - Element Removal Animation
+ - Shared Element Transition
+ - Auto Layout Animation
+ - Example: Accordions animate smoothly via CSS Grid (`grid-template-rows: 0fr -> 1fr`) instead of jagged `display: none` jumps; filtered product lists fade and settle cleanly into their updated positions.
+ - Anti-Boring Rule: Never trigger full-page layout thrashing—animate `transform`/`opacity` or CSS Grid tracks so scrolling stays 60fps.
+
+//LOADING AND PROGRESS ANIMATIONS
+ - Loading Animation
+ - Preloader Animation
+ - Page Loading Animation
+ - Skeleton Loading Animation
+ - Shimmer Animation
+ - Pulse Loading Animation
+ - Spinner Animation
+ - Circular Loader Animation
+ - Linear Loader Animation
+ - Progress Bar Animation
+ - Progress Ring Animation
+ - Progress Indicator Animation
+ - Indeterminate Loading Animation
+ - Determinate Loading Animation
+ - Dot Loading Animation
+ - Bouncing Dots Animation
+ - Typing Indicator Animation
+ - Wave Loader Animation
+ - Equalizer Loader Animation
+ - Percentage Counter Animation
+ - Number Counting Animation
+ - Data Loading Animation
+ - Lazy Loading Reveal Animation
+ - Example: Content cards use shape-matched skeleton loaders with a calm horizontal shimmer (`1.4s ease-in-out infinite`) while fetching; upload progress bars smoothly scale via `transform: scaleX(progress)`.
+ - Anti-Boring Rule: Match skeleton geometry exactly to the real loaded layout so nothing jumps violently when data arrives.
+
+//VISUAL EFFECT ANIMATIONS
+ - Blur Animation
+ - Unblur Animation
+ - Focus and Defocus Animation
+ - Glow Animation
+ - Neon Glow Animation
+ - Bloom Animation
+ - Shadow Animation
+ - Drop Shadow Animation
+ - Backdrop Blur Animation
+ - Glassmorphism Animation
+ - Gradient Animation
+ - Gradient Shift Animation
+ - Color Transition Animation
+ - Color Cycling Animation
+ - Hue Rotation Animation
+ - Brightness Animation
+ - Contrast Animation
+ - Saturation Animation
+ - Opacity Animation
+ - Transparency Animation
+ - Mask Animation
+ - Clip-Path Animation
+ - Wipe Animation
+ - Iris Reveal Animation
+ - Spotlight Animation
+ - Light Sweep Animation
+ - Light Leak Animation
+ - Reflection Animation
+ - Refraction Animation
+ - Noise Animation
+ - Grain Animation
+ - Texture Animation
+ - Distortion Animation
+ - Chromatic Aberration Animation
+ - RGB Split Animation
+ - Glitch Effect Animation
+ - Pixelation Animation
+ - Pixel Dissolve Animation
+ - Dissolve Animation
+ - Particle Effect Animation
+ - Trail Effect Animation
+ - Example: Featured images wipe smoothly into view via `clip-path: inset(0 0 100% 0) -> inset(0 0 0 0)`; sticky headers gently increase background opacity and subtle `backdrop-filter: blur(8px)` after scrolling past `20px`.
+ - Anti-Boring Rule: Use visual effects like spotlights, clips, or wipes sparingly on 1–2 focal moments—stacking 5 effects at once screams AI slop.
+
+//BACKGROUND ANIMATIONS
+ - Animated Background
+ - Gradient Background Animation
+ - Mesh Gradient Animation
+ - Aurora Background Animation
+ - Moving Background Animation
+ - Parallax Background Animation
+ - Scrolling Background Animation
+ - Infinite Background Animation
+ - Particle Background Animation
+ - Starfield Animation
+ - Space Background Animation
+ - Animated Pattern
+ - Animated Texture
+ - Noise Background Animation
+ - Wave Background Animation
+ - Liquid Background Animation
+ - Fluid Background Animation
+ - Smoke Background Animation
+ - Fog Background Animation
+ - Cloud Animation
+ - Rain Animation
+ - Snow Animation
+ - Fire Animation
+ - Water Animation
+ - Bubble Animation
+ - Light Beam Animation
+ - Ambient Background Animation
+ - Example: Subtle ambient single-hue gradient drift behind a focused hero showcase (`16s ease-in-out infinite alternate`, ultra-low contrast) or gentle hairline grid parallax while keeping foreground text razor-sharp and calm.
+ - Anti-Boring Rule: Keep workspace/reading/admin backgrounds crisp and solid; reserve animated backgrounds strictly for expressive hero moments.
+
+//IMAGE AND MEDIA ANIMATIONS
+ - Image Reveal Animation
+ - Image Fade Animation
+ - Image Zoom Animation
+ - Image Pan Animation
+ - Image Slide Animation
+ - Image Rotate Animation
+ - Image Flip Animation
+ - Image Parallax Animation
+ - Image Mask Animation
+ - Image Clip Animation
+ - Image Morph Animation
+ - Image Distortion Animation
+ - Image Transition Animation
+ - Image Crossfade Animation
+ - Image Carousel Animation
+ - Image Slideshow Animation
+ - Image Ken Burns Animation
+ - Image Hover Effect
+ - Image Comparison Animation
+ - Image Sequence Animation
+ - Video Reveal Animation
+ - Video Transition Animation
+ - Video Mask Animation
+ - Video Background Animation
+ - Example: Gallery slides crossfade smoothly (`260ms`); before/after sliders clip cleanly via `clip-path` as the user drags; hero product photos subtly scale (`1.04 -> 1`) on initial reveal.
+ - Anti-Boring Rule: Never stretch, warp, or hide broken images behind flashing overlays—always lock `aspect-ratio` + `object-cover`.
+
+//ICON ANIMATIONS
+ - Icon Hover Animation
+ - Icon Press Animation
+ - Icon Rotate Animation
+ - Icon Spin Animation
+ - Icon Flip Animation
+ - Icon Bounce Animation
+ - Icon Shake Animation
+ - Icon Pulse Animation
+ - Icon Morph Animation
+ - Icon Transform Animation
+ - Icon Color Change Animation
+ - Icon Fill Animation
+ - Icon Stroke Animation
+ - Icon Draw Animation
+ - Icon Reveal Animation
+ - Icon Swap Animation
+ - Animated SVG Icon
+ - Animated Line Icon
+ - Animated Outline Icon
+ - Example: Copy icon smoothly swaps into a checkmark (`150ms`); refresh icon spins strictly while fetching; arrow icon nudges `translateX(3px)` on link hover to invite clicks.
+ - Anti-Boring Rule: Keep icons calm at rest—animate them strictly as crisp micro-feedback on user interaction or active status.
+
+//DATA AND NUMBER ANIMATIONS
+ - Counter Animation
+ - Number Counting Animation
+ - Number Rolling Animation
+ - Number Flip Animation
+ - Digit Transition Animation
+ - Currency Counter Animation
+ - Percentage Counter Animation
+ - Statistics Animation
+ - Chart Animation
+ - Graph Animation
+ - Bar Chart Animation
+ - Line Chart Animation
+ - Pie Chart Animation
+ - Donut Chart Animation
+ - Data Visualization Animation
+ - Dashboard Animation
+ - Progress Update Animation
+ - Live Data Animation
+ - Value Transition Animation
+ - Metric Reveal Animation
+ - Example: Key KPI numbers count up swiftly once (`450ms ease-out`, `tabular-nums` so digits never jitter); bar charts grow cleanly from `scaleY(0 -> 1)` anchored at `transform-origin: bottom`; ring charts sweep `stroke-dashoffset`.
+ - Anti-Boring Rule: Only animate real quantitative data—never spin up fake decorative numbers or looping random charts.
+
+//3D ANIMATIONS
+ - 3D Rotation Animation
+ - 3D Flip Animation
+ - 3D Spin Animation
+ - 3D Scale Animation
+ - 3D Translation Animation
+ - 3D Transform Animation
+ - 3D Perspective Animation
+ - 3D Tilt Animation
+ - 3D Hover Animation
+ - 3D Card Animation
+ - 3D Cube Animation
+ - 3D Sphere Animation
+ - 3D Object Rotation
+ - 3D Object Morphing
+ - 3D Camera Animation
+ - 3D Orbit Animation
+ - 3D Parallax Animation
+ - 3D Scene Transition
+ - 3D Model Reveal
+ - 3D Depth Animation
+ - 3D Layer Animation
+ - 3D Particle Animation
+ - 3D Lighting Animation
+ - 3D Material Animation
+ - Example: Interactive product preview card applies a subtle capped `rotateX`/`rotateY` tilt (`max 4deg–6deg`) following pointer position on desktop with clean `perspective(900px)`.
+ - Anti-Boring Rule: Never tilt everyday forms, tables, or dense admin cards in 3D—save subtle perspective strictly for showcase cards.
+
+//SVG AND VECTOR ANIMATIONS
+ - SVG Animation
+ - SVG Path Animation
+ - SVG Stroke Animation
+ - SVG Line Drawing
+ - SVG Fill Animation
+ - SVG Morphing
+ - SVG Shape Transformation
+ - SVG Mask Animation
+ - SVG Clip-Path Animation
+ - SVG Motion Path
+ - SVG Icon Animation
+ - SVG Logo Animation
+ - SVG Illustration Animation
+ - Vector Animation
+ - Path Tracing Animation
+ - Path Morphing Animation
+ - Line Reveal Animation
+ - Stroke Dash Animation
+ - Example: Success checkmark SVG draws its stroke smoothly (`stroke-dashoffset` over `280ms ease-out`) right after form submission or checkout completion.
+ - Anti-Boring Rule: Keep vector animations lightweight and clean with simple paths so mobile GPUs stay silky smooth.
+
+//LOGO AND BRAND ANIMATIONS
+ - Logo Reveal Animation
+ - Logo Intro Animation
+ - Logo Outro Animation
+ - Logo Morph Animation
+ - Logo Rotation Animation
+ - Logo Assembly Animation
+ - Logo Disassembly Animation
+ - Logo Draw Animation
+ - Logo Glitch Animation
+ - Logo Particle Animation
+ - Logo Transformation Animation
+ - Brand Mark Animation
+ - Animated Wordmark
+ - Animated Emblem
+ - Animated Signature
+ - Example: Brand mark strokes draw in briefly (`300ms`) on first splash load or subtle opacity lift on header hover—never trapping returning users behind a 3-second unskippable intro.
+
+//MICROINTERACTIONS
+ - Button Feedback
+ - Toggle Feedback
+ - Form Feedback
+ - Input Feedback
+ - Validation Feedback
+ - Notification Feedback
+ - Tooltip Reveal
+ - Copy Confirmation
+ - Save Confirmation
+ - Favorite Feedback
+ - Like Animation
+ - Bookmark Animation
+ - Add-to-Cart Animation
+ - Delete Confirmation
+ - Undo Feedback
+ - Success Feedback
+ - Error Feedback
+ - Warning Feedback
+ - Empty State Animation
+ - Notification Entrance
+ - Notification Exit
+ - Toast Animation
+ - Badge Animation
+ - Status Indicator Animation
+ - Attention Indicator Animation
+ - Example: Bookmark/heart icon gives a quick tactile pop on tap; "Saved" toast glides up from bottom-right with a subtle green check and dismisses smoothly after `2.5s`.
+ - Anti-Boring Rule: Micro-interactions are the #1 difference between a flat boring template and a crafted, expensive-feeling product.
+
+//NOTIFICATION ANIMATIONS
+ - Toast In Animation
+ - Toast Out Animation
+ - Alert Reveal Animation
+ - Alert Dismiss Animation
+ - Banner Reveal Animation
+ - Banner Dismiss Animation
+ - Badge Pop Animation
+ - Badge Pulse Animation
+ - Bell Ring Animation
+ - Notification Shake Animation
+ - Notification Stack Animation
+ - Notification Slide Animation
+ - Notification Fade Animation
+ - Snackbar Animation
+ - Popup Animation
+ - Modal Notification Animation
+ - Example: Stacked toasts slide cleanly downward/upward when an older alert dismisses; offline banner glides down smoothly from the top edge only when `navigator.onLine` drops.
+
+//SCROLL-BASED ANIMATIONS
+ - Scroll Reveal
+ - Scroll Fade
+ - Scroll Slide
+ - Scroll Scale
+ - Scroll Zoom
+ - Scroll Rotation
+ - Scroll Parallax
+ - Scroll Progress
+ - Scroll Pinning
+ - Scroll Scrubbing
+ - Scroll Triggered Animation
+ - Scroll-Linked Animation
+ - Scroll-Driven Animation
+ - Horizontal Scroll Animation
+ - Vertical Scroll Animation
+ - Sticky Element Animation
+ - Section Transition
+ - Scroll Snap Animation
+ - Scroll-Based Text Reveal
+ - Scroll-Based Image Reveal
+ - Scroll-Based Background Shift
+ - Example: Top hairline reading progress bar scales horizontally via `scaleX(scrollRatio)`; below-the-fold sections reveal *once* via `IntersectionObserver` (`threshold: 0.12`, fast `240ms`).
+ - Anti-Boring Rule: Never hide content permanently at `opacity: 0` if JS fails or a user scrolls rapidly—always guarantee fast, single-pass reveals.
+
+//ADVANCED MOTION DESIGN
+ - Motion Graphics
+ - Kinetic Motion
+ - Procedural Animation
+ - Generative Animation
+ - Physics-Based Animation
+ - Spring-Based Animation
+ - Fluid Motion
+ - Liquid Motion
+ - Organic Motion
+ - Morphing Motion
+ - Abstract Motion
+ - Expressive Motion
+ - Ambient Motion
+ - Environmental Motion
+ - Reactive Motion
+ - Data-Driven Motion
+ - Audio-Reactive Animation
+ - Cursor-Reactive Animation
+ - Gesture-Reactive Animation
+ - State-Driven Animation
+ - Timeline-Based Animation
+ - Choreographed Animation
+ - Camera-Based Motion
+ - Motion Tracking
+ - Motion Path Animation
+ - Motion Capture Animation
+ - Real-Time Animation
+ - Example: Use one cohesive choreographed motion language across the whole app (shared timing curves, shared distance units `8px/12px`, shared spring feel) instead of random unrelated effects.
+
+//ANIMATION TECHNIQUES
+ - Keyframe Animation
+ - Frame-by-Frame Animation
+ - Tween Animation
+ - In-Betweening
+ - Interpolation
+ - Linear Interpolation
+ - Bezier Interpolation
+ - Cubic Bezier Animation
+ - Spring Interpolation
+ - Physics Simulation
+ - Procedural Motion
+ - Skeletal Animation
+ - Bone Animation
+ - Rigging Animation
+ - Morph Target Animation
+ - Shape Key Animation
+ - Path Animation
+ - Sprite Animation
+ - Sprite Sheet Animation
+ - Stop Motion Animation
+ - Rotoscoping
+ - Motion Tweening
+ - Shape Tweening
+ - Onion Skinning
+ - Staggering
+ - Sequencing
+ - Layered Animation
+ - Masked Animation
+ - Clipping Animation
+ - Timeline Animation
+ - State Machine Animation
+ - Constraint-Based Animation
+ - Example: Prefer CSS `@keyframes` and Web Transitions for UI polish; reach for `requestAnimationFrame` interpolation only for scroll-linked or pointer-reactive interactions.
+
+//ANIMATION TIMING AND BEHAVIOR
+ - Ease In
+ - Ease Out
+ - Ease In Out
+ - Ease In Back
+ - Ease Out Back
+ - Ease In Out Back
+ - Ease In Elastic
+ - Ease Out Elastic
+ - Ease In Out Elastic
+ - Ease In Bounce
+ - Ease Out Bounce
+ - Ease In Out Bounce
+ - Linear Timing
+ - Cubic Bezier Timing
+ - Spring Timing
+ - Overshoot Timing
+ - Anticipation Timing
+ - Deceleration
+ - Acceleration
+ - Constant Speed
+ - Variable Speed
+ - Slow Motion
+ - Fast Motion
+ - Time Remapping
+ - Speed Ramping
+ - Motion Stagger
+ - Animation Delay
+ - Animation Duration
+ - Animation Iteration
+ - Animation Direction
+ - Animation Fill Mode
+ - Example: Entrances `cubic-bezier(0.2, 0.8, 0.2, 1)` (`180ms–260ms`); Exits `cubic-bezier(0.4, 0, 1, 1)` (`120ms–180ms`); Micro-hover `ease` (`120ms–150ms`); Spinners `linear` (`700ms–900ms`).
+
+//ANIMATION STYLES
+ - Minimalist Animation
+ - Subtle Animation
+ - Smooth Animation
+ - Playful Animation
+ - Expressive Animation
+ - Dynamic Animation
+ - Cinematic Animation
+ - Dramatic Animation
+ - Fluid Animation
+ - Organic Animation
+ - Geometric Animation
+ - Abstract Animation
+ - Futuristic Animation
+ - Sci-Fi Animation
+ - Retro Animation
+ - Vintage Animation
+ - Cartoon Animation
+ - Realistic Animation
+ - Stylized Animation
+ - Flat Animation
+ - Material Design Motion
+ - Motion Graphics Style
+ - Editorial Motion
+ - Luxury Motion
+ - Minimal Motion
+ - Experimental Motion
+ - Brutalist Motion
+ - Glitch Style Animation
+ - Cyberpunk Animation
+ - Liquid Style Animation
+ - Skeuomorphic Animation
+ - Example: Match motion personality strictly to brand—crisp/snappy (`150ms`) for SaaS & admin tools, calm/editorial (`260ms–360ms`) for portfolios & magazines, subtly playful (`spring`) for consumer apps.
+
+//ANIMATION IMPLEMENTATION TYPES
+ - CSS Transition Animation
+ - CSS Keyframe Animation
+ - CSS Transform Animation
+ - CSS Scroll-Driven Animation
+ - JavaScript Animation
+ - Web Animations API
+ - SVG Animation
+ - SMIL Animation
+ - Canvas Animation
+ - HTML Canvas Animation
+ - WebGL Animation
+ - Three.js Animation
+ - Lottie Animation
+ - Rive Animation
+ - GSAP Animation
+ - Framer Motion Animation
+ - Motion for React Animation
+ - React Spring Animation
+ - Anime.js Animation
+ - PixiJS Animation
+ - Babylon.js Animation
+ - WAAPI Animation
+ - requestAnimationFrame Animation
+ - Video-Based Animation
+ - GIF Animation
+ - Sprite-Based Animation
+ - Frame Sequence Animation
+ - Example: Default to zero-dependency CSS Transitions, `@keyframes`, `IntersectionObserver`, and WAAPI so mobile bundles stay tiny and fast on Acode/Alpine projects; install heavy libraries only when explicitly needed.
+
+//ACCESSIBILITY AND PERFORMANCE
+ - Reduced Motion Alternative
+ - Motion Preference Detection
+ - Pause on Interaction
+ - Pause on Hover
+ - Pause on Focus
+ - Animation Playback Control
+ - Non-Autoplay Animation
+ - Essential Motion Only
+ - Low-Motion Animation
+ - Performance-Optimized Animation
+ - GPU-Accelerated Animation
+ - Transform-Based Animation
+ - Opacity-Based Animation
+ - Adaptive Animation
+ - Frame Rate Optimization
+ - Animation Cleanup
+ - Offscreen Animation Suspension
+ - Battery-Aware Animation
+ - Motion Sensitivity Support
+ - Example: Wrap non-essential transitions inside `@media (prefers-reduced-motion: reduce)`, animate strictly `transform` and `opacity` for 60fps mobile rendering, and clean up observers/timers on unmount.
+

@@ -1,0 +1,806 @@
+//INTERACTIVITY TYPES (REFERENCE SOURCE — FILE 2 OF SKILLS)
+//PURPOSE: Broad, authentic interactivity patterns and concrete real-world examples so interfaces feel crisp, responsive, and human-crafted—never dead, laggy, or AI-slop.
+
+//POINTER INTERACTIONS
+ - Mouse Interaction
+ - Pointer Interaction
+ - Hover Interaction
+ - Click Interaction
+ - Double-Click Interaction
+ - Single-Click Interaction
+ - Right-Click Interaction
+ - Middle-Click Interaction
+ - Mouse Down Interaction
+ - Mouse Up Interaction
+ - Mouse Enter Interaction
+ - Mouse Leave Interaction
+ - Mouse Move Interaction
+ - Mouse Over Interaction
+ - Mouse Out Interaction
+ - Pointer Down Interaction
+ - Pointer Up Interaction
+ - Pointer Enter Interaction
+ - Pointer Leave Interaction
+ - Pointer Move Interaction
+ - Pointer Capture Interaction
+ - Cursor Tracking
+ - Cursor Following
+ - Cursor Position Detection
+ - Cursor Velocity Detection
+ - Cursor Direction Detection
+ - Cursor Proximity Detection
+ - Example: Subtle border tint and image zoom (`scale(1.03)`) on desktop card hover scoped strictly to `@media (hover: hover)`; pointer capture keeps range sliders smooth even when the cursor drifts outside the track.
+ - Anti-Boring Rule: Pair every pointer action with instant visual feedback (under `120ms`) so controls feel physically responsive.
+
+//TOUCH INTERACTIONS
+ - Touch Interaction
+ - Tap Interaction
+ - Double-Tap Interaction
+ - Triple-Tap Interaction
+ - Long-Press Interaction
+ - Touch and Hold
+ - Touch Down
+ - Touch Up
+ - Touch Move
+ - Touch Start
+ - Touch End
+ - Touch Cancel
+ - Multi-Touch Interaction
+ - Two-Finger Interaction
+ - Three-Finger Interaction
+ - Pinch Interaction
+ - Pinch-to-Zoom
+ - Spread Interaction
+ - Swipe Interaction
+ - Flick Interaction
+ - Drag with Touch
+ - Touch-and-Drag
+ - Touch Gesture Recognition
+ - Touch Position Detection
+ - Touch Pressure Detection
+ - Touch Area Detection
+ - Example: Mobile buttons use a minimum `44x44px` hit target with crisp `:active` compression (`scale(0.98)`); image galleries support natural two-finger pinch zoom inside modal lightboxes.
+ - Anti-Boring Rule: Never rely on desktop-only hover tooltips to reveal essential mobile actions—always keep primary controls tappable.
+
+//GESTURE INTERACTIONS
+ - Swipe Gesture
+ - Drag Gesture
+ - Pinch Gesture
+ - Spread Gesture
+ - Rotate Gesture
+ - Pan Gesture
+ - Zoom Gesture
+ - Scroll Gesture
+ - Flick Gesture
+ - Long-Press Gesture
+ - Double-Tap Gesture
+ - Multi-Tap Gesture
+ - Multi-Finger Gesture
+ - Edge-Swipe Gesture
+ - Pull-to-Refresh Gesture
+ - Swipe-to-Dismiss Gesture
+ - Swipe-to-Reveal Gesture
+ - Swipe-to-Navigate Gesture
+ - Drag-and-Drop Gesture
+ - Gesture-Based Navigation
+ - Custom Gesture Recognition
+ - Example: Bottom sheets and toast alerts track swipe-to-dismiss gestures 1:1 with finger movement and snap cleanly when released past threshold.
+ - Anti-Boring Rule: Always pair gestures with a visible fallback button (e.g., an `×` close button on modals) so users never get trapped.
+
+//KEYBOARD INTERACTIONS
+ - Keyboard Input
+ - Key Press Interaction
+ - Key Down Interaction
+ - Key Up Interaction
+ - Key Hold Interaction
+ - Key Release Interaction
+ - Keyboard Shortcut
+ - Hotkey Interaction
+ - Global Shortcut
+ - Contextual Shortcut
+ - Arrow-Key Navigation
+ - Tab Navigation
+ - Enter-Key Activation
+ - Space-Key Activation
+ - Escape-Key Dismissal
+ - Escape-Key Navigation
+ - Modifier-Key Interaction
+ - Multi-Key Combination
+ - Keyboard Command Palette
+ - Keyboard-Driven Navigation
+ - Keyboard Focus Management
+ - Keyboard Focus Trapping
+ - Keyboard Roving Tab Index
+ - Type-to-Search
+ - Character-Based Input
+ - Keyboard Game Controls
+ - Example: Pressing `/` focuses search; `Escape` closes the topmost modal or dropdown and restores focus to the trigger button; Arrow keys step cleanly through custom dropdown options.
+ - Anti-Boring Rule: Scope single-key shortcuts strictly outside `<input>`, `<textarea>`, and `[contenteditable]` so typing is never hijacked.
+
+//SCROLL INTERACTIONS
+ - Vertical Scrolling
+ - Horizontal Scrolling
+ - Free Scrolling
+ - Smooth Scrolling
+ - Native Scrolling
+ - Scroll Snapping
+ - Scroll-to-Section
+ - Scroll-to-Top
+ - Scroll-to-Bottom
+ - Scroll-to-Element
+ - Scroll-to-Anchor
+ - Scroll Restoration
+ - Infinite Scrolling
+ - Lazy Loading on Scroll
+ - Pull-to-Refresh
+ - Overscroll Interaction
+ - Scroll Locking
+ - Nested Scrolling
+ - Scroll Position Detection
+ - Scroll Direction Detection
+ - Scroll Velocity Detection
+ - Scroll Progress Tracking
+ - Scroll-Triggered Interaction
+ - Scroll-Linked Interaction
+ - Sticky Element Interaction
+ - Scroll-Based Navigation
+ - Example: Horizontal mobile chip rows use `scroll-snap-type: x proximity` with zero visible clutter; modals lock background scroll while keeping internal modal content scrollable (`overscroll-behavior: contain`).
+ - Anti-Boring Rule: Preserve native scroll physics—never hijack mouse wheels with sluggish artificial scroll-jacking libraries.
+
+//DRAG AND DROP INTERACTIONS
+ - Drag Interaction
+ - Drop Interaction
+ - Drag Start
+ - Drag Move
+ - Drag End
+ - Drag Enter
+ - Drag Leave
+ - Drag Over
+ - Drop Target Detection
+ - Drag Preview
+ - Drag Handle Interaction
+ - Drag Threshold Detection
+ - Freeform Dragging
+ - Constrained Dragging
+ - Axis-Locked Dragging
+ - Grid-Snapped Dragging
+ - Magnetic Dragging
+ - Multi-Element Dragging
+ - Reorder by Dragging
+ - Sortable List Interaction
+ - Kanban Drag and Drop
+ - File Drag and Drop
+ - Image Drag and Drop
+ - Upload by Dragging
+ - Drag-to-Resize
+ - Drag-to-Select
+ - Drag-to-Scroll
+ - Drag-to-Reposition
+ - Drag-to-Delete
+ - Drag-to-Expand
+ - Example: File dropzones highlight with a clean dashed accent border on `dragover` and immediately validate file type/size on drop; sortable lists show a subtle drop-line indicator.
+ - Anti-Boring Rule: Always provide a non-drag alternative (move up/down buttons or "Browse files" click trigger) for mobile and keyboard users.
+
+//FORM INTERACTIONS
+ - Text Input
+ - Number Input
+ - Password Input
+ - Email Input
+ - Search Input
+ - Date Input
+ - Time Input
+ - Date Range Selection
+ - File Input
+ - Image Upload
+ - Multiple File Selection
+ - Textarea Input
+ - Select Input
+ - Multi-Select Input
+ - Dropdown Selection
+ - Checkbox Selection
+ - Radio Selection
+ - Toggle Selection
+ - Range Slider
+ - Color Picker
+ - Form Submission
+ - Form Reset
+ - Form Validation
+ - Real-Time Validation
+ - Inline Validation
+ - Conditional Fields
+ - Dynamic Form Fields
+ - Field Dependencies
+ - Auto-Complete
+ - Auto-Suggest
+ - Auto-Fill
+ - Input Masking
+ - Character Counter
+ - Word Counter
+ - Password Visibility Toggle
+ - Input Focus
+ - Input Blur
+ - Input Clear
+ - Input Formatting
+ - Clipboard Paste
+ - Clipboard Copy
+ - Keyboard Input Handling
+ - Example: Inputs validate cleanly on blur (or after first submit attempt), show inline errors right below the field, preserve user-entered values on recoverable errors, and use `16px` font size on mobile to block iOS zoom.
+ - Anti-Boring Rule: Never yell at users with red error text on the very first keystroke before they finish typing an email or password.
+
+//SELECTION INTERACTIONS
+ - Text Selection
+ - Element Selection
+ - Single Selection
+ - Multiple Selection
+ - Range Selection
+ - Select All
+ - Deselect All
+ - Toggle Selection
+ - Select by Dragging
+ - Box Selection
+ - Lasso Selection
+ - Click-to-Select
+ - Shift-Click Selection
+ - Ctrl-Click Selection
+ - Multi-Item Selection
+ - Table Row Selection
+ - Grid Item Selection
+ - File Selection
+ - Selection Persistence
+ - Selection Highlighting
+ - Selection Grouping
+ - Selection Actions
+ - Example: Selecting one or more table rows smoothly reveals a compact contextual bulk-action bar (Export / Archive / Delete) without shifting the table layout.
+ - Anti-Boring Rule: Keep selected state unmistakable using both surface tint and a clear check/border signifier—never color alone.
+
+//NAVIGATION INTERACTIONS
+ - Link Navigation
+ - Internal Navigation
+ - External Navigation
+ - Route Navigation
+ - Back Navigation
+ - Forward Navigation
+ - Tab Navigation
+ - Breadcrumb Navigation
+ - Sidebar Navigation
+ - Drawer Navigation
+ - Dropdown Navigation
+ - Mega Menu Interaction
+ - Context Menu Navigation
+ - Keyboard Navigation
+ - Gesture Navigation
+ - Search-Based Navigation
+ - Command-Based Navigation
+ - Anchor Navigation
+ - Deep-Link Navigation
+ - Navigation History
+ - Route Guard Interaction
+ - Active Route Detection
+ - Navigation State Persistence
+ - Example: Active navigation link updates immediately with clear contrast and `aria-current="page"`; external links safely include `rel="noopener noreferrer"`.
+ - Anti-Boring Rule: Deep links and browser Back/Forward buttons must always work seamlessly without losing filters or breaking modals.
+
+//MENU AND OVERLAY INTERACTIONS
+ - Menu Open
+ - Menu Close
+ - Menu Toggle
+ - Dropdown Open
+ - Dropdown Close
+ - Dropdown Toggle
+ - Context Menu Open
+ - Context Menu Close
+ - Submenu Expansion
+ - Submenu Collapse
+ - Mega Menu Expansion
+ - Sidebar Open
+ - Sidebar Close
+ - Drawer Open
+ - Drawer Close
+ - Modal Open
+ - Modal Close
+ - Dialog Confirmation
+ - Popover Open
+ - Popover Close
+ - Tooltip Reveal
+ - Tooltip Dismissal
+ - Lightbox Open
+ - Lightbox Close
+ - Overlay Dismissal
+ - Click Outside to Close
+ - Escape to Close
+ - Focus Trap Interaction
+ - Nested Overlay Interaction
+ - Overlay Stacking
+ - Example: Every custom dropdown, popover, and modal supports click-outside close, `Escape` key dismissal, clean `z-index` layering, and focus return on close.
+ - Anti-Boring Rule: Never stack 3+ competing modals on top of each other—replace or route cleanly to a dedicated step view.
+
+//BUTTON AND CONTROL INTERACTIONS
+ - Button Click
+ - Button Press
+ - Button Hold
+ - Button Release
+ - Button Toggle
+ - Button Disable
+ - Button Enable
+ - Button Loading State
+ - Button Confirmation
+ - Button Repeat Action
+ - Toggle Switch
+ - Checkbox Toggle
+ - Radio Selection
+ - Segmented Control
+ - Stepper Control
+ - Increment Control
+ - Decrement Control
+ - Range Control
+ - Slider Control
+ - Knob Control
+ - Dial Control
+ - Switch Control
+ - Expand Control
+ - Collapse Control
+ - Show More
+ - Show Less
+ - Copy Button
+ - Share Button
+ - Download Button
+ - Upload Button
+ - Print Button
+ - Reset Button
+ - Undo Action
+ - Redo Action
+ - Example: Async submit buttons lock their width, disable immediately to prevent double-clicks, display a compact inline spinner, and re-enable cleanly on completion or error.
+ - Anti-Boring Rule: Never ship a dead button—every visible control must either execute a real action or display an honest disabled/coming-soon state.
+
+//CONTENT INTERACTIONS
+ - Expandable Content
+ - Collapsible Content
+ - Read More Interaction
+ - Read Less Interaction
+ - Show More Content
+ - Show Less Content
+ - Content Filtering
+ - Content Sorting
+ - Content Searching
+ - Content Switching
+ - Content Replacement
+ - Content Editing
+ - Inline Editing
+ - Rich Text Editing
+ - Content Highlighting
+ - Content Annotation
+ - Content Bookmarking
+ - Content Favoriting
+ - Content Rating
+ - Content Voting
+ - Content Sharing
+ - Content Copying
+ - Content Downloading
+ - Content Previewing
+ - Content Comparison
+ - Content Selection
+ - Content Reordering
+ - Content Pagination
+ - Example: Long descriptions collapse cleanly with an expandable "Read more" toggle; empty filtered views offer a 1-click "Reset filters" button.
+
+//MEDIA INTERACTIONS
+ - Play Media
+ - Pause Media
+ - Stop Media
+ - Resume Media
+ - Replay Media
+ - Mute Media
+ - Unmute Media
+ - Volume Control
+ - Volume Adjustment
+ - Playback Speed Control
+ - Playback Progress Control
+ - Timeline Scrubbing
+ - Seek Forward
+ - Seek Backward
+ - Fullscreen Toggle
+ - Picture-in-Picture
+ - Subtitle Toggle
+ - Caption Selection
+ - Audio Track Selection
+ - Video Quality Selection
+ - Frame-by-Frame Navigation
+ - Media Loop Toggle
+ - Playlist Selection
+ - Playlist Reordering
+ - Media Queue Management
+ - Image Zoom
+ - Image Pan
+ - Image Rotation
+ - Image Comparison
+ - Gallery Navigation
+ - Carousel Navigation
+ - Slideshow Control
+ - Example: Image galleries support left/right arrow keys, thumbnail strip sync, swipe on mobile, and clean counter readout (`2 / 6`).
+ - Anti-Boring Rule: Never auto-play audio or unmuted video on page load.
+
+//REAL-TIME INTERACTIONS
+ - Live Search
+ - Live Filtering
+ - Live Sorting
+ - Real-Time Validation
+ - Real-Time Preview
+ - Real-Time Editing
+ - Real-Time Updates
+ - Live Data Refresh
+ - Live Notifications
+ - Live Chat
+ - Typing Indicators
+ - Online Status
+ - Presence Detection
+ - Collaborative Editing
+ - Multi-User Interaction
+ - Shared Cursor Interaction
+ - Live Cursor Tracking
+ - Real-Time Synchronization
+ - Conflict Resolution
+ - Optimistic UI Updates
+ - Connection State Detection
+ - Reconnection Handling
+ - Offline Interaction
+ - Background Synchronization
+ - Example: Optimistic UI updates toggle bookmarks/cart counts immediately and roll back cleanly with an error toast if the server request fails.
+ - Anti-Boring Rule: Surface offline/reconnecting states calmly via a subtle banner—never freeze the entire UI silently.
+
+//SEARCH AND FILTER INTERACTIONS
+ - Search Submission
+ - Instant Search
+ - Live Search Suggestions
+ - Search Autocomplete
+ - Search History
+ - Search Query Editing
+ - Search Result Selection
+ - Search Result Preview
+ - Search Highlighting
+ - Search Clearing
+ - Search Refinement
+ - Search by Category
+ - Search by Tag
+ - Search by Date
+ - Search by Range
+ - Search by Location
+ - Single Filter
+ - Multiple Filters
+ - Filter Combination
+ - Filter Toggle
+ - Filter Reset
+ - Filter Persistence
+ - Advanced Filtering
+ - Faceted Filtering
+ - Sort Ascending
+ - Sort Descending
+ - Sort by Relevance
+ - Sort by Date
+ - Sort by Price
+ - Sort by Popularity
+ - Example: Live search debounces input (`200ms–300ms`), includes a crisp 1-tap clear (`×`) button, and shows real result counts with a clear empty state.
+
+//DATA AND TABLE INTERACTIONS
+ - Row Selection
+ - Column Selection
+ - Cell Selection
+ - Row Expansion
+ - Column Sorting
+ - Column Resizing
+ - Column Reordering
+ - Row Reordering
+ - Inline Cell Editing
+ - Table Filtering
+ - Table Searching
+ - Table Pagination
+ - Table Grouping
+ - Table Row Actions
+ - Table Context Menu
+ - Table Export
+ - Table Import
+ - Data Drill-Down
+ - Data Drill-Up
+ - Data Comparison
+ - Data Refresh
+ - Data Visualization Controls
+ - Chart Hover
+ - Chart Click
+ - Chart Zoom
+ - Chart Pan
+ - Chart Selection
+ - Chart Tooltip
+ - Chart Legend Toggle
+ - Chart Range Selection
+ - Example: Sortable columns show clear ascending/descending chevrons; wide tables scroll horizontally inside an `overflow-x-auto` wrapper with right-aligned `tabular-nums` numbers.
+
+//CLIPBOARD INTERACTIONS
+ - Copy to Clipboard
+ - Paste from Clipboard
+ - Cut to Clipboard
+ - Clipboard Read
+ - Clipboard Write
+ - Copy Text
+ - Copy Code
+ - Copy Link
+ - Copy Image
+ - Paste Image
+ - Paste Files
+ - Clipboard History
+ - Clipboard Formatting
+ - Clipboard Permission Handling
+ - Example: Clicking "Copy" writes via `navigator.clipboard.writeText()` (with clean fallback), swaps the icon to a checkmark for `1.5s`, and announces confirmation.
+
+//FILE INTERACTIONS
+ - File Selection
+ - File Upload
+ - File Download
+ - Multiple File Upload
+ - File Drag and Drop
+ - File Preview
+ - File Rename
+ - File Delete
+ - File Duplicate
+ - File Move
+ - File Copy
+ - File Search
+ - File Sorting
+ - File Filtering
+ - File Compression
+ - File Extraction
+ - File Import
+ - File Export
+ - File Sharing
+ - File Permission Management
+ - File Version Selection
+ - File Recovery
+ - File Replacement
+ - Folder Creation
+ - Folder Navigation
+ - Folder Expansion
+ - Folder Collapse
+ - Example: Upload inputs display immediate filename/size previews, validate allowed extensions before sending, and show crisp determinate progress bars.
+
+//DEVICE AND SENSOR INTERACTIONS
+ - Device Orientation
+ - Device Motion
+ - Accelerometer Input
+ - Gyroscope Input
+ - Geolocation Input
+ - Camera Access
+ - Microphone Access
+ - Ambient Light Detection
+ - Proximity Sensor Input
+ - Vibration Feedback
+ - Haptic Feedback
+ - Battery Status Detection
+ - Network Status Detection
+ - Screen Orientation Detection
+ - Device Capability Detection
+ - Hardware Keyboard Input
+ - Gamepad Input
+ - Pointer Lock
+ - Fullscreen API Interaction
+ - Touchscreen Detection
+ - Responsive Input Adaptation
+ - Example: Request camera, mic, or geolocation permissions strictly after an explicit user click—never auto-prompt on initial page load.
+
+//BROWSER INTERACTIONS
+ - Browser History Navigation
+ - Browser Back Handling
+ - Browser Forward Handling
+ - Page Visibility Detection
+ - Window Focus Detection
+ - Window Blur Detection
+ - Tab Visibility Handling
+ - Fullscreen Mode
+ - Clipboard Permission Request
+ - Notification Permission Request
+ - Camera Permission Request
+ - Microphone Permission Request
+ - Location Permission Request
+ - File System Access
+ - Share API Interaction
+ - Print Interaction
+ - Download Interaction
+ - Install PWA Interaction
+ - Offline Mode Interaction
+ - Network Reconnection
+ - Before-Unload Handling
+ - External Link Handling
+ - Browser Storage Interaction
+ - Example: Pause heavy timers/animations when `document.hidden` is true; prompt `beforeunload` confirmation only when real unsaved form edits exist.
+
+//ACCESSIBILITY INTERACTIONS
+ - Keyboard Accessibility
+ - Screen Reader Interaction
+ - Focus Navigation
+ - Focus Visibility
+ - Focus Restoration
+ - Focus Management
+ - Focus Trapping
+ - Accessible Dropdown Interaction
+ - Accessible Modal Interaction
+ - Accessible Menu Interaction
+ - Accessible Form Interaction
+ - ARIA State Updates
+ - Live Region Announcements
+ - Voice Control Interaction
+ - Speech Input
+ - Speech Output
+ - Switch Device Interaction
+ - High Contrast Interaction
+ - Reduced Motion Preference
+ - Text Scaling Support
+ - Alternative Input Support
+ - Accessible Error Feedback
+ - Example: Use `aria-expanded`, `aria-controls`, `aria-live="polite"` for dynamic status/toasts, and visible `:focus-visible` outlines on every interactive control.
+
+//FEEDBACK INTERACTIONS
+ - Hover Feedback
+ - Click Feedback
+ - Press Feedback
+ - Touch Feedback
+ - Focus Feedback
+ - Selection Feedback
+ - Loading Feedback
+ - Success Feedback
+ - Error Feedback
+ - Warning Feedback
+ - Information Feedback
+ - Validation Feedback
+ - Confirmation Feedback
+ - Progress Feedback
+ - Empty State Feedback
+ - Connection Feedback
+ - Permission Feedback
+ - Undo Feedback
+ - Retry Feedback
+ - Action Completion Feedback
+ - Example: Every meaningful user action produces a proportional response—tiny press dip for taps, inline check for copies, brief toast with optional "Undo" for deletes.
+
+//SOCIAL INTERACTIONS
+ - Like Interaction
+ - Unlike Interaction
+ - Follow Interaction
+ - Unfollow Interaction
+ - Subscribe Interaction
+ - Unsubscribe Interaction
+ - Comment Interaction
+ - Reply Interaction
+ - Mention Interaction
+ - Tagging Interaction
+ - Sharing Interaction
+ - Reposting Interaction
+ - Bookmark Interaction
+ - Save Interaction
+ - Rating Interaction
+ - Review Submission
+ - Voting Interaction
+ - Poll Participation
+ - Reaction Selection
+ - Messaging Interaction
+ - Chat Interaction
+ - User Blocking
+ - User Reporting
+ - Example: Like/bookmark toggles respond immediately with optimistic state while persisting safely in the background; destructive reports/blocks require a brief confirmation step.
+
+//STATE AND CONTEXT INTERACTIONS
+ - Default State
+ - Hover State
+ - Focus State
+ - Active State
+ - Pressed State
+ - Selected State
+ - Checked State
+ - Unchecked State
+ - Disabled State
+ - Read-Only State
+ - Loading State
+ - Success State
+ - Error State
+ - Warning State
+ - Expanded State
+ - Collapsed State
+ - Open State
+ - Closed State
+ - Empty State
+ - Filled State
+ - Valid State
+ - Invalid State
+ - Dirty State
+ - Pristine State
+ - Connected State
+ - Disconnected State
+ - Online State
+ - Offline State
+ - Active Context
+ - Contextual Actions
+ - State Persistence
+ - State Restoration
+ - Example: Every view cleanly handles all 4 essential states: **Loading** (skeleton), **Empty** (helpful action), **Error** (retry button), and **Success/Populated**.
+
+//ADVANCED INTERACTION PATTERNS
+ - Progressive Disclosure
+ - Contextual Interaction
+ - Direct Manipulation
+ - Predictive Interaction
+ - Adaptive Interaction
+ - Intent-Based Interaction
+ - Multi-Step Interaction
+ - Sequential Interaction
+ - Conditional Interaction
+ - Branching Interaction
+ - Nested Interaction
+ - Chained Interaction
+ - Compound Interaction
+ - Collaborative Interaction
+ - Conversational Interaction
+ - Voice-Driven Interaction
+ - Gesture-Driven Interaction
+ - Spatial Interaction
+ - Immersive Interaction
+ - Gamified Interaction
+ - Personalized Interaction
+ - AI-Assisted Interaction
+ - Automation-Based Interaction
+ - Event-Driven Interaction
+ - State-Driven Interaction
+ - Event Delegation
+ - Interaction Composition
+ - Example: Use progressive disclosure (compact card -> detail drawer, or basic fields -> "Advanced options" toggle) to keep interfaces calm and fast instead of dumping every setting on screen at once.
+
+//INTERACTION DESIGN PRINCIPLES
+ - Discoverability
+ - Affordance
+ - Signifiers
+ - Feedback
+ - Consistency
+ - Predictability
+ - Learnability
+ - Usability
+ - Accessibility
+ - Responsiveness
+ - Direct Manipulation
+ - User Control
+ - Error Prevention
+ - Error Recovery
+ - Forgiveness
+ - Reversibility
+ - Immediate Feedback
+ - Progressive Disclosure
+ - Clear Interaction Hierarchy
+ - Input Consistency
+ - Context Awareness
+ - Intent Recognition
+ - Minimal Interaction Cost
+ - Reduced Cognitive Load
+ - Touch Target Accuracy
+ - Interaction Clarity
+ - State Visibility
+ - Graceful Failure
+ - Example: Make interactive elements visibly interactive (clear button contrast, `cursor: pointer`, crisp hover/focus states) while keeping static labels calm and non-clickable.
+
+//INTERACTION PERFORMANCE AND RELIABILITY
+ - Input Responsiveness
+ - Low-Latency Interaction
+ - Event Handling Efficiency
+ - Debounced Input
+ - Throttled Input
+ - Event Cleanup
+ - Pointer Event Optimization
+ - Touch Event Optimization
+ - Scroll Performance
+ - Keyboard Responsiveness
+ - Async Interaction Handling
+ - Duplicate Action Prevention
+ - Race Condition Prevention
+ - Request Cancellation
+ - Interaction State Synchronization
+ - Optimistic Update Recovery
+ - Offline Interaction Handling
+ - Error Recovery
+ - Interaction Timeout Handling
+ - Input Validation
+ - Permission State Handling
+ - Reduced Motion Compatibility
+ - Example: Debounce search inputs (`250ms`), throttle scroll handlers (`passive: true` + `requestAnimationFrame`), cancel stale fetches via `AbortController`, and clean up listeners on unmount.

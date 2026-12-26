@@ -1,168 +1,92 @@
-//APK DEV SKILLS (ADVANCED ANDROID APK/AAB PRODUCTION VIA GITHUB CI/CD)
+//LOGIC SKILLS (SYSTEM REASONING, DECOMPOSITION & COMPLEX PROBLEM SOLVING)
 
-//CORE WORKFLOW PHILOSOPHY
- - Never compile full Android/Gradle/JDK toolchains inside Acode's mobile Alpine Linux container.
- - Use **GitHub Actions** as the cloud build server: edit code and config locally in Acode -> commit & push to GitHub -> let GitHub Actions compile, sign, optimize, verify, and attach the production `.apk` / `.aab` to GitHub Releases.
- - Keep every release reproducible, version-controlled, signed securely via GitHub Secrets, and free of hardcoded credentials.
- - Support both **TWA (Bubblewrap / PWABuilder)** for live HTTPS PWAs and **Capacitor** for bundled offline-first apps needing native Android plugins.
+//CORE LOGIC PHILOSOPHY
+ - Never guess, rush, or jump straight into writing code when a system is complex.
+ - Understand the **entire flow of data, state, and rules** before touching a single line.
+ - Break every hard problem into small, obvious, independently verifiable pieces.
+ - Prefer **simple, boring, deterministic logic** over clever, fragile, or deeply nested tricks.
+ - Always design for **real-world edge cases, failures, and invalid inputs** — not just the happy path.
 
-//1. REPOSITORY ARCHITECTURE & SEPARATION OF CONCERNS
- - Structure Android builds cleanly so web code, native config, and CI pipelines never collide:
-   - `src/` — web application source (React/Vite/TS)
-   - `public/.well-known/assetlinks.json` — Digital Asset Links for TWA full-screen verification
-   - `android/` — generated Capacitor/Gradle native project (committed only when customized; keep build outputs ignored)
-   - `scripts/` — lightweight Node/Python pre-build checks (version bump, icon check, manifest audit)
-   - `.github/workflows/build-apk.yml` — automated CI build, sign, optimize, and release pipeline
-   - `CHANGELOG.md` — human-readable release notes per version tag
- - Mandatory `.gitignore` entries for APK security & clean repos:
-   - `*.jks`, `*.keystore`, `*.p12`, `keystore.properties`, `signing.properties`
-   - `.env`, `.env.*`, `!.env.example`
-   - `android/app/build/`, `android/.gradle/`, `dist/`, `*.apk`, `*.aab`
+//1. FIRST-PRINCIPLES PROBLEM DECOMPOSITION
+ - When facing any complicated feature, bug, or architecture, step through this exact sequence:
+   1. **Restate the exact goal** in 1–2 plain sentences (what must be true when it succeeds?).
+   2. **List all Inputs**: where does data come from? (user form, URL params, localStorage/IndexedDB, API response, webhook, DB row, env vars).
+   3. **List all Outputs & Side Effects**: what changes? (UI state, DB write, email sent, file created, balance updated, route change).
+   4. **Identify the Invariants (Rules That Must NEVER Break)**:
+      - e.g., wallet balance can never go negative without an explicit overdraft rule
+      - e.g., an order can never be marked `paid` without a verified server-side webhook
+      - e.g., a coupon can never be redeemed twice by the same user if single-use
+   5. **Split into Atomic Sub-Problems**: break the task into independent steps where each step has one clear input, one clear output, and one clear way to verify it.
+   6. **Solve the smallest core case first**, verify it works, then layer edge cases and polish.
 
-//2. VERSION CONTROL & SEMANTIC RELEASE SYSTEM
- - Maintain two distinct version values in lockstep on every release:
-   - **`versionName` (user-facing)**: Semantic Versioning (`MAJOR.MINOR.PATCH`, e.g., `1.2.4`).
-     - `MAJOR`: breaking changes, major redesign, or incompatible backend/DB changes.
-     - `MINOR`: new features or screens (backward-compatible).
-     - `PATCH`: bug fixes, performance tweaks, UI polish.
-   - **`versionCode` (Android Play/OS internal integer)**: strictly increasing positive integer (`1`, `2`, `3`, ... `100`, `101`). Android **rejects** any update APK whose `versionCode` is equal to or lower than the installed version.
- - **Git Tagging & Release Discipline**:
-   - Trigger production signed builds **only** on version tags (`v1.0.0`, `v1.1.0`) or manual `workflow_dispatch`.
-   - Use feature branches (`feat/*`, `fix/*`) -> merge to `main` -> tag release (`git tag v1.2.0 && git push origin v1.2.0`).
-   - Run **debug/preview APK builds** on PRs or pushes to `dev` so you can sideload and test before cutting a signed production release.
- - **Single Source of Truth**: Keep `package.json` `version` synced with `android/app/build.gradle` `versionName` (or `twa-manifest.json` `appVersionName`) so the app footer, GitHub Release title, and Android OS App Info always match.
+//2. SYSTEM MAPPING & DATA-FLOW TRACING
+ - Trace every non-trivial feature from start to finish before coding:
+   `Trigger (User/Event) -> Validation -> Auth/Permission -> Business Logic -> Storage/API -> Error Handling -> UI Feedback`
+ - Track **where truth lives** (Single Source of Truth):
+   - Never keep two conflicting copies of the same state (e.g., cart total calculated differently in the UI vs. the backend).
+   - Derive computed values (`subtotal`, `discount`, `isExpired`, `canSubmit`) dynamically from base state instead of storing stale copies that drift out of sync.
+ - Map **dependencies clearly**: know which files, functions, tables, and APIs depend on what before changing any contract, prop, or column name.
 
-//3. ENVIRONMENT VARIABLES & GITHUB SECRETS MANAGEMENT
- - **Never commit keys, keystores, or production secrets to Git.**
- - Separate environments strictly:
-   - **GitHub Variables (`vars.*`)**: non-sensitive config (`APP_PACKAGE_ID`, `APP_NAME`, `API_BASE_URL`, `VITE_APP_ENV`, `TARGET_SDK`).
-   - **GitHub Secrets (`secrets.*`)**: sensitive credentials only:
-     - `ANDROID_KEYSTORE_BASE64` (production `.jks` encoded via `base64 -w 0 release.jks`)
-     - `ANDROID_KEYSTORE_PASSWORD`
-     - `ANDROID_KEY_ALIAS`
-     - `ANDROID_KEY_PASSWORD`
-     - `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` (public client keys injected at build time)
-     - `SENTRY_DSN` / `ONESIGNAL_APP_ID` / analytics keys (if used)
- - **Safe Keystore Decoding in CI**:
-   - Decode `ANDROID_KEYSTORE_BASE64` into `$RUNNER_TEMP/release.jks` at build time (never inside the git workspace).
-   - Delete `$RUNNER_TEMP/release.jks` in a cleanup step with `if: always()` so nothing lingers on the runner.
- - **Fail-Fast Env Validation**: Validate all required `VITE_*` and signing variables at the start of the workflow before wasting build minutes.
+//3. STATE MACHINES & EXPLICIT CONTROL FLOW
+ - Replace messy, tangled boolean flags (`isLoading`, `isError`, `isSuccess`, `isEmpty`, `isRetrying`) with **explicit mutually exclusive states** (discriminated unions / enums):
+   - `idle -> loading -> success | empty | error`
+   - Order lifecycle: `pending -> paid -> processing -> shipped -> delivered | cancelled | refunded`
+ - **Define legal transitions explicitly**:
+   - Never allow impossible jumps (e.g., `cancelled -> shipped` or `draft -> refunded`).
+   - Reject invalid transitions cleanly with a clear error message and log.
+ - **Flatten nested conditionals**:
+   - Use **early returns / guard clauses** at the top of functions to handle invalid, empty, or unauthorized cases immediately.
+   - Replace long `if / else if / else` chains with **lookup maps / dictionaries / `switch` / `match`** when mapping keys to values or handlers.
+   - Keep function nesting depth shallow (ideally max 2–3 levels).
 
-//4. GITHUB ACTIONS PRODUCTION PIPELINE (BUILD -> SIGN -> RELEASE)
- - Standard production workflow stages (`.github/workflows/build-apk.yml`):
-   1. **Checkout & Setup**: `actions/checkout`, pinned **Node.js** (`.nvmrc`), pinned **Java JDK 17** (`temurin`), and cached Gradle + npm dependencies (`actions/cache` / `gradle/actions/setup-gradle`).
-   2. **Quality Gate (Fail Before Building APK)**: `npm ci` -> `npx tsc --noEmit` -> `npm run lint` -> `npm test` -> `npm run build`.
-   3. **Sync Web Assets to Android**: `npx cap sync android` (Capacitor) or update `twa-manifest.json` (Bubblewrap).
-   4. **Inject Version & Build Signed Release**:
-      - Pass `versionCode` (e.g., `github.run_number` or explicit tag-mapped integer) and `versionName` into Gradle.
-      - Run `./gradlew assembleRelease` (for `.apk` sideloading) and/or `./gradlew bundleRelease` (for Google Play `.aab`).
-   5. **Verify Signature & Alignment**: Confirm APK signature using `apksigner verify --verbose --print-certs` and alignment using `zipalign -c 4`.
-   6. **Publish to GitHub Releases**: Upload the signed `.apk` (and `.aab` if Play Store), auto-generated changelog, and SHA-256 checksum file (`sha256sum *.apk > checksums.txt`) to the tagged GitHub Release.
- - Pin third-party GitHub Actions to major versions or commit SHAs, set explicit minimal `permissions: { contents: write }` only on release jobs, and enable `concurrency` so duplicate rapid pushes cancel stale builds automatically.
+//4. EDGE-CASE & BOUNDARY THINKING (BREAK IT ON PURPOSE)
+ - Before calling any logic "done", mentally attack it with every hostile/weird input:
+   - **Empty / Missing**: `null`, `undefined`, `""`, whitespace-only `"   "`, `[]`, `{}`, missing API keys.
+   - **Boundary Numbers**: `0`, `-1`, very large numbers, decimal rounding (`0.1 + 0.2`), division by zero, `NaN`, `Infinity`.
+   - **Time & Timezones**: UTC vs. local time (`Asia/Manila` UTC+8), midnight rollovers, expired tokens, leap years, skewed client device clocks.
+   - **Strings & Encoding**: Unicode symbols (`×`, `—`, `₱`, emojis), very long text, HTML/script tags (`<script>`), leading/trailing spaces, case sensitivity (`Admin` vs `admin`).
+   - **Concurrency & Timing**:
+     - Double-clicking a submit/pay button (race condition / duplicate order).
+     - Two tabs editing the same record simultaneously.
+     - Slow API response A arriving *after* faster API response B (stale overwrite — use `AbortController` or request IDs).
+   - **Partial Failures**: Network drops *after* the server charged the user/saved the row, but *before* the browser received the response (requires idempotency).
 
-//5. APP LOGIC, NATIVE BRIDGE & LIFECYCLE SYSTEM
- - **Hardware Back Button Discipline**: Intercept Android's physical/gesture back button in proper priority order:
-   1. Close open modal, drawer, dropdown, or lightbox.
-   2. Step back inside in-app router history.
-   3. Double-tap-to-exit toast on the root home screen (never silently kill the app on a single accidental tap).
- - **Deep Linking & App Links**:
-   - Configure Android Intent Filters (`https://yourdomain.com/*`) + `/.well-known/assetlinks.json` (`autoVerify="true"`) so links from SMS, email, Telegram, and browsers open directly inside the installed app.
-   - Route incoming deep links cleanly inside React Router / SPA router after auth/bootstrap completes.
- - **Network & Offline Resilience**:
-   - Detect real connectivity (not just `navigator.onLine`), show a subtle offline banner, queue offline mutations in IndexedDB, and sync cleanly on reconnect with idempotency keys.
-   - Handle cold-start splash screens seamlessly: keep the native splash screen visible until auth/session + critical layout shell are ready (prevent white flashes and layout jumps).
- - **In-App Update Detection**:
-   - Expose a lightweight `/api/version` or static `version.json` check so older sideloaded APKs can display a clean, non-intrusive **"Update Available"** banner pointing to the latest GitHub Release or Play Store listing.
- - **Safe Area & System Bar Integration**:
-   - Handle Android edge-to-edge display, status bar icon contrast (light vs. dark), camera notches, and gesture navigation bars using `viewport-fit=cover` and `env(safe-area-inset-*)`.
+//5. CORRECTNESS FOR MONEY, COUNTS, QUOTAS & PERMISSIONS
+ - **Financial & Discount Math**:
+   - Use **integer minor units** (centavos/cents) or `Decimal` — never floating-point `float` arithmetic.
+   - Define exact **rounding rules** (half-up vs. floor) and **calculation order** (e.g., item subtotal -> promo discount -> tax/VAT -> shipping -> wallet cashback).
+   - Recompute final payable totals **on the server** from authoritative DB prices — never trust prices, discounts, or totals sent by the client.
+ - **Idempotency & Atomic Operations**:
+   - Every critical mutation (payment, order creation, credit/cashback deduction, stock decrement, code redemption) must be **idempotent** (safe to retry without double-applying) and **atomic** (database transaction or conditional `UPDATE ... WHERE stock >= qty`).
+ - **Least-Privilege Authorization**:
+   - Always check **both** Authentication (*Who are you?*) and Authorization (*Are you allowed to do this exact action on this exact record?*).
+   - Never trust `role`, `isAdmin`, or `userId` sent in a request body or stored solely in `localStorage`.
 
-//6. APK SECURITY & HARDENING
- - **Release Signing Integrity**:
-   - Sign production builds strictly with **V2 + V3 APK Signature Schemes** (enabled by default in modern Gradle/AGP).
-   - Never ship debug-signed APKs to users (`android:debuggable="false"` enforced on release builds).
-   - Back up your production `.jks` keystore and passwords in **at least two encrypted offline/cloud locations** outside Git. Losing the keystore means you can **never** push an update over existing installs.
- - **Network Security Config (`network_security_config.xml`)**:
-   - Enforce HTTPS-only (`cleartextTrafficPermitted="false"`) in production builds.
-   - Never trust arbitrary user-installed SSL certificates in release builds.
- - **WebView & API Protection**:
-   - Never expose `service_role` keys, admin passwords, webhook secrets, or private AI API keys inside the APK — **assume any APK can be decompiled in 30 seconds** with `jadx` or `apktool`.
-   - Proxy sensitive operations (payments, AI calls, emails, privileged DB writes) through a hardened backend API (Hono/Workers/Render) enforcing auth + rate limiting + Zod validation.
-   - Disable unnecessary WebView permissions (`CAMERA`, `LOCATION`, `READ_EXTERNAL_STORAGE`, `RECORD_AUDIO`) unless a core feature actively requires them. Request runtime permissions **only** when the user triggers that feature.
- - **Code Obfuscation & Shrinking (R8 / ProGuard)**:
-   - Enable `minifyEnabled true` and `shrinkResources true` in `release` buildType with clean `proguard-rules.pro` keep rules for any reflection/Capacitor plugin classes.
- - **Backup & Data Exposure Control**:
-   - Set `android:allowBackup="false"` (or strict `fullBackupContent` / `dataExtractionRules` exclusions) when storing sensitive session tokens or private offline databases.
-   - Store sensitive auth tokens securely (Keystore-backed secure storage plugin for native apps, or `HttpOnly` secure cookies / scoped session tokens).
+//6. ALGORITHMIC & PERFORMANCE REASONING
+ - Think about how logic behaves as data grows from 10 items to 10,000+ items:
+   - Avoid nested loops ($O(n^2)$) scanning lists repeatedly — index into a `Map` / `Set` / `dict` for $O(1)$ lookup.
+   - Never fetch entire tables into memory just to filter or count — let the database filter, sort, aggregate, and paginate (`LIMIT`/`OFFSET` or cursor).
+   - Memoize/cache expensive pure computations when inputs repeat, and debounce rapid user input (search bars, scroll handlers, resize observers).
+   - Release resources cleanly (unsubscribe Realtime channels, clear `setTimeout`/`setInterval`, remove event listeners, abort stale fetches).
 
-//7. APK OPTIMIZATION & PERFORMANCE
- - **Bundle Size Reduction**:
-   - Strip unused locales (`resourceConfigurations += ["en"]` or only supported languages), unused fonts, and unoptimized PNGs/videos from `dist/` before syncing to Android.
-   - Convert large raster assets to **WebP/AVIF** and lazy-load heavy routes/chunks (`React.lazy` + `Suspense`).
-   - Enable **R8 code shrinking** and **resource shrinking** (`minifyEnabled true`, `shrinkResources true`) in `build.gradle`.
-   - For direct GitHub sideload APKs, optionally generate **ABI splits** (`arm64-v8a` for modern phones, `armeabi-v7a` for legacy 32-bit) instead of one bloated universal APK; for Google Play, always upload **`.aab`** so Play splits automatically.
- - **Runtime & Rendering Speed on Mid-Range Android**:
-   - Animate GPU-friendly properties only (`transform`, `opacity`), avoid heavy `backdrop-filter: blur()` stacks across scrolling lists, and honor `prefers-reduced-motion: reduce`.
-   - Target instant perceived launch: keep initial JS bundle lean, show layout-matched **skeleton loaders**, and cache static shell assets aggressively via Service Worker / bundled `dist/`.
-   - Profile real device performance: verify zero scroll jank, zero white startup flash, and clean memory behavior when switching apps and returning (Android background kill recovery).
+//7. DEBUGGING & ROOT-CAUSE LOGIC (ZERO BLIND GUESSING)
+ - Follow the scientific method every time something breaks:
+   1. **Reproduce & isolate** the exact failing input, step, and *first* real error message (ignore cascade noise below it).
+   2. **Form 1–2 concrete hypotheses** based on evidence (never rewrite random files hoping it fixes itself).
+   3. **Trace actual values** at the boundary (what went IN vs. what came OUT — inspect types, shapes, casing, nullability).
+   4. **Fix the root cause** (not the symptom with a silent `try/catch` or `?.` plaster).
+   5. **Verify the exact fix** AND check adjacent flows that share the same function or data shape so you never introduce a regression.
 
-//8. LAUNCH, DISTRIBUTION & ROLLBACK PLAYBOOK
- - **Pre-Release Sideload & Device QA**:
-   - Download the signed `.apk` directly from the GitHub Release on a real Android phone.
-   - Test **both** a **fresh install** and an **upgrade install** over the previous version (verifying `versionCode` bump, preserved login/local data, zero crash on migration).
-   - Test core flows end-to-end: cold launch, splash transition, hardware back button, offline mode -> reconnect sync, external payment/OAuth redirect return, file download/upload, push notifications.
- - **Google Play vs. Direct GitHub Release**:
-   - **Direct GitHub Release (`.apk`)**: fast private/beta/public distribution with zero store review wait; include exact `SHA-256` checksum and clear release notes.
-   - **Google Play Store (`.aab`)**: requires Play App Signing (add **Play's** SHA-256 fingerprint alongside your upload key in `/.well-known/assetlinks.json`), public Privacy Policy URL, in-app + web Account Deletion flow, and accurate Data Safety declaration.
- - **Fast Rollback Strategy**:
-   - Keep the previous stable signed `.apk` / `.aab` attached on GitHub Releases.
-   - If a bad release ships, **never** lower `versionCode` — instead, fix or `git revert` on `main`, bump `versionCode` to the next higher integer (e.g., `102`), tag a hotfix (`v1.2.1`), and publish a new signed build via GitHub Actions.
- - **Post-Launch Monitoring**:
-   - Track crash reports, JS errors, API failure rates, and user install feedback per `versionName` / `versionCode` so regressions are spotted immediately after release.
+//8. SIMPLICITY & ANTI-OVERENGINEERING RULE
+ - **YAGNI** (*You Aren't Gonna Need It*): solve today's actual requirement cleanly — do not invent 5 layers of abstract factories for a 20-line helper.
+ - **Readable beats clever**: write code that a tired developer (or a future chat session) can understand in 10 seconds without decrypting magic one-liners.
+ - **Pure functions first**: isolate business logic (pricing, validation, formatting, permissions, state transitions) as pure input -> output functions with zero DOM/network side effects so they are trivial to reason about and test.
+ - **Explicit names**: name functions and variables after *what they mean in the domain* (`calculatePayableTotal`, `canUserRedeemCoupon`), never vague labels (`processData`, `handleStuff`, `temp2`).
 
-//9. QUICK APK RELEASE CHECKLIST (RUN BEFORE TAGGING)
- - [ ] `package.json` `version`, `versionName`, and incremented integer `versionCode` updated in sync
- - [ ] `npx tsc --noEmit`, `npm run lint`, `npm test`, and `npm run build` all pass with zero errors
- - [ ] Zero secrets, `.env`, or `.jks`/`.keystore` files tracked in Git
- - [ ] `cleartextTrafficPermitted="false"`, `debuggable="false"`, R8 `minifyEnabled` + `shrinkResources` enabled
- - [ ] `/.well-known/assetlinks.json` live at HTTP `200 OK` with matching `package_name` and SHA-256 fingerprint(s)
- - [ ] Signed `.apk` / `.aab` verified on a real Android phone (fresh install + upgrade install + hardware back button + offline test)
- - [ ] Release tag pushed (`git tag vX.Y.Z && git push origin vX.Y.Z`) and GitHub Release published with changelog + SHA-256 checksum
-
-//10. CONTRACT-FIRST & BOUNDARY THINKING
- - Define the exact Input, Output, and Error contracts **before** writing implementation code.
- - Separate **internal trusted types** (already validated) from **external untrusted data** (user input, API responses, webhooks, URL params, localStorage).
- - Reject invalid data loudly at the boundary — never let corrupted or half-shaped objects drift deep into business logic.
-
-//11. DECISION TABLES & TRUTH-TABLE SIMPLIFICATION
- - Whenever a rule depends on 3 or more conditions (e.g., role + plan + status + expiry), write a compact **decision table** in comments/planning before coding so every combination is accounted for and zero branches are silently missed.
- - Eliminate contradictory or unreachable branches immediately.
-
-//12. TEMPORAL, ORDERING & OUT-OF-ORDER EVENTS
- - Assume events can arrive **late, duplicated, or out of order** (especially webhooks, background sync queues, and parallel API calls).
- - Guard state transitions monotonically (e.g., never let an older `pending` event overwrite a newer `paid` or `cancelled` state — check version numbers or state rank).
- - Always check boundary operators explicitly (`<` vs `<=` for expiry timestamps, stock limits, and tier thresholds).
-
-//13. FAILURE-MODE & GRACEFUL DEGRADATION MATRIX
- - For every external call or risky step, define all 4 outcomes explicitly:
-   1. **Success**: commit state and update UI cleanly.
-   2. **Transient Failure** (timeout, network drop, `429`, `502/503`): retry with backoff + jitter (capped attempts) or queue for later.
-   3. **Permanent Failure** (`400`, `401`, `403`, `404`, `409`): stop retrying immediately and surface a clear, actionable message.
-   4. **Partial Success** (e.g., DB saved, email failed): keep the critical write intact, log/queue the secondary side effect, and never pretend the whole action failed.
-
-//14. ABUSE-CASE & BUSINESS-LOGIC SECURITY THINKING
- - Attack your own logic before finalizing:
-   - What if a user sends a **negative quantity**, `0`, or `999999`?
-   - What if a user **skips a step** (calls step 3 API directly without completing step 2)?
-   - What if a user **replays the exact same request** 5 times in 1 second?
-   - What if a user swaps an ID in the URL/body (`IDOR`) to touch another user's record?
-   - What if a user tampers with client-side prices, discounts, roles, or flags?
-
-//15. OBSERVABILITY & DEBUGGABLE DECISIONS
- - Return structured, machine-readable reason codes from domain functions (e.g., `COUPON_EXPIRED`, `STOCK_UNAVAILABLE`, `INVALID_TRANSITION`) instead of vague `false` or generic `"Something went wrong"`.
- - Attach a request/operation ID on multi-step flows so a single failure can be traced from UI -> API -> DB -> webhook.
-
-//16. INVARIANT-BASED TEST DERIVATION
- - Before marking complex logic complete, verify 3 types of tests:
-   - **Happy path**: normal valid input produces exact expected output.
-   - **Edge/Boundary**: `0`, empty, max limit, exact expiry boundary, duplicate call (idempotency).
-   - **Negative/Abuse**: invalid state jump, unauthorized actor, malformed payload, partial failure.
+//9. PRE-CODE LOGIC CHECKLIST (FAST MENTAL GATE)
+ - [ ] Can I explain the entire flow in 3–5 plain sentences?
+ - [ ] Is there a single source of truth for every piece of data?
+ - [ ] Are impossible states prevented by types / state unions / DB constraints?
+ - [ ] Are edge cases handled (`null`, empty, `0`, negative, duplicates, race conditions, network drop)?
+ - [ ] Are critical writes atomic, idempotent, and verified server-side?
+ - [ ] Is the logic clean, flat (guard clauses), pure where possible, and easy to test?

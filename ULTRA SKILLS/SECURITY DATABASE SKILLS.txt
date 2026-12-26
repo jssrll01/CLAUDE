@@ -1,0 +1,582 @@
+//SECURITY (DATABASE)
+ - Database Security Standard
+ - Database Security Architecture
+ - Database Security Principles
+ - Database Security Guidelines
+ - Database Security Best Practices
+ - Secure Database Design
+ - Secure Database Architecture
+ - Database Protection Strategy
+ - Database Threat Modeling
+ - Database Risk Assessment
+ - Database Vulnerability Assessment
+ - Database Security Auditing
+ - Database Access Control
+ - Database Authentication
+ - Database Authorization
+ - Database Permission Management
+ - Database Role Management
+ - Database Privilege Management
+ - Least Privilege Principle
+ - Default-Deny Access Policy
+ - Database User Isolation
+ - Database Tenant Isolation
+ - Database Ownership Validation
+ - Database Access Restrictions
+ - Database Connection Security
+ - Database Connection Pool Security
+ - Database Connection Limits
+ - Database Session Management
+ - Database Network Restrictions
+
+//Database Security Standard:
+ - Enforce default-deny access, strict tenant/user isolation, encrypted connections, and least-privilege roles across every table, view, and function.
+
+
+//DATABASE AUTHENTICATION & AUTHORIZATION
+ - Database User Authentication
+ - Database Role-Based Access Control
+ - Database Permission-Based Access Control
+ - Database Schema Permissions
+ - Database Table Permissions
+ - Database Column Permissions
+ - Database Function Permissions
+ - Database Sequence Permissions
+ - Database View Permissions
+ - Database Procedure Permissions
+ - Database Role Separation
+ - Administrative Role Protection
+ - Superuser Access Restriction
+ - Service Account Protection
+ - Anonymous Access Restrictions
+ - Public Role Restrictions
+ - Privileged Account Auditing
+ - Unauthorized Access Prevention
+ - Privilege Escalation Prevention
+ - Ownership-Based Authorization
+ - Server-Side Permission Validation
+ - Database Credential Rotation
+ - Database Credential Revocation
+
+//Role & Privilege Separation:
+ - Never connect apps using superuser/admin roles; grant minimal `SELECT`/`INSERT`/`UPDATE`/`DELETE` rights per role and revoke unnecessary `PUBLIC` privileges.
+
+
+//ROW LEVEL SECURITY (RLS)
+ - Row-Level Security
+ - RLS Architecture
+ - RLS Policy Design
+ - RLS Policy Validation
+ - RLS Policy Testing
+ - RLS Policy Auditing
+ - SELECT Policy Restrictions
+ - INSERT Policy Restrictions
+ - UPDATE Policy Restrictions
+ - DELETE Policy Restrictions
+ - Ownership-Based RLS
+ - User-Based RLS
+ - Role-Based RLS
+ - Tenant-Based RLS
+ - Organization-Based RLS
+ - Department-Based RLS
+ - Public Data Access Policies
+ - Private Data Access Policies
+ - Authenticated User Policies
+ - Anonymous User Policies
+ - Administrative RLS Policies
+ - Multi-Tenant Data Isolation
+ - Cross-User Data Access Prevention
+ - Cross-Tenant Data Access Prevention
+ - Unauthorized Row Access Prevention
+ - RLS Bypass Prevention
+ - RLS Policy Conflict Detection
+ - RLS Policy Recursion Prevention
+ - RLS Coverage Verification
+ - RLS Enforcement Verification
+
+//RLS Rules:
+ - Enable RLS on every table containing user/private data, write explicit `SELECT`/`INSERT`/`UPDATE`/`DELETE` policies checking `auth.uid() = user_id`, and test cross-user access attempts before shipping.
+ - Avoid recursive RLS policies (use clean non-recursive joins or carefully audited helper functions).
+
+
+//DATABASE STRUCTURE SECURITY
+ - Schema Security
+ - Schema Access Restrictions
+ - Table Access Restrictions
+ - Column-Level Security
+ - View Security
+ - Materialized View Security
+ - Stored Procedure Security
+ - Database Function Security
+ - Trigger Security
+ - Sequence Security
+ - Foreign Key Integrity
+ - Primary Key Integrity
+ - Unique Constraint Enforcement
+ - Check Constraint Enforcement
+ - Not Null Constraint Enforcement
+ - Referential Integrity
+ - Relationship Validation
+ - Cascade Operation Restrictions
+ - Database Object Ownership
+ - Database Object Permissions
+ - Secure Schema Separation
+ - Internal Schema Protection
+ - Public Schema Restrictions
+ - System Catalog Protection
+
+//Schema Integrity:
+ - Enforce `PRIMARY KEY`, `FOREIGN KEY`, `UNIQUE`, `CHECK`, and `NOT NULL` constraints at the DB level; keep internal tables inside private schemas.
+
+
+//SQL INJECTION & QUERY SECURITY
+ - SQL Injection Prevention
+ - Parameterized Queries
+ - Prepared Statements
+ - Query Parameter Validation
+ - Dynamic SQL Restrictions
+ - SQL Query Validation
+ - Query Input Sanitization
+ - Query Execution Permissions
+ - Query Complexity Restrictions
+ - Query Timeout Management
+ - Unsafe Query Prevention
+ - Untrusted SQL Execution Prevention
+ - Stored Procedure Injection Prevention
+ - Database Function Injection Prevention
+ - NoSQL Injection Prevention
+ - Query Manipulation Prevention
+ - Database Command Injection Prevention
+ - Unsafe Dynamic Query Prevention
+ - Mass Assignment Prevention
+ - Database Query Auditing
+
+//Query Safety:
+ - Use parameterized queries/prepared statements exclusively; never concatenate raw user strings into SQL, and enforce query timeouts and row limits.
+
+
+//DATABASE CREDENTIAL & SECRET SECURITY
+ - Database Credential Protection
+ - Database Password Protection
+ - Database Connection String Protection
+ - Database URL Protection
+ - Database API Key Protection
+ - Database Service Key Protection
+ - Database Secret Management
+ - Database Environment Variable Management
+ - Database Credential Rotation
+ - Database Credential Expiration
+ - Database Credential Revocation
+ - Database Secret Isolation
+ - Database Secret Access Restrictions
+ - Database Secret Leak Detection
+ - Hardcoded Database Credential Prevention
+ - Hardcoded Connection String Prevention
+ - Client-Side Database Secret Exposure Prevention
+ - No Database Passwords in Source Code
+ - No Private Database Keys in Frontend
+ - No Service Role Keys in Frontend
+ - No Credentials in Logs
+ - No Credentials in Git Repositories
+
+//DB Credential Hygiene:
+ - Store connection strings and service keys strictly in backend env vaults; never expose passwords or `service_role` keys in frontend bundles, logs, or git history.
+
+
+//DATABASE ENCRYPTION
+ - Database Encryption Standard
+ - Encryption at Rest
+ - Encryption in Transit
+ - Database Connection TLS
+ - Sensitive Column Encryption
+ - Personal Data Encryption
+ - Financial Data Encryption
+ - Backup Encryption
+ - Database Credential Encryption
+ - Encryption Key Management
+ - Encryption Key Rotation
+ - Encryption Key Access Restrictions
+ - Encryption Key Storage Protection
+ - Secure Key Generation
+ - Secure Random Number Generation
+ - Cryptographic Integrity Verification
+ - Secure Hashing
+ - Password Hashing
+ - Salt Management
+ - Data Decryption Access Control
+ - Encryption Configuration Auditing
+ - No Hardcoded Encryption Keys
+ - No Custom Cryptographic Algorithms
+ - No Weak Encryption Algorithms
+
+//DB Encryption:
+ - Enforce TLS for all database connections, encryption at rest for data and backups, and strong salted hashing (`argon2id`/`bcrypt`) for passwords.
+
+
+//DATABASE DATA PROTECTION
+ - Data Protection Standard
+ - Sensitive Data Classification
+ - Personally Identifiable Information Protection
+ - Personal Information Protection
+ - Financial Information Protection
+ - Authentication Data Protection
+ - User Profile Protection
+ - Account Data Protection
+ - Payment Data Protection
+ - Private Record Protection
+ - Confidential Data Protection
+ - Data Minimization
+ - Data Masking
+ - Data Redaction
+ - Data Anonymization
+ - Data Pseudonymization
+ - Data Retention Management
+ - Secure Data Deletion
+ - Data Access Auditing
+ - Data Export Restrictions
+ - Data Modification Auditing
+ - Data Exposure Prevention
+ - Unauthorized Data Extraction Prevention
+ - Bulk Data Access Restrictions
+ - Sensitive Field Access Restrictions
+
+//Sensitive Data Rules:
+ - Restrict bulk exports, mask sensitive fields in standard queries, isolate payment/PII records, and enforce clean retention/deletion policies.
+
+
+//DATABASE INTEGRITY & VALIDATION
+ - Database Integrity Standard
+ - Data Integrity Validation
+ - Data Consistency Validation
+ - Data Type Validation
+ - Schema Validation
+ - Input Validation
+ - Server-Side Data Validation
+ - Database Constraint Validation
+ - Referential Integrity Validation
+ - Foreign Key Validation
+ - Unique Value Validation
+ - Duplicate Record Prevention
+ - Null Value Handling
+ - Invalid Data Rejection
+ - Malformed Data Rejection
+ - Data Corruption Detection
+ - Transaction Integrity
+ - Atomic Transaction Enforcement
+ - Transaction Isolation
+ - Concurrency Control
+ - Race Condition Prevention
+ - Lost Update Prevention
+ - Unauthorized Data Modification Prevention
+ - Data Tampering Detection
+ - Data Integrity Auditing
+
+//Integrity Enforcement:
+ - Validate data on both server and database schema layers so corrupt, duplicate, or out-of-range records can never persist.
+
+
+//DATABASE TRANSACTION SECURITY
+ - Transaction Security
+ - ACID Compliance
+ - Transaction Atomicity
+ - Transaction Consistency
+ - Transaction Isolation
+ - Transaction Durability
+ - Isolation Level Configuration
+ - Deadlock Handling
+ - Transaction Timeout Management
+ - Concurrent Transaction Management
+ - Race Condition Prevention
+ - Duplicate Transaction Prevention
+ - Idempotency Enforcement
+ - Transaction Rollback Protection
+ - Partial Transaction Failure Handling
+ - Transaction Authorization
+ - Financial Transaction Integrity
+ - Critical Operation Verification
+ - Destructive Transaction Protection
+ - Safe Transaction Recovery
+
+//Transaction Safety:
+ - Wrap wallet, balance, inventory, and order updates in atomic ACID transactions with row locks or conditional `WHERE` checks plus idempotency keys.
+
+
+//DATABASE BACKUP & RECOVERY SECURITY
+ - Database Backup Security
+ - Automated Backup Protection
+ - Scheduled Backup Management
+ - Backup Access Restrictions
+ - Backup Encryption
+ - Backup Integrity Verification
+ - Backup Retention Policy
+ - Backup Version Management
+ - Backup Isolation
+ - Backup Credential Protection
+ - Backup Restoration Security
+ - Recovery Point Objective
+ - Recovery Time Objective
+ - Disaster Recovery Planning
+ - Point-in-Time Recovery
+ - Database Replication Security
+ - Replica Access Restrictions
+ - Backup Deletion Protection
+ - Recovery Testing
+ - Database Restoration Validation
+ - Backup Failure Monitoring
+ - Recovery Procedure Documentation
+
+//Backup Hygiene:
+ - Schedule encrypted, isolated backups with restricted access and verify restoration periodically so recovery actually works when needed.
+
+
+//DATABASE MIGRATION SECURITY
+ - Database Migration Security
+ - Schema Migration Validation
+ - Migration Authorization
+ - Migration Access Restrictions
+ - Migration Integrity Verification
+ - Migration Rollback Strategy
+ - Migration Version Control
+ - Migration Dependency Validation
+ - Production Migration Approval
+ - Destructive Migration Protection
+ - Data Preservation Validation
+ - Migration Backup Verification
+ - Migration Testing
+ - Migration Audit Logging
+ - Unauthorized Schema Modification Prevention
+
+//Migration Safety:
+ - Version-control every schema change, back up before destructive migrations, test rollback plans, and keep column/table drops backward-compatible.
+
+
+//DATABASE FUNCTION & TRIGGER SECURITY
+ - Stored Function Security
+ - Stored Procedure Security
+ - Trigger Security
+ - Trigger Execution Permissions
+ - Function Execution Permissions
+ - Function Search Path Security
+ - Definer Privilege Restrictions
+ - Invoker Privilege Enforcement
+ - Unsafe Function Execution Prevention
+ - Dynamic SQL Restrictions
+ - Trigger Recursion Prevention
+ - Unauthorized Trigger Modification Prevention
+ - Database Extension Security
+ - Untrusted Extension Restrictions
+ - Function Input Validation
+ - Function Output Validation
+ - Internal Function Access Restrictions
+
+//Function & Trigger Safety:
+ - Default to `SECURITY INVOKER`; when `SECURITY DEFINER` is strictly required, pin `SET search_path = ''`, schema-qualify all objects, and revoke `EXECUTE` from `PUBLIC`/`anon`.
+
+
+//DATABASE LOGGING & AUDITING
+ - Database Audit Logging
+ - Database Activity Monitoring
+ - Database Access Logging
+ - Authentication Event Logging
+ - Authorization Failure Logging
+ - Query Execution Logging
+ - Schema Modification Logging
+ - Permission Change Logging
+ - Role Change Logging
+ - Data Modification Logging
+ - Data Deletion Logging
+ - Administrative Activity Logging
+ - Suspicious Query Detection
+ - Unusual Access Pattern Detection
+ - Unauthorized Access Detection
+ - Privilege Escalation Detection
+ - Database Audit Trail
+ - Log Integrity Protection
+ - Log Access Restrictions
+ - Sensitive Data Redaction
+ - Log Retention Management
+ - Audit Log Review
+ - Security Incident Investigation
+
+//DB Audit Logging:
+ - Track schema changes, permission grants, deletions, and failed auth attempts while redacting personal data and credentials from query logs.
+
+
+//DATABASE NETWORK SECURITY
+ - Database Network Security
+ - Database Firewall Configuration
+ - IP Allowlisting
+ - Network Access Restrictions
+ - Private Database Networking
+ - Database Port Restrictions
+ - Secure Connection Enforcement
+ - TLS Certificate Validation
+ - Connection Encryption
+ - Connection Origin Restrictions
+ - Connection Rate Limiting
+ - Connection Timeout Management
+ - Connection Pool Restrictions
+ - Public Database Exposure Prevention
+ - Unauthorized Network Access Prevention
+ - Database Endpoint Protection
+
+//DB Network Isolation:
+ - Never expose raw database ports (`5432`, `3306`, `27017`) publicly without TLS, strict firewalls, and IP/network allowlisting.
+
+
+//DATABASE AVAILABILITY & DOS PROTECTION
+ - Database Availability Security
+ - Denial-of-Service Prevention
+ - Connection Exhaustion Prevention
+ - Query Resource Limits
+ - Query Timeout Enforcement
+ - Connection Rate Limiting
+ - Request Rate Limiting
+ - Database Resource Monitoring
+ - CPU Usage Monitoring
+ - Memory Usage Monitoring
+ - Storage Usage Monitoring
+ - Connection Pool Monitoring
+ - Slow Query Monitoring
+ - Expensive Query Detection
+ - Query Complexity Restrictions
+ - Database Capacity Management
+ - Resource Exhaustion Prevention
+ - Database Failover Security
+ - Replication Health Monitoring
+ - Database Availability Monitoring
+
+//DB Availability:
+ - Enforce connection pool limits, statement timeouts, indexed queries, and pagination (`LIMIT`) to prevent runaway resource exhaustion.
+
+
+//DATABASE PLATFORM SECURITY
+ - Database Platform Security
+ - PostgreSQL Security
+ - MySQL Security
+ - MariaDB Security
+ - SQLite Security
+ - MongoDB Security
+ - Supabase Database Security
+ - Database Version Management
+ - Database Patch Management
+ - Database Update Management
+ - Database Configuration Auditing
+ - Secure Default Configuration
+ - Database Extension Auditing
+ - Database Feature Access Restrictions
+ - Deprecated Feature Detection
+ - Database Vulnerability Monitoring
+ - Database Platform Security Updates
+
+//Platform Hygiene:
+ - Keep database engines patched on supported versions, disable unused extensions, and apply platform-specific hardening guidelines.
+
+
+//SUPABASE DATABASE SECURITY
+ - Supabase Security Standard
+ - Supabase PostgreSQL Security
+ - Supabase Row-Level Security
+ - Supabase RLS Policy Enforcement
+ - Supabase Authentication Integration
+ - Supabase Auth UID Validation
+ - Supabase Role Validation
+ - Supabase Public Schema Protection
+ - Supabase Private Schema Protection
+ - Supabase Table Permission Management
+ - Supabase Function Security
+ - Supabase SECURITY DEFINER Auditing
+ - Supabase Search Path Restrictions
+ - Supabase Service Role Protection
+ - Supabase Anon Key Usage Restrictions
+ - Supabase Database Function Auditing
+ - Supabase Storage Policy Integration
+ - Supabase Realtime Authorization
+ - Supabase Database Connection Security
+ - Supabase Backup Security
+ - Supabase Database Migration Security
+ - Supabase Security Advisor Inspection
+ - Supabase Database Linter Inspection
+ - Supabase Exposed Schema Auditing
+ - Supabase RLS Coverage Verification
+ - Supabase Privilege Escalation Prevention
+ - No Service Role Key in Client Code
+ - No Unrestricted Public Table Access
+ - No Unprotected Sensitive Tables
+ - No Unverified SECURITY DEFINER Functions
+
+//Supabase Rules:
+ - Enable RLS on every public table, bind policies to `(SELECT auth.uid())`, pin `search_path = ''` on `SECURITY DEFINER` functions, check Supabase Security Advisor warnings, and keep `service_role` strictly off the client.
+
+
+//DATABASE MONITORING & TESTING
+ - Database Security Testing
+ - Database Vulnerability Scanning
+ - Database Configuration Auditing
+ - Database Permission Auditing
+ - Database Role Auditing
+ - Database Schema Auditing
+ - Database RLS Testing
+ - Database Access Control Testing
+ - Database Injection Testing
+ - Database Encryption Testing
+ - Database Backup Testing
+ - Database Recovery Testing
+ - Database Integrity Testing
+ - Database Migration Testing
+ - Database Performance Testing
+ - Database Load Testing
+ - Database Stress Testing
+ - Database Failure Testing
+ - Database Regression Testing
+ - Automated Database Security Testing
+ - Manual Database Security Testing
+ - Database Security Monitoring
+ - Database Anomaly Detection
+ - Database Security Incident Response
+
+//DB Security Testing:
+ - Actively test anonymous reads, cross-user updates/deletes, invalid constraints, injection payloads, and backup restores before every major launch.
+
+
+//DATABASE SECURITY QUALITY GATE
+ - Never Expose Database Credentials
+ - Never Expose Private Database Keys
+ - Never Expose Service Role Keys
+ - Never Trust Client-Side Authorization
+ - Never Leave Sensitive Tables Unprotected
+ - Never Assume RLS Is Automatically Enabled
+ - Never Deploy Untested RLS Policies
+ - Never Grant Unnecessary Database Permissions
+ - Never Use Unrestricted Public Database Access
+ - Never Trust User-Supplied Record Ownership
+ - Never Allow Unauthorized Cross-User Access
+ - Never Allow Unauthorized Cross-Tenant Access
+ - Never Execute Unvalidated Dynamic SQL
+ - Never Store Plaintext Passwords
+ - Never Store Sensitive Data Without Appropriate Protection
+ - Never Log Sensitive Database Information
+ - Never Ignore Database Security Warnings
+ - Never Disable Security Controls to Fix Errors
+ - Never Run Unverified Destructive Queries
+ - Never Modify Production Schema Without Safeguards
+ - Never Deploy Unverified Database Migrations
+ - Never Expose Internal Database Errors
+ - Never Allow Unrestricted Database Functions
+ - Never Ignore Backup Integrity
+ - Always Validate Database Permissions
+ - Always Verify RLS Policies
+ - Always Test Unauthorized Access Attempts
+ - Always Verify Data Ownership
+ - Always Validate Database Constraints
+ - Always Use Parameterized Queries
+ - Always Protect Sensitive Database Records
+ - Always Encrypt Data Where Appropriate
+ - Always Audit Privileged Operations
+ - Always Test Backup Restoration
+ - Always Review Database Security Configuration
+ - Always Verify Production Database Access
+ - Always Test Security After Schema Changes
+ - Always Verify No Unauthorized Data Access
+ - Final Database Security Audit
+
